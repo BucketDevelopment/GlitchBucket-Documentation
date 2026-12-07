@@ -123,14 +123,14 @@ h1,h2,h3{font-family:var(--display);font-weight:700;letter-spacing:-.03em;line-h
 .menu-panel .menu-invite{display:none;height:48px;margin-top:6px;box-shadow:none}
 
 /* 1. tờ đế mở đầu */
-.hero{padding:clamp(120px,16vh,168px) 0 0;position:relative;isolation:isolate}
+.hero{padding:clamp(96px,11vh,128px) 0 0;position:relative;isolation:isolate}
 /* mỗi vòng dịch đúng một ô 960px của scripts/hero-emoji.mjs nên lặp không bị giật */
 .hero-emoji{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
 .hero-emoji::before{content:"";position:absolute;top:0;right:0;bottom:-960px;left:-960px;background:url(/landing/hero-emoji.svg) 0 0/960px 960px;opacity:.3;animation:drift 90s linear infinite}
 :root[data-theme="dark"] .hero-emoji::before{opacity:.14}
 @keyframes drift{to{translate:960px -960px}}
-.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding-bottom:clamp(32px,5vw,72px);gap:clamp(24px,4vw,64px);align-items:center}
-.hero-grid>div:first-child{container-type:inline-size}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding-bottom:clamp(20px,3vw,48px);gap:clamp(24px,4vw,64px);align-items:center}
+.hero-grid>div:first-child{container-type:inline-size;translate:0 clamp(16px,2vw,40px)}
 .hero h1{font-size:clamp(2rem,8.2cqi,4rem);line-height:1.14;text-wrap:wrap}
 .hero h1 .line{display:block;animation:rise .5s var(--ease) both}
 .hero h1 .line+.line{animation-delay:.06s}
@@ -156,7 +156,7 @@ h1,h2,h3{font-family:var(--display);font-weight:700;letter-spacing:-.03em;line-h
 .hero-stats dt{margin-top:2px;font-size:14px;font-weight:600;color:var(--mute)}
 
 /* 2. tính năng chính */
-.features{padding:clamp(72px,9vw,128px) 0 clamp(40px,6vw,80px)}
+.features{padding:clamp(20px,2.4vw,36px) 0 clamp(40px,6vw,80px)}
 .section-head{max-width:760px;margin-bottom:clamp(40px,6vw,80px)}
 .section-head h2{font-size:clamp(2.1rem,4.4vw,3.6rem)}
 .section-head p{margin-top:16px;font-size:17px;color:var(--mute);max-width:60ch}
@@ -191,7 +191,7 @@ h1,h2,h3{font-family:var(--display);font-weight:700;letter-spacing:-.03em;line-h
   .seq-arrow{display:block}
 }
 /* hero: 2–3 sticker xoay vòng các tính năng; dải layout ở khối Autoresponder dùng cùng cách */
-.hero-stage{position:relative;width:100%;max-width:720px;margin-left:auto;aspect-ratio:100/92;container-type:inline-size}
+.hero-stage{position:relative;width:100%;max-width:640px;margin-left:auto;aspect-ratio:100/92;container-type:inline-size}
 .stage-shot,.cycle-shot{margin:0;transition:rotate .35s var(--ease),translate .35s var(--ease),box-shadow .35s var(--ease),opacity .26s ease-out,filter .26s ease-out}
 .stage-shot{position:absolute;left:calc(var(--x) * 1%);top:calc(var(--y) * 1%);width:calc(var(--w) * 1%);--b:clamp(5px,.9cqi,8px);--r:var(--tilt);z-index:1;animation:rise .5s var(--ease) backwards}
 .stage-shot[data-slot="0"]{animation-delay:.18s}
@@ -263,6 +263,36 @@ h1,h2,h3{font-family:var(--display);font-weight:700;letter-spacing:-.03em;line-h
 @keyframes twinkle{50%{filter:drop-shadow(0 0 1px var(--pink))}}
 .all-grid strong{display:block;font-family:var(--display);font-size:18px;font-weight:700;line-height:1.3;letter-spacing:-.02em}
 .all-grid span{display:block;margin-top:2px;font-size:14px;color:var(--mute);transition:color .2s ease-out}
+
+.servers{margin-bottom:clamp(28px,3.4vw,48px);overflow:hidden}
+.servers+.wrap>.feature:first-child{padding-top:clamp(28px,3.4vw,48px)}
+.servers .section-head{max-width:none;margin:clamp(8px,1.2vw,18px) auto 0;text-align:center}
+.servers .section-head h2{font-size:clamp(1.7rem,3.2vw,2.6rem)}
+.servers .section-head p{margin-inline:auto}
+.server-rail{overflow:hidden;padding-block:14px;-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.server-track{display:flex;gap:28px;width:max-content;animation:rail calc(var(--n) * 5s) linear infinite}
+@keyframes rail{to{translate:calc(-50% - 14px) 0}}
+.server{display:flex;align-items:center;gap:12px;max-width:280px;flex:none;padding:8px 10px;border-radius:16px;color:var(--ink);transition:scale .35s var(--ease)}
+.server:hover{scale:1.04}
+.server>img{width:48px;height:48px;flex:none;border-radius:14px}
+.server>div{flex:1;min-width:0}
+.server strong{display:flex;align-items:center;gap:5px;font-family:var(--display);font-size:16px;font-weight:700;letter-spacing:-.01em;line-height:1.3}
+.server strong>span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.server .badge{position:relative;flex:none;display:grid;place-items:center;width:18px;height:18px}
+.server .badge>*{grid-area:1/1}
+.server .badge svg{width:100%;height:100%}
+.server .partner path{fill:#5865f2}
+.server .partner img{width:12px;height:12px}
+.server .discover path{fill:var(--ink)}
+.server .discover .glyph{fill:var(--paper)}
+.server small{display:flex;align-items:center;gap:5px;margin-top:3px;font:600 13px/1.3 var(--display);font-variant-numeric:tabular-nums;color:var(--mute)}
+.server small svg{width:15px;height:15px}
+.server small b{font-weight:600}
+.server small .yt{position:relative;display:flex;align-items:center;gap:5px}
+.server small .yt::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 6px);left:50%;padding:3px 9px;border-radius:8px;background:var(--ink);color:var(--paper);font:600 12px/1.4 var(--sans);white-space:nowrap;
+  opacity:0;translate:-50% 4px;pointer-events:none;transition:opacity .2s ease-out,translate .2s var(--ease)}
+.server small .yt:hover::after{opacity:1;translate:-50% 0}
+.server small .yt svg{width:17px}
 
 /* 5. vì sao tin được */
 .proof{padding:clamp(72px,9vw,128px) 0}
@@ -343,6 +373,8 @@ h1,h2,h3{font-family:var(--display);font-weight:700;letter-spacing:-.03em;line-h
   .voice-main .voice,.voice-side .voice{margin:0!important}
 }
 @media (prefers-reduced-motion:reduce){
+  .server-rail{overflow-x:auto}
+  .server-track{animation:none}
   *,*::before,*::after{animation:none!important;transition:none!important}
   html{scroll-behavior:auto}
   .js [data-reveal]:not(.in){opacity:1;translate:none}

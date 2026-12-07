@@ -155,3 +155,36 @@ export const TESTIMONIALS = [
   { avatar: 'apdz', name: 'Nauht', role: 'Server Owner', quote: 'Tôi muốn đẻ con cho bot' },
   { avatar: 'ksh_st', name: 'ksh_st', role: 'Server Owner', quote: 'Toi yeu glitchbucket' },
 ];
+
+const partner = { partner: true };
+const community = {};
+const creator = (name, subs, channel) => ({ youtube: name, subs, channel });
+export const SERVERS = [
+  { id: '1369110877231513771', name: 'Vietnam', invite: 'vietnamese', members: 14726, ...partner, discoverable: true },
+  { id: '1315649227900059718', name: 'zyo.lol', invite: 'zyo', members: 7937, ...partner, discoverable: true },
+  { id: '972515850357723216', name: 'Nhà của Thỏ', invite: 'tharonie', members: 13135, ...community, discoverable: true },
+  { id: '1242454816589090916', name: 'Làng Diêm', invite: 'langdiem', members: 7997, ...community },
+  { id: '1105104330287230988', name: "MisThy's Vườn Mít", invite: 'misthy', members: 10867, ...creator('MisThy', '6.39M', 'UCctVE0w6y1AAwx7ueaN7bhg'), discoverable: true },
+  { id: '1205154193585741844', name: 'HihaCity', invite: 'Kt3PzUUy5X', members: 9211, ...creator('Hiha', '7.33M', 'UCtT5uP2WIGxyP0MYCC_ZHtQ'), discoverable: true },
+  { id: '680785009119854653', name: 'A CN', invite: 'acn', members: 106271, ...creator('ACN', '543K', 'UCTMwsQCcKm06tdYCYflYOBw'), discoverable: true },
+  { id: '739851813397856327', name: 'sangtraan', invite: 'sangtraan', members: 66956, ...creator('sangtraan', '795K', 'UC3NPuQGUQ8HDPL2LtWPlHeA') },
+  { id: '933876084083146792', name: 'Làng Dừa', invite: 'hS9XgrDxsw', members: 5573, ...creator('Hiha', '7.33M', 'UCtT5uP2WIGxyP0MYCC_ZHtQ'), discoverable: true },
+  { id: '1540620849550458910', name: 'Đảo Bòa Hiha & Yummie', invite: 'zKRq28kgFq', members: 5043, ...creator('Hiha & Yummie', '7.33M', 'UCtT5uP2WIGxyP0MYCC_ZHtQ') },
+  { id: '930612174110470217', name: 'Động Ngủ - KiraMC', invite: 'TyE9Tzdzez', members: 36941, ...creator('KiraMC', '1M', 'UC9OeHV8VbU2jombHW3I2NPQ') },
+  { id: '1390983701675905035', name: 'Trường Học Sudonese', invite: 'sondu', members: 16577, ...creator('Sơn Đù', '2.04M', 'UCt9lVQl_RR09VGO72CISUaA'), discoverable: true },
+  { id: '1080511399702306928', name: 'Phong Roblox Community', invite: 'phongroblox', members: 98261, ...creator('Phong Roblox', '309K', 'UCXbKUju4EpghuGkzmchIlkg') },
+  { id: '625715711481741322', name: 'Băng Cướp Vô Liêm Sỉ', invite: 'hRZ5YYafWB', members: 9006, ...creator('Channy', '2.04M', 'UC-tJ52OfXxNyZJhj-dGqMYQ') },
+  { id: '1252249688359567471', name: 'Kuro Và Vườn Cafe', invite: 'WBmGthfDrx', members: 15031, ...creator('KuroMC', '305K', 'UCk1OrF_HbVWeI8MvDr5BtJQ'), discoverable: true },
+  { id: '1548991873559830599', name: 'Anh Công Nhân', invite: 'DgUcU7mFb7', members: 8205, ...creator('ACN', '543K', 'UCTMwsQCcKm06tdYCYflYOBw') },
+  { id: '1120238846408400938', name: 'dacvuCord', invite: 'TG2WACr9MP', members: 7368, ...creator('dacvucat', '514K', 'UCcvy4qBmTAeJPKZ4S5PLpSw') },
+  { id: '1330691797894303787', name: 'dbin server', invite: 'UDExFyjcyZ', members: 16836, ...creator('dbinrobloxvn', '221K', 'UCvuciW7i18YeWu0YWEwhKKg'), discoverable: true },
+  { id: '1193075206802133042', name: 'Công Viên Giải Trí Nochim', invite: 'UunyUtMgtD', members: 2471, ...creator('Jaki Natsumi', '1.06M', 'UCx92_Rz0qrPm-y03-_fDo8Q') },
+  { id: '1195301221251170304', name: 'HuyMythic Studio', invite: 'XEaC68tVnv', members: 38405, ...creator('HuyMythicIOS', '58.8K', 'UCJ2rokYHiP2YGmcv_nyWsGg'), discoverable: true },
+  { id: '1312392957483290675', name: 'Anh em của Gờ Quen', invite: 'gquenrb', members: 14993, ...creator('Gờ Quen', '113K', 'UC28_t9O76fuVHrSdqQwFfxQ') },
+  { id: '1193159466703663164', name: 'THAY TAM Community', invite: 'yxqZwFK9nN', members: 10430, ...creator('Thay Tam Gaming', '106K', 'UCPS5CgSNw07DcXkuvVB5Lmg') },
+  { id: '1506957870871216139', name: 'Sever của Bạn Cay Tôi À', invite: 'DBx8HtCn9Y', members: 6840, ...creator('Bạn Cay Tôi À?', '157K', 'UC_Kfu-XiwH0WKTRSMD9st_Q') },
+  { id: '772000064142966784', name: 'Trung Tâm Nghiên Cứu OBS', invite: 'DS2JwFQPx2', members: 6608, ...creator('Desmond Vũ', '160K', 'UCog3Th5YoH5cuosdwaavGFg'), discoverable: true },
+  { id: '1275856532914831400', name: 'Hội những người khum quạo', invite: 'xrNa6eXsar', members: 7336, ...creator('Bảo Khum Quạo', '131K', 'UCuoMvVoKlLtk_rrzBateLWQ') },
+  { id: '622677639693467659', name: 'Bộ lạc Bí Ngô Gaming', invite: 'bingogaming', members: 3645, ...creator('Bí Ngô Gaming', '165K', 'UCX_ljWzaqrzePh1OoXjV-MA') },
+  { id: '1411624210194890757', name: 'Làng Chài Ki Ki', invite: 'dfb3MhPJ7f', members: 4529, ...creator('Ki Ki', '78.5K', 'UCZPSuoFIOD9T8D2GOujB9HA') },
+];

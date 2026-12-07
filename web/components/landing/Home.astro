@@ -9,7 +9,8 @@ import * as DATA from '../../data/landing.mjs';
 interface Props { locale: 'vi' | 'en' }
 const { locale } = Astro.props;
 const t = (vi: string, en: string) => (locale === 'vi' ? vi : en);
-const { HERO_SCENES, MAIN_FEATURES, DASHBOARD_SHOTS, ALL_FEATURES, TESTIMONIALS } = DATA.localize(DATA, locale);
+const { HERO_SCENES, MAIN_FEATURES, DASHBOARD_SHOTS, ALL_FEATURES, TESTIMONIALS, SERVERS } = DATA.localize(DATA, locale);
+const compact = new Intl.NumberFormat('en-US', { notation: 'compact', maximumSignificantDigits: 3 });
 const home = locale === 'vi' ? '/' : '/en/';
 
 const { name, links } = BRAND;
@@ -38,10 +39,16 @@ const [bigVoice, ...restVoices] = TESTIMONIALS;
 const sideVoices = restVoices.slice(0, 5);
 const underVoices = restVoices.slice(5);
 // localhost bị CORS của API chặn nên lúc dev dùng số lấy từ /dashboard/status (18/11/2026), trả về chậm như API thật
-const statsMock = import.meta.env.DEV ? { servers: 21202, users: 5612318, country: 'VN' } : null;
+const statsMock = import.meta.env.DEV
+    ? { servers: 21202, users: 5612318, country: 'VN', communities: Object.fromEntries(SERVERS.map((server) => [server.id, { members: server.members + 37, subs: server.subs ? Math.round(parseFloat(server.subs) * (server.subs.endsWith('M') ? 1e6 : 1e3)) + 1000 : null }])) }
+    : null;
 const heroSlots = Array.from({ length: Math.max(...HERO_SCENES.map((scene) => scene.length)) }, (_, i) => ({ item: HERO_SCENES.find((scene) => scene[i])[i], off: !HERO_SCENES[0][i] }));
 const arrow = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6"/></svg>';
 const check = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
+const flower = 'M24 12c0 1.2-1.95 2.1-2.25 3.15-.3 1.05.6 3 0 3.9-.6.9-2.85.45-3.75 1.2-.9.75-1.2 2.7-2.25 3.15-1.05.45-2.55-1.2-3.75-1.2-1.2 0-2.7 1.5-3.75 1.2C7.2 23.1 6.9 20.85 6 20.25c-.9-.6-3-.3-3.75-1.2-.75-.9.3-2.7 0-3.9C1.95 13.95 0 13.2 0 12s1.95-2.1 2.25-3.15c.3-1.05-.6-3 0-3.9.6-.9 2.85-.45 3.75-1.2C6.9 3 7.2 1.05 8.25.6 9.3.15 10.8 1.8 12 1.8c1.2 0 2.7-1.5 3.75-1.2C16.8.9 17.1 3 18 3.75c.9.75 3 .3 3.75 1.2.75.9-.3 2.7 0 3.9.3 1.2 2.25 1.95 2.25 3.15Z';
+const discover = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${flower}"/><path class="glyph" d="M17.69 12A5.69 5.69 0 1 0 12 17.69V19a7 7 0 1 1 0-14 7 7 0 0 1 0 14v-1.31A5.69 5.69 0 0 0 17.69 12Z"/><path class="glyph" d="M13.87 12c0-1.79-.33-3.35-.81-4.4C12.52 6.41 12.05 6.3 12 6.3c-.05 0-.52.1-1.05 1.28a11.03 11.03 0 0 0-.82 4.41c0 1.79.33 3.35.82 4.4.53 1.18 1 1.29 1.05 1.29V19c-1.76 0-3.18-3.13-3.18-7S10.24 5 12 5c1.76 0 3.18 3.13 3.18 7s-1.42 7-3.18 7v-1.31c.05 0 .52-.1 1.06-1.28.48-1.06.8-2.62.8-4.41Z"/><path class="glyph" d="M17.73 11.32v1.32H6.27v-1.32h11.46Z"/></svg>`;
+const youtube = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8ZM9.6 15.6l6.2-3.6-6.2-3.6z"/></svg>';
+const people = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14.5 8a3 3 0 1 0-2.7-4.3c-.2.4.06.86.44 1.12a5 5 0 0 1 2.14 3.08c.01.06.06.1.12.1ZM18.44 17.27c.15.43.54.73 1 .73h1.06c.83 0 1.5-.67 1.5-1.5a7.5 7.5 0 0 0-6.5-7.43c-.55-.08-.99.38-1.1.92-.06.3-.15.6-.26.87-.23.58-.05 1.3.47 1.63a9.53 9.53 0 0 1 3.83 4.78ZM12.5 9a3 3 0 1 1-6 0 3 3 0 0 1 6 0ZM2 20.5a7.5 7.5 0 0 1 15 0c0 .83-.67 1.5-1.5 1.5a.2.2 0 0 1-.2-.16c-.2-.96-.56-1.87-.88-2.54-.1-.23-.42-.15-.42.1v2.1a.5.5 0 0 1-.5.5h-8a.5.5 0 0 1-.5-.5v-2.1c0-.25-.31-.33-.42-.1-.32.67-.67 1.58-.88 2.54a.2.2 0 0 1-.2.16A1.5 1.5 0 0 1 2 20.5Z"/></svg>';
 const star = '<svg class="star" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="m12 2.8 2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3-4.6-4.4 6.3-.9Z"/></svg>';
 ---
 <Page locale={locale} title={title} description={description} path={home} keywords={keywords} schema={schema} embed={homeEmbed} image={image}>
@@ -78,6 +85,28 @@ const star = '<svg class="star" viewBox="0 0 24 24" fill="currentColor" stroke="
         </section>
 
         <section class="features paper" id="features">
+            <div class="servers" id="servers">
+                <div class="server-rail" data-reveal>
+                    <div class="server-track" style={`--n:${SERVERS.length}`}>
+                        {[0, 1].map((copy) => SERVERS.map((server) => (
+                            <a class="server" href={`https://discord.gg/${server.invite}`} target="_blank" rel="noopener noreferrer" aria-hidden={copy ? 'true' : undefined} tabindex={copy ? -1 : undefined}>
+                                <img src={`/landing/servers/${server.id}.webp`} alt="" width="48" height="48" loading="lazy">
+                                <div>
+                                    <strong><span>{server.name}</span>
+                                        {server.partner && <i class="badge partner" title="Official Partner"><svg viewBox="0 0 24 24" aria-hidden="true"><path d={flower} /></svg><img src="/landing/servers/partner.webp" alt="" width="14" height="14"></i>}
+                                        {server.discoverable && <i class="badge discover" title="Discoverable Server"><Fragment set:html={discover} /></i>}
+                                    </strong>
+                                    <small><Fragment set:html={people} /><span data-count="members" data-id={server.id}>{compact.format(server.members)}</span>{server.youtube && <><b>·</b><span class="yt" data-tip={server.youtube}><Fragment set:html={youtube} /><span data-count="subs" data-id={server.id}>{server.subs}</span></span></>}</small>
+                                </div>
+                            </a>
+                        )))}
+                    </div>
+                </div>
+                <div class="wrap section-head" data-reveal style="--d:1">
+                    <h2>{t('Xuất hiện ở tất cả mọi nơi.', 'Trusted by millions.')}</h2>
+                    <p>{t(`Từ server của những YouTuber hàng triệu sub đến các cộng đồng thân quen, ${name} đang có mặt ở khắp nơi.`, `From YouTubers with millions of subscribers to close-knit hangouts, ${name} is everywhere.`)}</p>
+                </div>
+            </div>
             <div class="wrap">
                 {MAIN_FEATURES.map((feature) => (
                     <article class="feature" id={feature.id}>
@@ -249,17 +278,78 @@ const star = '<svg class="star" viewBox="0 0 24 24" fill="currentColor" stroke="
                 paint(c);
             });
             run();
-            var giveUp = setTimeout(function () { update(cached); }, 6000);
+
+            // số member và sub của các server ở landing: backend cập nhật mỗi ngày một lần, đang chờ thì chạy ký tự ngẫu nhiên như trên
+            var compactNumber = new Intl.NumberFormat('en-US', { notation: 'compact', maximumSignificantDigits: 3 });
+            var storedCommunities = null;
+            try { storedCommunities = JSON.parse(localStorage.getItem('communities') || 'null'); } catch (e) {}
+            var counts = [].slice.call(document.querySelectorAll('[data-count]')).map(function (el) { return { el: el, text: el.textContent, shown: null }; });
+            var countOf = function (data, c) { var item = data && data[c.el.dataset.id]; var n = item && item[c.el.dataset.count]; return isFinite(n) && n > 0 ? compactNumber.format(n) : ''; };
+            var countTimer = 0, countStep = 0;
+            var runCounts = function () {
+                if (reduceMotion || countTimer) return;
+                countTimer = setInterval(function () {
+                    var busy = false;
+                    countStep++;
+                    counts.forEach(function (c) {
+                        if (c.shown === null) return;
+                        if (c.shown >= 0 && countStep % 2 === 0) c.shown++;
+                        if (c.shown > c.text.length) { c.shown = null; c.el.textContent = c.text; return; }
+                        c.el.textContent = c.text.split('').map(function (ch, i) { return i < c.shown || !/\d/.test(ch) ? ch : CHARS[Math.floor(Math.random() * CHARS.length)]; }).join('');
+                        busy = true;
+                    });
+                    if (!busy) { clearInterval(countTimer); countTimer = 0; }
+                }, 55);
+            };
+            var settleCounts = function (data) {
+                if (data) try { localStorage.setItem('communities', JSON.stringify(data)); } catch (e) {}
+                counts.forEach(function (c) {
+                    var next = countOf(data, c);
+                    if (next && next !== c.text) { c.text = next; if (c.shown === null) c.shown = 0; }
+                    if (c.shown === -1) c.shown = 0;
+                    if (reduceMotion) { c.shown = null; c.el.textContent = c.text; }
+                });
+                runCounts();
+            };
+            counts.forEach(function (c) {
+                var known = countOf(storedCommunities, c);
+                if (known) { c.text = known; c.el.textContent = known; }
+                else if (!reduceMotion) c.shown = -1;
+            });
+            runCounts();
+
+            var giveUp = setTimeout(function () { update(cached); settleCounts(null); }, 6000);
             // header Visitor-Country (rule "dashboard visitor country" của Cloudflare) báo quốc gia người xem: Page.astro dùng để gợi ý đổi ngôn ngữ
             var country = function (code) { if (code) document.dispatchEvent(new CustomEvent('visitor-country', { detail: code })); };
             (statsMock ? new Promise(function (resolve) { setTimeout(function () { country(statsMock.country); resolve(statsMock); }, 1200); }) : fetch(statsUrl).then(function (res) { country(res.headers.get('visitor-country')); return res.ok ? res.json() : null; }))
                 .then(function (data) {
                     clearTimeout(giveUp);
+                    settleCounts(data && data.communities);
                     if (!valid(data, 'servers') && !valid(data, 'users')) return update(cached);
                     try { localStorage.setItem('stats', JSON.stringify({ servers: data.servers, users: data.users })); } catch (e) {}
                     update(data);
                 })
-                .catch(function () { clearTimeout(giveUp); update(cached); });
+                .catch(function () { clearTimeout(giveUp); update(cached); settleCounts(null); });
+
+            var rail = document.querySelector('.server-rail');
+            var railAnim = rail && !reduceMotion && rail.querySelector('.server-track').getAnimations()[0];
+            if (railAnim) {
+                var rate = 1, target = 1, ticking = false, last = 0;
+                var ease = function (now) {
+                    rate += (target - rate) * (1 - Math.exp(-Math.min(now - (last || now), 100) / 250));
+                    last = now;
+                    if (Math.abs(target - rate) < 0.005) rate = target;
+                    railAnim.playbackRate = rate;
+                    ticking = rate !== target;
+                    if (ticking) requestAnimationFrame(ease);
+                    else last = 0;
+                };
+                var aim = function (to) { target = to; if (!ticking) { ticking = true; requestAnimationFrame(ease); } };
+                rail.addEventListener('pointerenter', function () { aim(0.2); });
+                rail.addEventListener('pointerleave', function () { aim(1); });
+                rail.addEventListener('focusin', function () { aim(0.2); });
+                rail.addEventListener('focusout', function () { aim(1); });
+            }
 
             // xoay vòng như gallery bucketdev: thấy ≥30% đủ 3,5 giây thì từng phần mờ đi lần lượt, đổi nội dung rồi hiện lại
             var markCrop = function (figure) {
