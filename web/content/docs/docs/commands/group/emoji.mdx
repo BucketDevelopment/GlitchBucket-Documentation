@@ -1,10 +1,16 @@
 ---
 title: "😀 Emoji"
-description: "nemuri - Quản lý emoji trong máy chủ"
+description: "Nemuri - Quản lý emoji trong server"
 ---
 
 import { Code } from '@astrojs/starlight/components';
 export const highlights = ['name:', 'image:', 'input:'];
+
+Các lệnh emoji cần quyền `Manage Expressions` (trước đây gọi là `Manage Emojis and Stickers`) cho cả bạn và bot. Tên emoji dài từ 2 đến 32 ký tự, chỉ gồm chữ cái, số và dấu gạch dưới (`_`). Nếu tên bạn nhập có ký tự khác, bot sẽ tự bỏ những ký tự đó đi, và báo tên không hợp lệ nếu không còn đủ ký tự.
+
+Nếu server đã đầy slot emoji (tính riêng emoji tĩnh và emoji động), bot sẽ báo đã đạt số emoji tối đa. Bạn hãy xóa bớt emoji cũ rồi thử lại. Nếu sau 10 giây emoji vẫn chưa tải lên được vì Discord đang giới hạn tốc độ upload của server, bot sẽ báo server đang bị giới hạn, bạn hãy thử lại sau ít phút.
+
+---
 
 ## `/emoji upload`
 
@@ -14,26 +20,51 @@ Tải ảnh lên và tạo emoji mới trong máy chủ.
 
 **Bắt buộc:**
 - `name`: Tên emoji.
-- `image`: File ảnh đính kèm.
+- `image`: File ảnh đính kèm. Ảnh `.gif` sẽ tạo thành emoji động.
 
 #### Ví dụ sử dụng lệnh
 
 <Code code="/emoji upload name:bucket image:<attachment>" title="command" mark={highlights} />
 
+:::note[Note]
+Discord giới hạn dung lượng emoji (hiện là 256 KB). Nếu ảnh quá lớn hoặc không đúng định dạng, Discord sẽ từ chối và bot sẽ báo lỗi, bạn hãy nén hoặc đổi ảnh khác.
+:::
+
 ---
 
 ## `/emoji steal`
 
-Lấy emoji từ emoji custom hoặc từ URL ảnh.
+Lấy emoji từ emoji custom hoặc từ URL ảnh, thêm vào server của bạn. Bot dùng được cho cả emoji ở server khác.
 
 #### Tham số lệnh (Parameters)
 
 **Bắt buộc:**
-- `input`: Emoji custom (`<:name:id>`) hoặc URL ảnh.
+- `input`: Emoji custom (`<:name:id>`) hoặc URL ảnh. Bạn có thể dán **nhiều emoji cùng lúc** vào ô này.
 
 **Không bắt buộc:**
-- `name`: Tên emoji mới (bắt buộc khi `input` là URL).
+- `name`: Tên emoji mới (bắt buộc khi `input` là URL). Khi lấy một emoji, bỏ trống thì bot dùng tên gốc của emoji.
 
 #### Ví dụ sử dụng lệnh
 
 <Code code="/emoji steal input:<:bucket:123456789012345678>" title="command" mark={highlights} />
+
+<Code code="/emoji steal input:https://example.com/bucket.png name:bucket" title="command" mark={highlights} />
+
+#### Lấy nhiều emoji cùng lúc
+Khi `input` chứa từ 2 emoji trở lên (ví dụ bạn dán cả một đoạn tin nhắn), bot sẽ hỏi bạn muốn làm gì, chỉ mình bạn thấy:
+
+ 1. Bot gửi câu hỏi "Bạn có muốn tự động steal tất cả emoji về không?" kèm hai nút:
+    - `Có, steal hết`: Bot lần lượt thêm tất cả emoji vào server (dùng tên gốc, `name` bị bỏ qua). Emoji nào không vừa slot thì bị bỏ qua.
+    - `Cho tôi lựa từng emoji`: Bot mở một danh sách mỗi trang một emoji (kèm hình xem trước). Ở trang nào bạn muốn lấy, bấm `➕ Thêm Emoji`. Chuyển trang bằng nút bên dưới.
+ 2. Bạn có 60 giây để bấm. Quá thời gian, câu hỏi sẽ hết hiệu lực và bạn cần dùng lại lệnh.
+
+---
+
+## Lệnh prefix `steal`
+Bạn cũng có thể lấy emoji bằng prefix của server (xem bằng `/prefix list`):
+
+ - `<prefix>steal <emoji> <emoji> ...`: Lấy một hoặc nhiều emoji trong tin nhắn. Từ 2 emoji trở lên, bot cũng hỏi `Có, steal hết` hoặc `Cho tôi lựa từng emoji` như trên.
+ - `<prefix>steal https://example.com/bucket.png bucket`: Lấy ảnh từ URL, theo sau là tên emoji (bắt buộc).
+ - Reply vào một tin nhắn có emoji rồi gõ `<prefix>steal` (không ghi gì thêm): Bot lấy emoji trong tin nhắn bạn reply.
+
+Bạn cần quyền `Manage Expressions`, bot cũng cần quyền này.

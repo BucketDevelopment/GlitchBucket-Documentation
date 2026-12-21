@@ -1,6 +1,6 @@
 ---
 title: "🌐 Ngôn ngữ (Locale)"
-description: "nemuri - Đặt ngôn ngữ bot"
+description: "Nemuri - Đặt ngôn ngữ bot"
 sidebar:
   label: "🌐 Ngôn ngữ (Locale)"
   order: 50
@@ -9,14 +9,11 @@ sidebar:
 import { Code } from '@astrojs/starlight/components';
 export const highlights = ['lang:', 'override_guilds:'];
 
-Bởi mặc định, chúng tôi sẽ lấy ngôn ngữ dựa trên cài đặt Discord của bạn, sau đó sẽ lấy ngôn ngữ của máy chủ làm dự phòng. Nếu không thể lấy cả 2, chúng tôi sẽ tự trả về cài đặt mặc định bằng tiếng Anh của phần đó.
+Bot hiện hỗ trợ tiếng Việt và tiếng Anh (US). Có hai nơi để đặt ngôn ngữ: ngôn ngữ của **bạn** (`/language me`) và ngôn ngữ của **server** (`/language server`). Bot chọn ngôn ngữ như sau:
 
-Nếu bạn đã cài đặt ngôn ngữ máy chủ thông qua `/language server`, tất cả các lệnh được sử dụng trong máy chủ sẽ được lấy theo ngôn ngữ được cài đặt qua lệnh này.
-
-Nếu bạn đã cài đặt ngôn ngữ của bản thân thông qua `/language me`, có 2 trường hợp xảy ra:
- - Nếu bạn không chỉnh để ghi đè cài đặt máy chủ (sử dụng `override_guilds:False`), tất cả các lệnh được sử dụng trong máy chủ sẽ được lấy theo ngôn ngữ được cài đặt của máy chủ. 
- - Nếu máy chủ không cài đặt ngôn ngữ thông qua `/language server`, hoặc bạn ghi đè cài đặt máy chủ (`override_guilds:True`), tất cả các lệnh được sử dụng trong máy chủ sẽ được lấy theo ngôn ngữ cài đặt theo bạn.
-
+ - **Câu trả lời riêng cho bạn** (khi bạn dùng slash command): bot dùng ngôn ngữ bạn đã đặt bằng `/language me`. Nếu bạn chưa đặt, bot lấy theo ngôn ngữ Discord của bạn.
+ - **Nội dung bot gửi cho cả server** (nhật kí bot, thông báo moderation, giveaway, ...): bot dùng ngôn ngữ của server đã đặt bằng `/language server`. Nếu server chưa đặt, bot lấy theo ngôn ngữ ưu tiên của server trong Discord (có khi server bật Community), không có thì dùng tiếng Anh.
+ - **Những nơi bot trả lời không qua slash command** (như lệnh prefix): bot dùng ngôn ngữ của server. Nếu bạn đặt `override_guilds:True` ở `/language me`, những nơi này sẽ dùng ngôn ngữ của bạn thay vì ngôn ngữ server.
 
 :::caution[Chú ý]
 Khối lệnh này chỉ xác định ngôn ngữ về **các tin nhắn bot gửi về cho bạn thông qua lệnh**. Các thành phần như _mô tả lệnh, mô tả tham số_, ... do Discord xử lí và sẽ lấy theo ngôn ngữ bạn cài đặt trong Discord. Việc này chỉ có thể thay đổi bằng cách bạn thay đổi ngôn ngữ của Discord.
@@ -30,30 +27,32 @@ Chúng tôi khuyến khích bạn nên cài đặt ngôn ngữ của bot cùng v
 ---
 
 ## `/language server` - Đặt ngôn ngữ máy chủ
-Lệnh này sẽ đặt ngôn ngữ của máy chủ
+Lệnh này sẽ đặt ngôn ngữ của server. Cần quyền `Administrator`, cooldown **1 lần mỗi 10 giây**. Mỗi lần đổi, bot sẽ ghi lại vào [Nhật kí Bot](/commands/group/logging) nếu server đã bật.
 
 <h4>Tham số lệnh (Parameters)</h4>
 
 _Bắt buộc:_
- - `lang`: Chọn một ngôn ngữ
+ - `lang`: Chọn một ngôn ngữ trong danh sách gợi ý: `Tiếng Việt (Vietnamese)`, `English, US (English, US)` hoặc `Default`. Chọn `Default` để xóa cài đặt ngôn ngữ của server, bot sẽ quay về cách chọn mặc định ở trên
 
 <h4>Ví dụ sử dụng lệnh</h4>
 
 Lệnh này sẽ chỉnh ngôn ngữ máy chủ của bạn thành Tiếng Việt
-<Code code="/language server lang:Vietnamese (Tiếng Việt)" title="command" mark={highlights} />
+<Code code="/language server lang:Tiếng Việt (Vietnamese)" title="command" mark={highlights} />
 
 
 ---
 
 ## `/language me` - Đặt ngôn ngữ cho chính bạn, để hiển thị lệnh
-Đặt ngôn ngữ cho chính bạn, để hiển thị lệnh
+Đặt ngôn ngữ cho chính bạn, để hiển thị lệnh. Mọi member đều dùng được, cooldown **1 lần mỗi 10 giây**. Cài đặt này áp dụng cho bạn ở mọi server.
 
 <h4>Tham số lệnh (Parameters)</h4>
 
 _Bắt buộc:_
- - `lang`: Chọn một ngôn ngữ
- - `override_guilds`: Có ghi đè cài đặt ngôn ngữ của máy chủ hay không
+ - `lang`: Chọn một ngôn ngữ trong danh sách gợi ý (giống `/language server`). Chọn `Default` để xóa cài đặt của bạn, bot sẽ lấy theo ngôn ngữ Discord
+
+_Không bắt buộc:_
+ - `override_guilds`: Có ưu tiên ngôn ngữ của bạn hơn ngôn ngữ của server ở những nơi bot đang dùng ngôn ngữ server (như lệnh prefix) hay không, _mặc định: không_
 
 <h4>Ví dụ sử dụng lệnh</h4>
-Lệnh này sẽ chỉnh ngôn ngữ của bạn thành Tiếng Việt, và ghi đè cài đặt ngôn ngữ của các máy chủ khác
-<Code code="/language me lang:Vietnamese (Tiếng Việt) override_guilds:True" title="command" mark={highlights} />
+Lệnh này sẽ chỉnh ngôn ngữ của bạn thành Tiếng Việt, và ưu tiên ngôn ngữ của bạn hơn ngôn ngữ của server
+<Code code="/language me lang:Tiếng Việt (Vietnamese) override_guilds:True" title="command" mark={highlights} />

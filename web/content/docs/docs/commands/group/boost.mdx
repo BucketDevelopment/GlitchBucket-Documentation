@@ -1,0 +1,77 @@
+---
+title: "💎 Boost"
+description: "Nemuri - Set tin nhắn cảm ơn khi có member boost server"
+sidebar:
+  label: "💎 Boost"
+  order: 56
+---
+
+import { Code } from '@astrojs/starlight/components';
+
+:::note[Dashboard]
+**Boost** đã có trên [Dashboard](https://bot.tudubucket.dev/dashboard/?to=/:server/boost). Trên Dashboard, bạn có thể xem, tạo và chỉnh sửa tin nhắn Boost trực quan hơn, có preview giống hệt trong Discord mà không cần nhớ cú pháp lệnh.
+:::
+
+<h4>Vấn đề</h4>
+Mỗi lần có member boost server, Discord chỉ gửi một dòng thông báo mặc định rất đơn giản vào system channel. Bạn muốn cảm ơn người boost bằng một tin nhắn xịn hơn: có embed, có hình, có đề cập người đó, và gửi vào đúng kênh bạn muốn.
+
+<h4>Giải pháp</h4>
+Khối lệnh `/boost` giúp bạn đặt một tin nhắn riêng cho nemuri gửi ngay khi có member boost server. Tin nhắn hỗ trợ [BucketScript](/bucketscript/functions) và [Embed](/bucketscript/embed), nên bạn có thể dùng mọi placeholder như `{user_mention}`, `{server_name}`, `{server_boostcount}`, ... Ở tin nhắn Boost, `{user}` chính là người vừa boost server.
+
+Cần quyền `Manage Messages` để dùng các lệnh bên dưới. Bot cần quyền `View Channel`, `Send Messages` và `Embed Links` ở kênh được chọn.
+
+:::caution[Chú ý]
+Bot chỉ biết có người boost khi Discord gửi thông báo boost vào **system channel** của server. Vì vậy bạn cần:
+ - Đã chọn một system channel ở **Server Settings** → **Engagement** → **System Messages Channel**
+ - Đã bật **Send a message when someone boosts this server** cũng ở mục **Engagement**
+ - Bot có quyền `View Channel` ở system channel
+
+Nếu thiếu một trong các điều kiện trên, sau khi dùng `/boost set` hoặc `/boost test`, bot sẽ nhắc bạn cần bật phần nào.
+:::
+
+---
+
+## `/boost set` - Đặt tin nhắn Boost
+Đặt tin nhắn Boost. Bot sẽ mở hộp thoại để bạn chọn kênh và nhập tin nhắn ([Tích hợp BucketScript](/bucketscript/functions)). Nếu server đã có tin nhắn Boost, hộp thoại sẽ hiện sẵn kênh và nội dung cũ để bạn sửa.
+
+Trong hộp thoại có 2 ô:
+ - **Đặt kênh**: Kênh text mà bot sẽ gửi tin nhắn Boost vào. Kênh này không nhất thiết phải là system channel
+ - **Tin nhắn**: Nội dung tin nhắn, tối đa 1990 ký tự
+
+Sau khi bấm gửi, bot sẽ kiểm tra quyền của mình ở kênh vừa chọn. Nếu đủ quyền, tin nhắn Boost được lưu và bot hiện lại cài đặt hiện tại để bạn xem.
+
+<h4>Tham số lệnh (Parameters)</h4>
+_Không có tham số_
+
+<h4>Ví dụ sử dụng lệnh</h4>
+Lệnh này sẽ set một tin nhắn cảm ơn có đề cập người boost và số boost hiện tại của server:
+<Code code="/boost set" title="command" />
+
+Sau đó, bạn chọn kênh và nhập tin nhắn vào hộp thoại:
+<Code code="Cảm ơn {user_mention} đã boost {server_name}! Server hiện có {server_boostcount} boost (level {server_boostlevel})" />
+
+---
+
+## `/boost clear` - Xóa tin nhắn Boost
+Xóa tin nhắn Boost. Sau khi xóa, bot sẽ không gửi gì khi có người boost nữa (Discord vẫn gửi thông báo mặc định vào system channel như bình thường).
+
+Nếu server chưa có tin nhắn Boost nào, bot sẽ nhắc bạn tạo một cái bằng `/boost set`.
+
+<h4>Tham số lệnh (Parameters)</h4>
+_Không có tham số_
+
+<h4>Ví dụ sử dụng lệnh</h4>
+<Code code="/boost clear" title="command" />
+
+---
+
+## `/boost test` - Thử tin nhắn Boost
+Bot sẽ gửi thử tin nhắn Boost vào kênh đã cài đặt, coi bạn như người vừa boost. Dùng lệnh này để xem tin nhắn hiển thị ra sao trước khi có người boost thật.
+
+Nếu bot không lấy được kênh đã cài đặt (ví dụ kênh đã bị xóa), hoặc thiếu quyền `View Channel`, `Send Messages`, `Embed Links`, `Read Message History` ở kênh đó, bot sẽ báo lỗi và không gửi gì cả. Hãy dùng lại `/boost set` để chọn kênh khác hoặc cấp lại quyền cho bot.
+
+<h4>Tham số lệnh (Parameters)</h4>
+_Không có tham số_
+
+<h4>Ví dụ sử dụng lệnh</h4>
+<Code code="/boost test" title="command" />

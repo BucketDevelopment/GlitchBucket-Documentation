@@ -1,21 +1,78 @@
 ---
 title: "/collections"
-description: "nemuri - Xem các ảnh được yêu thích bởi bạn"
+description: "Nemuri - Xem các ảnh được yêu thích bởi bạn"
+sidebar:
+  label: "/collections"
+  order: 3.5
 ---
 
 import { Code } from '@astrojs/starlight/components';
-export const highlights = []
+export const highlights = [];
 
+## Mô tả
+Lệnh này hiển thị **Bộ sưu tập** của bạn, nơi chứa những bức ảnh bạn đã lưu lại từ [`/artwork`](/commands/single/artwork), [`/illustration`](/commands/single/illustration) và [`/r18`](/commands/single/r18). Từ đây bạn có thể lật qua từng trang để xem lại, và xóa những bức ảnh không còn muốn giữ.
+
+Mỗi trang hiển thị tối đa **4 bức ảnh**, bức nào bạn lưu gần nhất sẽ nằm trên cùng. Dưới mỗi ảnh có tên tác giả, tiêu đề, ID bài đăng trên Pixiv và thời điểm bạn lưu ảnh đó.
+
+:::caution[Chú ý]
+- Tin nhắn của `/collections` hiển thị công khai trong kênh, ai cũng thấy được ảnh bạn đã lưu. Tuy nhiên chỉ **bạn** mới bấm được các nút và menu bên dưới, người khác bấm vào sẽ nhận được thông báo không có quyền.
+- Ảnh NSFW chỉ hiện ở kênh NSFW. Ở các kênh khác, bot sẽ thay ảnh đó bằng một ảnh che. Nếu muốn xem ảnh NSFW trong bộ sưu tập, hãy dùng lệnh ở kênh NSFW.
+- Các nút và menu sẽ bị khóa nếu bạn không thao tác gì trong 2 phút. Lúc đó chỉ cần dùng lại `/collections`.
+:::
+
+## Tham số lệnh (Parameters)
+Lệnh này không có tham số.
+
+## Ví dụ sử dụng lệnh
+<Code code="/collections" title="command" mark={highlights} />
 
 ---
 
-## `/collections` - Xem các ảnh được yêu thích bởi bạn
-Xem các ảnh được yêu thích bởi bạn
+## Lưu ảnh vào bộ sưu tập
+Mỗi ảnh mà [`/artwork`](/commands/single/artwork), [`/illustration`](/commands/single/illustration) hoặc [`/r18`](/commands/single/r18) gửi ra đều có hai nút ngay bên dưới:
 
-<h4>Tham số lệnh (Parameters)</h4>
-_Bắt buộc:_
+ - `⚠️ Báo cáo nội dung`: Báo cáo ảnh với đội kiểm duyệt (xem [Báo cáo ảnh](/commands/single/artwork#báo-cáo-ảnh))
+ - `💖 Lưu vào Bộ sưu tập!`: Lưu ảnh đó vào bộ sưu tập của bạn
 
+Để lưu ảnh, bạn chỉ cần bấm `💖 Lưu vào Bộ sưu tập!`. Bot sẽ trả lời riêng cho bạn (chỉ mình bạn thấy) rằng ảnh đã được lưu. Nếu bạn bấm vào ảnh đã lưu từ trước, bot sẽ báo là bạn đã lưu ảnh đó rồi, ảnh không bị lưu trùng.
 
-<h4>Ví dụ sử dụng lệnh</h4>
+:::note[Note]
+Nút này hoạt động với **mọi user**, không riêng user lệnh. Nghĩa là nếu có người khác gửi một bức ảnh đẹp, bạn vẫn có thể bấm `💖 Lưu vào Bộ sưu tập!` để lưu bức ảnh đó vào bộ sưu tập của riêng mình.
 
-<Code code="/collections " title="command" mark={highlights} />
+Bộ sưu tập không giới hạn số lượng ảnh. Nút này chỉ dùng để lưu, không có tác dụng bỏ lưu. Để xóa ảnh khỏi bộ sưu tập, hãy làm theo hướng dẫn bên dưới.
+:::
+
+---
+
+## Lật trang
+Khi bộ sưu tập có nhiều hơn 4 ảnh, hai nút điều hướng sẽ xuất hiện ở hàng dưới cùng:
+
+ - `⬅️ Trước`: Quay lại trang trước (bị khóa khi bạn đang ở trang đầu)
+ - `➡️ Sau`: Sang trang tiếp theo (bị khóa khi bạn đang ở trang cuối)
+
+Số trang hiện tại được ghi ở footer của tin nhắn, ví dụ `Trang 2/5`. Nếu bộ sưu tập chỉ có tối đa 4 ảnh, hai nút này sẽ không xuất hiện.
+
+Nút `🛑 Dừng` luôn nằm ở cuối hàng. Khi bấm, toàn bộ nút và menu bị khóa, tin nhắn giữ nguyên nội dung hiện tại.
+
+---
+
+## Xóa ảnh khỏi bộ sưu tập
+Việc xóa ảnh cần vài bước bấm, được thực hiện bằng menu ở **hàng trên cùng** của tin nhắn, có chữ `Chọn ảnh để xóa khỏi bộ sưu tập`:
+
+ 1. Dùng `/collections`, rồi lật tới trang có ảnh bạn muốn xóa bằng `⬅️ Trước` / `➡️ Sau`.
+ 2. Bấm vào menu `Chọn ảnh để xóa khỏi bộ sưu tập`. Menu liệt kê các ảnh **đang hiện trên trang đó**, mỗi dòng có biểu tượng `🗑️`, tiêu đề ảnh, tên tác giả và ID.
+ 3. Chọn bức ảnh muốn xóa. Bạn có thể chọn **nhiều ảnh** cùng lúc trong cùng một trang.
+ 4. Đóng menu lại (bấm ra ngoài menu, hoặc bấm nút xác nhận nếu bạn đang dùng điện thoại). Bot sẽ xóa ngay các ảnh đã chọn, **không hỏi lại**.
+
+Sau khi xóa, tin nhắn tự cập nhật với dòng thông báo `Đã xóa N ảnh khỏi bộ sưu tập.`, các ảnh còn lại sẽ dồn lên. Nếu bạn xóa hết toàn bộ ảnh, bot sẽ báo là bạn chưa có bức họa nào trong bộ sưu tập.
+
+:::caution[Chú ý]
+Ảnh đã xóa không khôi phục được. Muốn lấy lại, bạn phải tìm lại đúng bức ảnh đó và bấm `💖 Lưu vào Bộ sưu tập!` một lần nữa, nên hãy chắc chắn trước khi đóng menu.
+:::
+
+---
+
+## Giới hạn sử dụng
+ - Cooldown: **3 lần** mỗi 25 giây
+ - Lệnh dùng được cả trong server, DM và khi bạn cài bot vào tài khoản cá nhân (user install)
+ - Nếu bạn chưa lưu bức ảnh nào, bot sẽ báo bộ sưu tập đang trống. Hãy thử dùng [`/artwork`](/commands/single/artwork) rồi bấm `💖 Lưu vào Bộ sưu tập!`

@@ -1,0 +1,36 @@
+---
+title: "/imagelink"
+description: "Nemuri - Tải ảnh lên Discord và lấy link ảnh"
+sidebar:
+  label: "/imagelink"
+  order: 12
+---
+
+import { Code } from '@astrojs/starlight/components';
+export const highlights = ['image:'];
+
+## Mô tả
+Lệnh này giúp bạn lấy **link ảnh** từ một ảnh bất kì. Bạn chỉ cần đính kèm ảnh vào lệnh, bot sẽ đăng lại ảnh đó lên kênh và gửi kèm link ảnh để bạn sao chép.
+
+Link ảnh rất hữu ích khi bạn cần điền ảnh vào những chỗ yêu cầu một đường dẫn, ví dụ ảnh của embed trong BucketScript mà không cần tự tìm chỗ upload ảnh.
+
+Sau khi dùng lệnh, bot sẽ gửi cho bạn:
+ - Link ảnh đầy đủ
+ - Link ảnh dạng khối code để bạn sao chép nhanh
+ - Link ảnh rút gọn, không kèm phần tham số phía sau, để bạn dán vào Discord
+
+:::caution[Chú ý]
+Ảnh được lưu ngay trong tin nhắn mà bot gửi. Nếu bạn **xóa tin nhắn đó hoặc xóa luôn kênh**, link ảnh sẽ không còn dùng được nữa. Hãy để tin nhắn lại (hoặc dùng lệnh này ở một kênh riêng của bạn) nếu bạn còn cần link.
+:::
+
+:::note[Note]
+Lệnh này dùng được ở mọi nơi: trong server, trong DM với bot và cả khi bạn cài bot vào tài khoản cá nhân. Mỗi người dùng được 2 lần mỗi 10 giây.
+:::
+
+## Tham số lệnh (Parameters)
+_Bắt buộc:_
+ - `image`: Ảnh cần lấy link. Phải là file ảnh, và không vượt quá giới hạn tải lên của nơi bạn dùng lệnh (server cấp Boost cao có giới hạn lớn hơn)
+
+## Ví dụ sử dụng lệnh
+Lệnh này sẽ tải ảnh bạn đính kèm lên và trả về link ảnh
+<Code code="/imagelink image:<attachment>" title="command" mark={highlights} />

@@ -1,6 +1,6 @@
 ---
 title: "Gói & Giới hạn"
-description: "nemuri - Giới hạn tính năng theo từng gói (plan) của server"
+description: "Nemuri - Giới hạn tính năng theo từng gói (plan) của server"
 ---
 
 import { Code } from '@astrojs/starlight/components';
@@ -11,6 +11,33 @@ Mỗi server đều có 1 gói (plan). Gói quyết định số lượng tối 
 Xem gói hiện tại, thời hạn, và số lượng đã dùng/tối đa của từng tính năng trong server.
 
 <Code code="/premium info" title="command" />
+
+---
+
+## `/premium customize`
+Đổi profile của nemuri riêng cho server của bạn: tên hiển thị, avatar, banner, bio và name style. Đây là quyền lợi của gói **Plus** trở lên (gồm Extended, Custom và Whitelabel), server dùng gói Default sẽ được bot báo cần nâng cấp. Cần quyền `Manage Server`.
+
+Thay đổi chỉ áp dụng trong server của bạn và có hiệu lực ngay, các server khác vẫn thấy nemuri như bình thường. Nếu muốn xem trước trực quan hơn, bạn có thể chỉnh ở trang **Premium** → **Profile** trên [Dashboard](https://bot.tudubucket.dev/dashboard).
+
+Sau khi dùng lệnh, bot gửi một bảng chỉ mình bạn thấy, hiện profile hiện tại của bot với từng mục là **Mặc định** hoặc **Riêng của server**. Bạn mở menu **Chọn mục muốn đổi** rồi chọn một trong các mục sau, bot sẽ mở hộp thoại tương ứng:
+
+| Mục | Hộp thoại | Giới hạn |
+|-----|-----------|----------|
+| **Tên hiển thị** | Nhập tên bot hiện trong server | Tối đa 32 ký tự, để trống để dùng tên mặc định |
+| **Bio** | Nhập bio, hiện trong profile khi member bấm vào bot | Tối đa 190 ký tự, để trống để dùng bio mặc định |
+| **Avatar** | Tải lên ảnh avatar riêng | PNG, JPG, GIF hoặc WEBP, tối đa 4 MB |
+| **Banner** | Tải lên ảnh banner riêng | PNG, JPG, GIF hoặc WEBP, tối đa 4 MB, ảnh ngang tỉ lệ 5:2 là đẹp nhất |
+| **Name style** | Chọn **Font**, **Hiệu ứng** và nhập **Màu** của tên bot | Xem bên dưới |
+| **Đặt lại** | Chọn một hoặc nhiều mục muốn đưa về mặc định của bot | |
+
+Với **Name style**:
+ - **Font:** Default, Sakura, Jellybean, Modern, Medieval, 8Bit, Vampyre, Tempo, Monkey Bars, Mainframe, Headbang hoặc Journal
+ - **Hiệu ứng:** Solid, Gradient, Neon, Toon, Pop, Prism hoặc Gummy
+ - **Màu:** Nhập mã hex cách nhau bằng dấu phẩy, ví dụ `#ff6fc2, #7cb8ff`. Gradient cần 2 màu, Gummy cần 4 màu, Prism cần 5 màu, các hiệu ứng còn lại chỉ cần 1 màu. Nhập thiếu màu thì bot sẽ nhắc bạn nhập đủ
+
+Mỗi lần bạn đổi xong một mục, bảng sẽ tự cập nhật và bot báo đã cập nhật profile. Nếu Discord từ chối thay đổi, bot sẽ báo lí do để bạn thử lại.
+
+<Code code="/premium customize" title="command" />
 
 ---
 
@@ -40,6 +67,8 @@ Xem gói hiện tại, thời hạn, và số lượng đã dùng/tối đa củ
 | Người nhận ủng hộ | 10 | 30 | 60 |
 | Role phần thưởng ủng hộ | 10 | 25 | 50 |
 | Kênh nhận ủng hộ | 10 | 25 | 50 |
+| User bị uwu-lock cùng lúc | 50 | 300 | 600 |
+| Kênh bị uwu-lock cùng lúc | 2 | 6 | 14 |
 
 :::note[Server cũ]
 Server đã thêm bot trước ngày **01/11/2026** được giữ lại giới hạn cũ nếu giới hạn cũ cao hơn Default: Autoresponder **50**, Form **10**, Sticky Message **6**, Custom Role **100**, Item **10**, Role ưu tiên mỗi panel ticket **5**.

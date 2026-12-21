@@ -1,17 +1,21 @@
 ---
 title: "👋 Greeting/Farewell"
-description: "nemuri - Set tin nhắn chào mừng/tạm biệt"
+description: "Nemuri - Set tin nhắn chào mừng và tạm biệt"
 sidebar:
   label: "👋 Greeting/Farewell"
   order: 55
 ---
 
 import { Code } from '@astrojs/starlight/components';
-export const highlights = ['template:', 'giveaway:', 'reward:', 'duration:', 'winners:', 'channel:', 'template:', 'requirements:', 'blacklists:', 'bypasses:', 'multipliers:', 'color:', 'button_color:', 'button_emoji:', 'requires_join_before:', 'image:']
+export const highlights = ['channel:']
 
 :::note[Dashboard]
 **Greeting & Farewell** đã có trên [Dashboard](https://bot.tudubucket.dev/dashboard/?to=/:server/greeting). Trên Dashboard, bạn có thể xem, tạo và chỉnh sửa Greeting & Farewell trực quan hơn, có preview giống hệt trong Discord mà không cần nhớ cú pháp lệnh.
 :::
+
+Nhóm lệnh này giúp bot tự gửi tin nhắn khi có member vào server (`/greeting`), khi member rời server (`/farewell`), và khi có member boost server (xem [Boost](/commands/group/boost/)). Tin nhắn dùng được [BucketScript](/bucketscript/functions), nên bạn có thể ping member, đính kèm embed, thêm role, ... như trong autoresponder.
+
+Các lệnh trong trang này yêu cầu user có quyền `Manage Messages`.
 
 ---
 
@@ -20,6 +24,17 @@ export const highlights = ['template:', 'giveaway:', 'reward:', 'duration:', 'wi
 
 <h4>Tham số lệnh (Parameters)</h4>
 _Không có tham số_
+
+<h4>Thao tác trong giao diện</h4>
+Sau khi gửi lệnh, hộp thoại **Nhập Tin nhắn** hiện ra với hai ô:
+ 1. `Đặt kênh`: Chọn một kênh text để bot gửi tin nhắn vào.
+ 2. `Tin nhắn`: Nhập nội dung tin nhắn (tối đa 1990 ký tự).
+
+Bấm gửi, bot sẽ lưu và trả lại một bảng tóm tắt cấu hình. Nếu server đã có sẵn tin nhắn, hộp thoại sẽ hiện sẵn kênh và nội dung hiện tại để bạn sửa tiếp.
+
+:::caution[Chú ý]
+Bạn cần có quyền `View Channel` và `Send Messages` ở kênh vừa chọn, còn bot cần `View Channel`, `Send Messages` và `Embed Links`. Nếu thiếu quyền, bot sẽ báo kênh nào đang thiếu và không lưu thay đổi. Hãy cấp quyền rồi dùng lại lệnh.
+:::
 
 <h4>Ví dụ sử dụng lệnh</h4>
 Lệnh này sẽ set một tin nhắn chào mừng với embed có tên `welcome`:
@@ -45,7 +60,7 @@ _Không có tham số_
 ---
 
 ## `/greeting test` - Thử tin nhắn chào mừng
-Lệnh này sẽ thử tin nhắn chào mừng
+Lệnh này sẽ gửi thử tin nhắn chào mừng đã lưu vào kênh đã chọn, như thể **bạn** là member vừa vào server. Bot cần thêm quyền `Read Message History` ở kênh đó để chạy thử.
 
 <h4>Tham số lệnh (Parameters)</h4>
 
@@ -59,7 +74,7 @@ _Không có tham số_
 ---
 
 ## `/farewell set` - Đặt tin nhắn Tạm biệt
-Đặt tin nhắn Tạm biệt
+Đặt tin nhắn Tạm biệt. Bot gửi tin nhắn này khi có member rời server (hoặc bị kick, ban). Cách thao tác giống hệt `/greeting set`: hộp thoại **Nhập Tin nhắn** có ô `Đặt kênh` và ô `Tin nhắn`.
 
 <h4>Tham số lệnh (Parameters)</h4>
 
@@ -89,7 +104,7 @@ _Không có tham số_
 ---
 
 ## `/farewell test` - Thử tin nhắn Tạm biệt
-Lệnh này sẽ kiểm tra & Thử tin nhắn Tạm biệt
+Lệnh này sẽ gửi thử tin nhắn Tạm biệt đã lưu vào kênh đã chọn, như thể **bạn** là member vừa rời server. Bot cần thêm quyền `Read Message History` ở kênh đó để chạy thử.
 
 <h4>Tham số lệnh (Parameters)</h4>
 

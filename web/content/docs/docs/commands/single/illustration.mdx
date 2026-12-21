@@ -1,36 +1,78 @@
 ---
 title: "/illustration"
-description: "nemuri - Tìm kiếm art trên https://pixiv.net"
+description: "Nemuri - Tìm kiếm art trên https://pixiv.net"
 sidebar:
   label: "/illustration"
   order: 3
 ---
 
+import { Code } from '@astrojs/starlight/components';
+export const highlights = ['tag:', 'search_mode:', 'sort_mode:', 'leaderboard:', 'nsfw:'];
+
 ## Mô tả
-Lệnh này giúp bạn tìm kiếm art trên https://pixiv.net một cách nhanh chóng (và có thể tùy chỉnh chất lượng)
+Lệnh này giúp bạn tìm kiếm art trên https://pixiv.net một cách nhanh chóng (và có thể tùy chỉnh chất lượng). Bot sẽ chọn ngẫu nhiên một bức ảnh trong kết quả tìm kiếm, gửi kèm tên tác giả, link bài đăng gốc, các tag của ảnh và hai nút để [lưu vào bộ sưu tập](/commands/single/artwork#lưu-ảnh-vào-bộ-sưu-tập) hoặc [báo cáo](/commands/single/artwork#báo-cáo-ảnh).
 
 :::caution[Chú ý]
 Chúng tôi không đảm bảo 100% rằng lệnh chỉ trả về các ảnh an toàn trong môi trường làm việc (ảnh không phản cảm, hoặc gọi là SFW).
 :::
 
 :::note[Note]
-Chất lượng ảnh có thể thấp tùy vào tag bạn tìm kiếm. Chúng tôi khuyên bạn nên sử dụng lệnh [`/artwork`](/commands/singleartwork) hoặc [`/r18`](/commands/single/r18) của bot nếu như bạn muốn tìm một bức ảnh có chất lượng ảnh trung bình sau mỗi kết quả ở mức cao.
+Chất lượng ảnh có thể thấp tùy vào tag bạn tìm kiếm. Nên dùng lệnh [`/artwork`](/commands/single/artwork) hoặc [`/r18`](/commands/single/r18) của bot nếu như bạn muốn tìm một bức ảnh có chất lượng ảnh trung bình sau mỗi kết quả ở mức cao.
+
+Bot tự bỏ qua manga, ảnh hướng dẫn vẽ (tutorial) và bài đăng có hơn 10 ảnh. Nếu bài đăng có nhiều ảnh, bot chỉ gửi ngẫu nhiên một ảnh trong đó, bạn có thể xem đủ các ảnh còn lại ở link bài đăng gốc.
 :::
 
 ## Tham số lệnh (Parameters)
 _Bắt buộc_:
- - `tag`: Tìm kiếm ảnh liên quan tới `tag`
+ - `tag`: Tìm kiếm ảnh liên quan tới `tag`. Bạn có thể nhập tag tiếng Nhật, tiếng Anh, tên nhân vật, ... Dấu `_` sẽ được đổi thành dấu cách
 
 _Không bắt buộc_:
- - `search_mode`: Chọn chế độ tìm kiếm, _mặc định: theo tag_
+ - `search_mode`: Chọn chế độ tìm kiếm, nếu không chọn thì bot dùng cách tìm mặc định của Pixiv
+   - `Phù hợp với thẻ một phần`: Tìm ảnh có tag chứa `tag` bạn nhập
+   - `Phù hợp chính xác với thẻ`: Chỉ tìm ảnh có tag trùng khớp hoàn toàn với `tag`
+   - `Tiêu đề & Chú thích`: Tìm theo tiêu đề và phần chú thích của bài đăng, thay vì tag
+   - `Không`: Giống như không chọn
  - `sort_mode`: Chọn chế độ sắp xếp tìm kiếm, _mặc định: không_
- - `leaderboard`: Chọn hình ảnh hàng đầu của phạm vi ngày cụ thể, _mặc định: hàng tuần + hàng ngày_
+   - `Phổ biến giảm dần`: Ảnh được yêu thích nhiều nhất lên trước
+   - `Ngày tăng dần`: Ảnh cũ nhất lên trước
+   - `Ngày giảm dần`: Ảnh mới nhất lên trước
+ - `leaderboard`: Chỉ chọn trong những ảnh hàng đầu của một phạm vi ngày, _mặc định: không giới hạn thời gian_
+   - `Hàng ngày`, `Hàng tuần`, `Hàng tháng`: Chỉ lấy ảnh trong khoảng 1 ngày, 1 tuần hoặc 1 tháng gần đây
+   - `Tất cả`: Gộp kết quả của cả ngày, tuần và tháng
+   - `Không`: Giống như không chọn
  - `nsfw`: Tìm kiếm hình ảnh NSFW hay không, _mặc định: không_
+
+:::note[Note]
+Tên các lựa chọn hiển thị theo ngôn ngữ Discord của bạn, ví dụ `Hàng ngày` sẽ là `Daily` nếu Discord đang để tiếng Anh.
+:::
 
 ## Ví dụ sử dụng lệnh
 Lệnh sau sẽ tìm ảnh Yae Miko, được xếp hạng cao trong ngày
 
-import { Code } from '@astrojs/starlight/components';
-export const highlights = ['tag:', 'leaderboard:'];
+<Code code="/illustration tag:Yae Miko leaderboard:Hàng ngày" title="command" mark={highlights} />
 
-<Code code="/illustration tag:Yae Miko leaderboard:Daily" title="command" mark={highlights} />
+Lệnh sau sẽ tìm ảnh khớp chính xác với tag `Yae Miko`, sắp xếp theo độ phổ biến
+
+<Code code="/illustration tag:Yae Miko search_mode:Phù hợp chính xác với thẻ sort_mode:Phổ biến giảm dần" title="command" mark={highlights} />
+
+---
+
+## Tìm ảnh NSFW
+Bạn chỉ dùng được `nsfw:True` ở **kênh NSFW**. Một số tag nhạy cảm (như `hentai`, `sex`) cũng chỉ tìm được ở kênh NSFW, dù bạn không bật `nsfw`. Nếu dùng ở kênh thường, bot sẽ báo bạn không thể dùng tag NSFW trong kênh này.
+
+Nếu bạn muốn xem ảnh R-18 ngẫu nhiên có chất lượng tốt hơn, hãy dùng [`/r18`](/commands/single/r18).
+
+---
+
+## Lưu ý về kết quả
+Tùy vào tag, bot có thể gửi kèm cảnh báo bên dưới ảnh:
+ - Tag chỉ trả về ít kết quả (dưới 15 ảnh): Kết quả có thể có chất lượng thấp, bạn nên thử tag khác
+ - Tag dài hơn 2 từ: Kết quả sẽ rất ít hoặc kém chính xác, hãy rút ngắn tag
+
+Khi không tìm được ảnh nào, bot sẽ gợi ý bạn dùng [`/artwork`](/commands/single/artwork) (hoặc [`/r18`](/commands/single/r18) nếu bạn đang tìm ảnh NSFW).
+
+---
+
+## Giới hạn sử dụng
+ - Cooldown: **3 lần** mỗi 25 giây
+ - Lệnh dùng được cả trong server, DM và khi bạn cài bot vào tài khoản cá nhân (user install)

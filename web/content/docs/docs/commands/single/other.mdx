@@ -1,6 +1,6 @@
 ---
 title: "Các lệnh khác"
-description: "nemuri - Xem thông tin của bot, server, người dùng và ID"
+description: "Nemuri - Xem thông tin của bot, server, user và ID"
 sidebar:
   label: "Các lệnh khác"
 ---
@@ -39,7 +39,7 @@ _Không có tham số_
 ---
 
 ## `/serverinfo` - Thông tin server
-Lệnh này sẽ hiển thị thông tin về server hiện tại
+Lệnh này sẽ hiển thị thông tin về server hiện tại. Dạng prefix có thể gọi ngắn là `si`
 
 <h4>Tham số lệnh (Parameters)</h4>
 
@@ -51,7 +51,7 @@ _Không có tham số_
 ---
 
 ## `/membercount` - Số lượng thành viên
-Lệnh này sẽ hiển thị số lượng thành viên của server
+Lệnh này sẽ hiển thị số lượng thành viên của server, gồm tổng số, số member và số bot, cùng số member mới tham gia trong 24 giờ, 7 ngày và 30 ngày gần nhất. Dạng prefix có thể gọi ngắn là `mc`
 
 <h4>Tham số lệnh (Parameters)</h4>
 
@@ -65,7 +65,7 @@ _Không có tham số_
 ## `/user info` - Thông tin người dùng
 Lệnh này sẽ kiểm tra thông tin của một người dùng
 
-Lệnh ngắn: `/userinfo`
+Lệnh ngắn: `/userinfo`. Dạng prefix có thể gọi là `userinfo`, `info` hoặc `whois`
 
 <h4>Tham số lệnh (Parameters)</h4>
 
@@ -81,7 +81,7 @@ Lệnh này sẽ kiểm tra thông tin của `@tudubucket`
 ## `/user avatar` - Xem avatar
 Lệnh này sẽ hiển thị avatar của một người dùng
 
-Lệnh ngắn: `/avatar`
+Lệnh ngắn: `/avatar` (dạng prefix có thể gọi ngắn là `av`). Nếu người đó có avatar riêng trong server, bên dưới sẽ có nút **Global Avatar** và **Server Avatar** để bạn chuyển qua lại giữa hai loại avatar.
 
 <h4>Tham số lệnh (Parameters)</h4>
 
@@ -111,12 +111,14 @@ Lệnh này sẽ hiển thị banner của `@tudubucket`
 ---
 
 ## `/snowflake` - So sánh thời gian giữa 2 ID
-Lệnh này sẽ so sánh thời gian tạo giữa 2 ID Discord (tin nhắn, người dùng, server, ...), hoặc giữa `id1` với thời điểm bạn dùng lệnh. Bạn cũng có thể chuột phải vào tin nhắn, chọn **Apps** > **Snowflake this Message**.
+Lệnh này sẽ so sánh thời gian tạo giữa 2 ID Discord (tin nhắn, user, server, ...), hoặc giữa `id1` với thời điểm bạn dùng lệnh. Dạng prefix có thể gọi ngắn là `sf`, `timediff` hoặc `td`.
+
+Khi dùng dạng prefix, bạn có thể bỏ trống `id1` và **reply vào một tin nhắn** để bot lấy ID của tin nhắn đó. Mỗi user được 5 lần mỗi 12 giây.
 
 <h4>Tham số lệnh (Parameters)</h4>
 
 _Bắt buộc:_
- - `id1`: ID đầu tiên, hoặc link tin nhắn Discord
+ - `id1`: ID đầu tiên, hoặc link tin nhắn Discord (có thể bỏ trống khi dùng dạng prefix và reply vào một tin nhắn)
 
 _Không bắt buộc:_
  - `id2`: ID thứ hai, hoặc link tin nhắn Discord, _mặc định: thời điểm dùng lệnh_
@@ -124,3 +126,36 @@ _Không bắt buộc:_
 <h4>Ví dụ sử dụng lệnh</h4>
 Lệnh này sẽ so sánh thời gian giữa 2 tin nhắn
 <Code code="/snowflake id1:123456789012345678 id2:234567890123456789" title="command" mark={highlights} />
+
+### Snowflake this Message
+Cách nhanh hơn để so sánh một tin nhắn mà bạn không cần sao chép ID. Dùng được ở mọi nơi, kể cả trong DM.
+
+ 1. Nhấn chuột phải (hoặc nhấn giữ trên điện thoại) vào tin nhắn bạn muốn kiểm tra, chọn **Apps** > **Snowflake this Message**
+ 2. Một khung **Snowflake** hiện ra với ô **ID to compare with**. Bạn có thể nhập ID hoặc link của một tin nhắn khác để so sánh với tin nhắn đã chọn, hoặc **để trống** để so sánh với thời điểm hiện tại
+ 3. Gửi khung đó, bot sẽ trả về khoảng cách thời gian giữa hai ID cùng thời điểm gửi của từng cái
+
+---
+
+## `massban` - Ban nhiều user cùng lúc
+Lệnh này chỉ có ở dạng prefix. Nó sẽ ban nhiều user cùng một lúc, tiện khi server bị raid hoặc bạn có sẵn một danh sách ID cần ban. Bạn có thể ban cả những user **không còn ở trong server** bằng ID của họ.
+
+:::note[Quyền cần thiết]
+ - **Bạn** cần quyền `Ban Members`
+ - **Bot** cần quyền `Ban Members` và `Manage Server`
+ - Mỗi lần ban tối đa **200 user**, và mỗi user được 2 lần lệnh mỗi phút
+:::
+
+Bot sẽ xóa tin nhắn trong **1 ngày** gần nhất của những user bị ban. Mỗi user bị ban đều được ghi vào lịch sử moderation dưới dạng một case `BAN` (cùng lý do) và gửi vào kênh [Logging](/commands/group/logging) nếu server đã bật.
+
+Bot sẽ bỏ qua và báo lại những ID không ban được, ví dụ: chính bạn, chủ server, bot, hoặc user có role cao hơn hay bằng role cao nhất của bạn (hoặc của bot).
+
+<h4>Cách nhập</h4>
+Nhập danh sách user (mention hoặc ID), ngăn cách bằng khoảng trắng hoặc dấu phẩy. Muốn ghi **lý do**, hãy đặt dấu phẩy sau danh sách rồi viết lý do:
+
+ - `gmassban 123456789012345678 234567890123456789` ban hai user, không ghi lý do
+ - `gmassban 123456789012345678 234567890123456789, raid bằng tài khoản clone` ban hai user kèm lý do
+
+Chú ý là phải có dấu phẩy thì bot mới hiểu phần phía sau là lý do, nếu không bot sẽ bỏ qua phần chữ đó.
+
+<h4>Ví dụ sử dụng lệnh</h4>
+<Code code="gmassban 123456789012345678 234567890123456789 345678901234567890, spam link lừa đảo" title="command" />

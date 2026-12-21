@@ -1,6 +1,6 @@
 ---
 title: "🔊 Temp Voice"
-description: "nemuri - Voice tạm thời cho member, tự xóa khi không còn ai"
+description: "Nemuri - Voice tạm thời cho member, tự xóa khi không còn ai"
 sidebar:
   label: "🔊 Temp Voice"
   order: 32
@@ -16,15 +16,16 @@ Server của bạn có nhiều nhóm muốn voice riêng, nhưng bạn không mu
 **Temp Voice** cho phép member tự tạo voice của riêng mình chỉ bằng cách join 1 kênh voice. Owner của voice có thể tự đổi tên, limit, privacy, trust/block member, ... mà không cần quyền `Manage Channels`. Khi không còn ai trong voice, bot sẽ tự xóa kênh.
 
 :::note[Cách hoạt động]
-- Join kênh **➕ Tạo voice**, bot sẽ tạo voice mới và chuyển bạn vào đó. Bạn là owner của voice này.
-- Quản lý voice bằng các nút trong kênh **#interface**, hoặc dùng lệnh `/voice`.
+- Join kênh **➕ Tạo voice**, bot sẽ tạo voice mới tên **Voice của tên bạn** trong cùng category với kênh đó rồi chuyển bạn vào. Bạn là owner của voice này.
+- Quản lý voice bằng các nút trong kênh **#interface** (hoặc ngay trong chat của voice, bot cũng gửi một bảng nút ở đó), hoặc dùng lệnh `/voice`.
 - Khi bạn thay đổi setting, bot sẽ hỏi bạn có muốn **lưu cho lần sau** không. Các voice sau của bạn sẽ dùng setting đã lưu.
-- Voice trống sẽ bị xóa sau vài giây nếu không có ai join lại.
+- Voice trống (không còn member nào, các bot khác không được tính) sẽ bị xóa sau **12 giây** nếu không có ai join lại.
 :::
 
 :::caution[Giới hạn]
-- Mỗi member chỉ được tạo tối đa **2 voice trong 1 phút**.
+- Mỗi member chỉ được tạo tối đa **2 voice trong 1 phút**. Tạo nhanh hơn, bot sẽ ngắt kết nối bạn khỏi kênh **➕ Tạo voice** và nhắn riêng cho bạn biết cần chờ bao lâu.
 - Đổi tên voice tối đa **2 lần mỗi 10 phút** (giới hạn của Discord).
+- Các thao tác trên voice (đổi tên, limit, trust, block, ...) chỉ owner của voice mới dùng được. Riêng **Claim** thì ai ở trong voice cũng bấm được khi owner đã rời đi.
 :::
 
 ---
@@ -32,9 +33,11 @@ Server của bạn có nhiều nhóm muốn voice riêng, nhưng bạn không mu
 ## Thiết lập
 
 ### `/tempvoice setup` - Setup temp voice
-Tạo category **Temp Voice**, kênh **➕ Tạo voice** và kênh **#interface** chứa các nút quản lý. Voice notifier cũng sẽ được bật cho các temp voice.
+Tạo category **Temp Voice**, kênh **➕ Tạo voice** và kênh **#interface** chứa các nút quản lý. Trong **#interface**, member không gửi tin nhắn, không tạo thread và không thả reaction được, chỉ bấm nút. Voice notifier cũng sẽ được bật cho các temp voice.
 
-Bạn cần quyền `Manage Server`, bot cần quyền `Manage Channels`, `Manage Roles` và `Move Members`.
+Bạn cần quyền `Manage Server`. Bot cần quyền `View Channel`, `Send Messages`, `Connect`, `Manage Channels`, `Manage Roles` và `Move Members`. Nếu thiếu quyền, bot sẽ nói rõ đang thiếu quyền nào.
+
+Nếu server đã setup rồi, bot sẽ báo kênh **➕ Tạo voice** hiện tại và không làm gì thêm. Dùng `force` nếu bạn muốn setup lại từ đầu.
 
 <h4>Tham số lệnh (Parameters)</h4>
 
@@ -44,6 +47,10 @@ _Không bắt buộc:_
 <h4>Ví dụ sử dụng lệnh</h4>
 
 <Code code="/tempvoice setup" title="command" mark={highlights} />
+
+:::note[Quyền của bot trong category]
+Mỗi lần có member join kênh **➕ Tạo voice**, bot cần quyền `View Channel`, `Connect`, `Manage Channels`, `Manage Roles` và `Move Members` trong **category chứa kênh đó**. Nếu bạn dời kênh sang category khác hoặc chỉnh quyền của category, hãy kiểm tra lại các quyền này. Khi thiếu quyền, bot sẽ nhắn riêng cho member vừa join để báo (tối đa 1 lần mỗi 10 phút).
+:::
 
 ---
 
@@ -62,15 +69,164 @@ _Bắt buộc:_
 ---
 
 ### `/tempvoice bitrate` - Đổi bitrate
-Đổi bitrate (kbps) cho temp voice của bạn. Bitrate tối đa phụ thuộc vào level boost của server.
+Đổi bitrate (kbps) cho temp voice của bạn, giống nút 🎚️ trên bảng điều khiển. Bitrate tối đa phụ thuộc vào level boost của server, hộp thoại sẽ ghi sẵn mức tối đa của server bạn.
 
 <Code code="/tempvoice bitrate" title="command" mark={highlights} />
 
 ---
 
-## Quản lý voice của bạn
+## Bảng điều khiển
 
-Các lệnh `/voice` dưới đây đều không có tham số, bot sẽ mở hộp thoại để bạn chọn/nhập. Bạn cần đang ở trong temp voice, và phần lớn lệnh chỉ owner mới dùng được.
+Trong kênh **#interface** (và trong chat của mỗi temp voice vừa được tạo) có một tin nhắn với 15 nút chia làm 3 hàng. Các nút chỉ có icon, không có chữ, nên bạn có thể xem bảng dưới đây để biết nút nào làm gì. Mỗi nút cũng có lệnh `/voice` tương ứng.
+
+| Hàng | Nút | Chức năng | Lệnh tương ứng |
+|:----:|:---:|-----------|----------------|
+| 1 | ✏️ | Đổi tên voice | `/voice name` |
+| 1 | 👥 | Đổi user limit | `/voice limit` |
+| 1 | 🔒 | Lock/Unlock, ẩn/hiện voice, bật/tắt chat | `/voice privacy` |
+| 1 | 🎚️ | Đổi bitrate | `/tempvoice bitrate` |
+| 1 | 🗣️ | Bật/tắt Auto TTS cho bạn | [`/tts enable`](/commands/group/tts/) |
+| 2 | ✅ | Trust member | `/voice trust` |
+| 2 | ❎ | Bỏ trust member | `/voice untrust` |
+| 2 | 📨 | Invite member vào voice | `/voice invite` |
+| 2 | 👢 | Kick member khỏi voice | `/voice kick` |
+| 2 | 🌍 | Đổi region | `/voice region` |
+| 3 | 🚫 | Block member | `/voice block` |
+| 3 | ⭕ | Bỏ block member | `/voice unblock` |
+| 3 | 👑 | Nhận làm owner | `/voice claim` |
+| 3 | 🔁 | Chuyển owner cho người khác | `/voice transfer` |
+| 3 | 🗑️ | Xóa voice | `/voice delete` |
+
+:::note[Note]
+Icon có thể hơi khác tùy bot (bot chính dùng bộ icon riêng, bot whitelabel dùng emoji mặc định), nhưng thứ tự các nút thì giữ nguyên. Hầu hết các nút cần bạn đang ở trong temp voice của mình. Nếu không, bot sẽ nhắc bạn cần ở trong một temp voice.
+:::
+
+---
+
+## Từng nút làm gì
+
+Mọi nút/lệnh dưới đây đều mở một **hộp thoại (modal)**. Điền xong, bấm **Gửi** là bot áp dụng ngay và trả lời riêng cho bạn (tin nhắn chỉ bạn thấy).
+
+### ✏️ Name - Đổi tên voice
+1. Bấm nút ✏️ (hoặc dùng `/voice name`).
+2. Hộp thoại **Name** hiện ra, cho biết bạn còn bao nhiêu lượt đổi tên và khi nào được hồi lượt. Ô **Tên voice** đã điền sẵn tên hiện tại.
+3. Nhập tên mới (tối đa 100 ký tự) rồi bấm **Gửi**.
+
+Bạn được đổi tên **2 lần mỗi 10 phút**. Hết lượt, bot sẽ báo phải chờ bao lâu mới đổi tiếp được.
+
+### 👥 Limit - Đổi user limit
+1. Bấm nút 👥 (hoặc dùng `/voice limit`).
+2. Ở hộp thoại **Limit**, nhập số vào ô **User limit**. Chỉ nhận số từ **1 đến 99**.
+3. Bấm **Gửi**.
+
+### 🔒 Privacy - Lock, ẩn voice, tắt chat
+1. Bấm nút 🔒 (hoặc dùng `/voice privacy`).
+2. Hộp thoại **Privacy** có 3 ô chọn, mỗi ô đã chọn sẵn theo trạng thái hiện tại của voice:
+   - Đặt kết nối là `Unlock` (ai cũng join được) hoặc `Lock` (chỉ member được trust/invite mới join được)
+   - Đặt hiển thị là `Visible` hoặc `Invisible` (ẩn voice khỏi những người không được trust/invite)
+   - Bật hoặc tắt chat trong voice bằng `Bật chat` hoặc `Tắt chat`
+3. Chọn xong, bấm **Gửi**.
+
+Những thay đổi này chỉ áp dụng cho `@everyone`. Member được **Trust** hoặc **Invite** (xem bên dưới) vẫn thấy và join được kể cả khi voice bị lock hoặc ẩn.
+
+### 🎚️ Bitrate - Đổi chất lượng âm thanh
+1. Bấm nút 🎚️ (hoặc dùng `/tempvoice bitrate`).
+2. Ở hộp thoại **Bitrate**, nhập số vào ô **Bitrate (kbps)**. Chỉ nhận số từ **8** đến mức tối đa của server (hộp thoại có ghi, ví dụ 96 kbps khi server chưa boost). Boost server để mở khóa bitrate cao hơn.
+3. Bấm **Gửi**.
+
+### 🗣️ TTS - Auto TTS
+1. Bấm nút 🗣️.
+2. Hộp thoại **Auto TTS** có ô **Chế độ**, bạn chọn một trong ba: `Tắt`, `Tạm thời (đến khi rời voice)` hoặc `Vĩnh viễn (đến khi tắt)`.
+3. Bấm **Gửi**.
+
+Nút này chỉ để bật/tắt Auto TTS cho **riêng bạn**, không cần là owner của voice cũng dùng được. Đổi ngôn ngữ, prefix hay bật cho cả server thì xem [Auto TTS](/commands/group/tts/).
+
+### ✅ Trust - Trust member
+1. Bấm nút ✅ (hoặc dùng `/voice trust`).
+2. Ở hộp thoại **Trust**, bấm ô **Member** rồi chọn tối đa **10** member (không chọn được bot hoặc chính bạn).
+3. Bấm **Gửi**.
+
+Member được trust luôn thấy và join được voice của bạn, kể cả khi voice bị ẩn hoặc lock. Danh sách trust được lưu theo từng server và **áp dụng cho mọi voice sau này** của bạn.
+
+### ❎ Untrust - Bỏ trust
+1. Bấm nút ❎ (hoặc dùng `/voice untrust`). Nếu bạn chưa trust ai, bot sẽ báo là chưa trust ai.
+2. Ở hộp thoại **Untrust**, ô **Lựa chọn** liệt kê những member bạn đã trust (tối đa 25 người đầu danh sách). Chọn một hoặc nhiều người.
+3. Bấm **Gửi**.
+
+### 📨 Invite - Invite member vào voice
+1. Bấm nút 📨 (hoặc dùng `/voice invite`).
+2. Ở hộp thoại **Invite**, chọn tối đa **10** member ở ô **Member**.
+3. Bấm **Gửi**.
+
+Bot sẽ cho những member đó thấy và join được voice hiện tại (kể cả khi voice bị ẩn hoặc lock) và gửi một tin nhắn vào chat của voice để ping họ. Khác với Trust, invite **chỉ áp dụng cho voice hiện tại**.
+
+### 👢 Kick - Ngắt kết nối member
+1. Bấm nút 👢 (hoặc dùng `/voice kick`). Nếu trong voice không có ai ngoài bạn, bot sẽ báo là không có ai khác.
+2. Ở hộp thoại **Kick**, ô **Lựa chọn** liệt kê những member đang ở trong voice. Chọn một hoặc nhiều người.
+3. Bấm **Gửi**.
+
+Kick chỉ ngắt kết nối khỏi voice lúc đó. Member vẫn join lại được, nếu bạn muốn chặn hẳn thì dùng **Block**.
+
+### 🌍 Region - Đổi region
+1. Bấm nút 🌍 (hoặc dùng `/voice region`).
+2. Ở hộp thoại **Region**, chọn một trong: `Automatic` (để Discord tự chọn region tốt nhất), `brazil`, `hongkong`, `india`, `japan`, `rotterdam`, `russia`, `singapore`, `southafrica`, `sydney`, `us-central`, `us-east`, `us-south`, `us-west`.
+3. Bấm **Gửi**.
+
+### 🚫 Block - Block member
+1. Bấm nút 🚫 (hoặc dùng `/voice block`).
+2. Ở hộp thoại **Block**, chọn tối đa **10** member ở ô **Member**.
+3. Bấm **Gửi**.
+
+Member bị block không thể thấy hay join voice của bạn, và bị ngắt kết nối nếu đang ở trong. Danh sách block cũng **áp dụng cho mọi voice sau này** của bạn.
+
+:::caution[Ai không bị block hoặc kick được]
+Bot sẽ bỏ qua và báo lại nếu bạn chọn server owner, member có quyền `Move Members` hoặc `Manage Channels`, hoặc member có role cao hơn role cao nhất của bạn (server owner thì không bị giới hạn này). Bot và chính bạn cũng không chọn được.
+:::
+
+### ⭕ Unblock - Bỏ block
+Giống **Untrust**: bấm nút ⭕ (hoặc `/voice unblock`), chọn các member bạn muốn bỏ block ở hộp thoại **Unblock** rồi bấm **Gửi**.
+
+### 👑 Claim - Nhận làm owner
+1. Bấm nút 👑 (hoặc dùng `/voice claim`) khi bạn đang ở trong voice mà owner cũ đã rời đi.
+2. Bot chuyển quyền owner cho bạn ngay, không có hộp thoại.
+
+Nếu owner vẫn còn trong voice, bot sẽ báo owner vẫn đang ở đây. Nếu bạn đã là owner thì bot cũng báo lại.
+
+### 🔁 Transfer - Chuyển owner
+1. Bấm nút 🔁 (hoặc dùng `/voice transfer`).
+2. Ở hộp thoại **Transfer**, chọn một member đang ở trong voice làm owner mới.
+3. Bấm **Gửi**.
+
+Bot sẽ thông báo owner mới trong chat của voice. Member được chọn phải còn ở trong voice lúc bạn bấm **Gửi**.
+
+### 🗑️ Delete - Xóa voice
+1. Bấm nút 🗑️ (hoặc dùng `/voice delete`).
+2. Ở hộp thoại **Delete**, bấm ô **Xác nhận** và chọn **Xóa voice này**.
+3. Bấm **Gửi**.
+
+Voice bị xóa ngay lập tức và mọi người bên trong bị ngắt kết nối.
+
+---
+
+## Lưu setting cho lần sau
+
+Mỗi khi bạn đổi **tên**, **limit**, **privacy**, **bitrate** hoặc **region** của voice (bằng nút hoặc bằng lệnh), bot sẽ gửi vào chat của voice một tin nhắn ping bạn, liệt kê những thay đổi vừa làm và hỏi bạn có muốn lưu cho lần sau không. Có 2 nút:
+
+- Bấm **💾 Lưu cho lần sau** thì các voice sau của bạn trong server này sẽ tạo ra với đúng những setting đó (tên, limit, privacy, bitrate, region)
+- Bấm **✖️ Bỏ qua** thì bot xóa tin nhắn và không lưu gì
+
+Chỉ owner của voice mới bấm được hai nút này. Nếu bạn thay đổi tiếp, bot sẽ cập nhật tin nhắn đó chứ không gửi thêm tin mới. Trust/block thì không cần lưu vì luôn được giữ cho mọi voice sau.
+
+### `/voice reset` - Xóa setting đã lưu
+Xóa toàn bộ setting bạn đã lưu, các voice sau của bạn sẽ dùng setting mặc định (tên **Voice của tên bạn**, không limit, ...). Lệnh này không ảnh hưởng tới danh sách trust/block. Nếu bạn chưa lưu gì, bot sẽ báo là chưa có setting nào.
+
+<Code code="/voice reset" title="command" mark={highlights} />
+
+---
+
+## Lệnh `/voice`
+
+Các lệnh `/voice` dưới đây đều không có tham số, bot sẽ mở hộp thoại để bạn chọn/nhập, giống hệt nút tương ứng ở trên. Bạn cần đang ở trong temp voice, và phần lớn lệnh chỉ owner mới dùng được.
 
 | Lệnh | Chức năng |
 |------|-----------|
@@ -95,7 +251,7 @@ Các lệnh `/voice` dưới đây đều không có tham số, bot sẽ mở h�
 
 ## Voice Notifier
 
-Bot sẽ gửi tin nhắn vào chat của voice mỗi khi có người join hoặc rời voice.
+Bot sẽ gửi tin nhắn vào chat của voice mỗi khi có người join hoặc rời voice. Bot không thông báo khi một bot khác join/rời, và cần quyền gửi tin nhắn trong chat của voice đó.
 
 ### `/voice notifier range` - Phạm vi thông báo
 Chọn những voice nào sẽ có thông báo. Bạn cần quyền `Manage Server`.
@@ -115,11 +271,18 @@ _Bắt buộc:_
 ---
 
 ### `/voice notifier messages` - Sửa tin nhắn thông báo
-Mở trình sửa tin nhắn join/leave. Bạn có thể thêm nhiều tin nhắn (tối đa **25** mỗi loại), bot sẽ chọn random một tin nhắn mỗi lần thông báo. Nếu chưa có tin nhắn nào, bot dùng tin nhắn mặc định.
+Mở trình sửa tin nhắn join/leave. Bạn cần quyền `Manage Server`. Bạn có thể thêm nhiều tin nhắn (tối đa **25** mỗi loại), bot sẽ chọn random một tin nhắn mỗi lần thông báo. Nếu chưa có tin nhắn nào, bot dùng tin nhắn mặc định (`{user} đã join voice.` và `{user} đã rời voice.`).
 
 Tin nhắn hỗ trợ placeholder của [BucketScript](/bucketscript/functions), ví dụ `{user}`, `{user_nick}`, `{server_name}`, và `{channel}` (đề cập tới voice).
 
 <Code code="/voice notifier messages" title="command" mark={highlights} />
+
+Trình sửa chỉ người gõ lệnh dùng được, và tự ngừng hoạt động sau khoảng 15 phút. Cách dùng:
+
+1. Ô chọn đầu tiên **Chọn loại tin nhắn** để chuyển giữa tin nhắn `Join` và `Leave`. Phía trên bot hiển thị danh sách tin nhắn đang có của loại đó.
+2. **Sửa hoặc xóa một tin nhắn**: mở ô **Chọn tin nhắn để sửa**, chọn tin nhắn (đánh số `#1`, `#2`, ...). Hộp thoại **Notifier message** hiện ra với nội dung hiện tại, bạn sửa rồi bấm **Gửi**. Muốn xóa tin nhắn đó thì xóa sạch nội dung rồi **Gửi**.
+3. **Thêm một tin nhắn**: bấm nút **➕ Thêm**, nhập nội dung (tối đa 500 ký tự) rồi **Gửi**. Nút này tự khóa khi đã đủ 25 tin nhắn.
+4. **Sửa hàng loạt**: bấm nút **📝 Bulk edit**. Hộp thoại **Bulk edit** hiện toàn bộ tin nhắn hiện tại, mỗi dòng là một tin nhắn (tối đa 25 dòng). Khi bấm **Gửi**, danh sách này sẽ **thay thế toàn bộ** danh sách cũ, nên để trống hộp thoại sẽ xóa hết tin nhắn của loại đang chọn.
 
 Ví dụ tin nhắn join:
 <Code code="{user} vừa join {channel}, chào đi nào!" />

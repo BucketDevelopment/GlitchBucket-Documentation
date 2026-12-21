@@ -1,6 +1,6 @@
 ---
 title: "📚 Nhật kí Bot"
-description: "nemuri - Ghi lại các hành động được thực hiện bởi bot"
+description: "Nemuri - Ghi lại các hành động được thực hiện bởi bot"
 sidebar:
   label: "📚 Nhật kí Bot"
   order: 1000
@@ -9,24 +9,40 @@ sidebar:
 import { Code } from '@astrojs/starlight/components';
 export const highlights = ['channel:']
 
+Nhật kí giúp admin theo dõi lại ai đã làm gì với bot trong server. Mỗi khi có một hành động quan trọng, bot sẽ gửi một embed vào kênh nhật kí qua webhook (tên webhook là `<tên bot> Logging`).
+
+Các hành động hiện được ghi lại:
+ - Các lệnh moderation `timeout`, `untimeout`, `ban`, `softban`, `unban`, `warn`, `unwarn`, `kick` (kèm số case, mod, user và lý do)
+ - Thêm, cập nhật, xóa Autoresponder
+ - Tạo, sửa, xóa Custom Role, và việc gửi cảnh báo hết hạn role
+ - Nhận donation
+ - Đổi ngôn ngữ của server
+
+Các lệnh `/logging` yêu cầu user có quyền `Manage Server` và `Manage Webhooks`.
 
 ---
 
 ## `/logging setup` - Thiết lập nhật ký
-Thiết lập nhật ký cho mọi sự kiện liên quan đến bot
+Thiết lập nhật ký cho mọi sự kiện liên quan đến bot. Bot sẽ tạo (hoặc dùng lại) một webhook trong kênh bạn chọn để gửi nhật kí.
 
 <h4>Tham số lệnh (Parameters)</h4>
-_Bắt buộc:_
-- `channel`: Chọn một kênh, hoặc chỉ định ID kênh
+_Không bắt buộc:_
+- `channel`: Chọn một kênh text, _mặc định: kênh bạn đang dùng lệnh_
+
+Bot cần quyền `Manage Server` trong server, và quyền `Manage Webhooks` ở kênh được chọn. Nếu thiếu, bot sẽ báo và bạn hãy cấp quyền rồi dùng lại lệnh. Lệnh có cooldown **1 lần mỗi 60 giây** cho mỗi server.
 
 <h4>Ví dụ sử dụng lệnh</h4>
 Lệnh này sẽ ghi lại các hành động của bot tại kênh `#log`
 <Code code="/logging setup channel:#log" title="command" mark={highlights} />
 
+:::note[Note]
+Muốn đổi sang kênh khác, bạn chỉ cần dùng lại `/logging setup` với kênh mới, nhật kí sẽ chuyển sang kênh đó.
+:::
+
 ---
 
 ## `/logging disable` - Vô hiệu hóa ghi nhật ký
-Vô hiệu hóa ghi nhật ký sự kiện
+Vô hiệu hóa ghi nhật ký sự kiện. Bot sẽ ngừng gửi nhật kí, webhook đã tạo trong kênh vẫn còn đó nên bạn có thể tự xóa nếu không cần nữa. Nếu server chưa bật nhật kí, bot sẽ báo không có kênh ghi nhật kí nào.
 
 <h4>Tham số lệnh (Parameters)</h4>
 _Không có tham số._

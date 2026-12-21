@@ -1,0 +1,248 @@
+---
+title: "🗣️ Auto TTS"
+description: "Nemuri - Bot đọc tin nhắn trong chat của voice"
+sidebar:
+  label: "🗣️ Auto TTS"
+  order: 33
+---
+
+import { Code } from '@astrojs/starlight/components';
+export const highlights = ['mode:', 'language:', 'prefix:', 'value:'];
+
+<h4>Vấn đề</h4>
+:::note[Note]
+**Auto TTS** là viết tắt của _Auto Text-To-Speech_, tức là bot tự đọc tin nhắn thành giọng nói.
+:::
+Bạn đang ngồi trong voice nhưng không tiện bật mic: đang ở chỗ đông người, đang khuya và cả nhà đã ngủ, hoặc đơn giản là mic hỏng. Bạn vẫn muốn góp vui với mọi người trong voice.
+
+Tuy nhiên, bạn cũng không muốn phải...
+ - Gõ lệnh mỗi lần muốn nói một câu
+ - Bắt cả server dùng chung một kiểu đọc. _Ví dụ:_ có người muốn bot đọc tiếng Việt, có người muốn tiếng Anh, có người chỉ muốn bot đọc khi tin nhắn bắt đầu bằng dấu `,`
+ - Nghe bot đọc tên mình trước từng câu, hoặc bị bot đọc cả những tin nhắn không phải để nói chuyện trong voice
+
+<h4>Giải pháp</h4>
+Khối lệnh `/tts` sẽ giúp bạn cài đặt Auto TTS cho riêng mình, còn người quản lý server có thể bật Auto TTS cho cả server. Bot sẽ tự vào voice khi cần và tự rời khi không còn ai ở đó.
+
+:::note[Cách hoạt động]
+- Bot chỉ đọc những tin nhắn bạn gửi trong **chat của chính voice mà bạn đang ngồi** (phần chat nằm trong kênh voice). Tin nhắn ở kênh khác sẽ không được đọc.
+- Để bot đọc tin nhắn của bạn, hãy bật Auto TTS bằng [`/tts enable`](/commands/group/tts/#tts-enable---bật-auto-tts), hoặc gọi bot vào bằng [`/tts join`](/commands/group/tts/#tts-join---gọi-bot-vào-voice), hoặc nhờ quản lý server bật cho [cả server](/commands/group/tts/#tts-server-enable---bật-cho-cả-server).
+- Nếu bạn chưa bật gì cả, vẫn có thể **ping bot ở đầu tin nhắn** (`@bot nội dung cần đọc`), bot sẽ đọc tin nhắn đó.
+- Nếu bot chưa ở trong voice, bot sẽ tự vào voice của bạn khi có tin nhắn cần đọc.
+- Bot sẽ tự rời khi trong voice không còn member nào (các bot khác không được tính).
+:::
+
+:::caution[Giới hạn]
+- Mỗi tin nhắn được đọc tối đa **200 ký tự**. Dài hơn thì bot sẽ không đọc và báo lại cho bạn.
+- Bot chỉ có thể ở một voice trong một server tại một thời điểm. Nếu bot đang ở voice khác, bot sẽ báo cho bạn biết voice nào đang giữ bot.
+- Bot cần quyền **Connect** và **Speak** trong voice. Nếu voice đã đủ người (có đặt giới hạn), bot cần thêm quyền **Move Members** mới vào được.
+:::
+
+
+---
+
+## `/tts join` - Gọi bot vào voice
+Gọi bot vào voice mà bạn đang ngồi. Bot sẽ tham gia, tự tắt mic nghe (deafen) và bắt đầu đọc tin nhắn của bạn.
+
+Nếu trước đó bạn chưa bật Auto TTS (hoặc đã tắt), lệnh này sẽ tự bật chế độ **tạm thời** cho bạn, tức là bot đọc tin nhắn của bạn cho đến khi bạn rời voice.
+
+:::note[Note]
+Bạn cần đang ở trong một voice mới gọi bot vào được. Nếu bot đã ở trong voice của bạn rồi, bot sẽ báo là bot đang ở đây rồi.
+:::
+
+<h4>Tham số lệnh (Parameters)</h4>
+
+_Không có tham số_
+
+<h4>Ví dụ sử dụng lệnh</h4>
+<Code code="/tts join" title="command" mark={highlights} />
+
+
+---
+
+## `/tts leave` - Cho bot rời voice
+Cho bot rời khỏi voice hiện tại. Những tin nhắn đang chờ đọc cũng sẽ bị bỏ.
+
+Để tránh người khác phá đám, chỉ những người sau mới dùng được lệnh này:
+ - Người đang **ngồi cùng voice** với bot
+ - Người **đã gọi bot vào** voice đó
+ - Người có quyền **Move Members**
+
+<h4>Tham số lệnh (Parameters)</h4>
+
+_Không có tham số_
+
+<h4>Ví dụ sử dụng lệnh</h4>
+<Code code="/tts leave" title="command" mark={highlights} />
+
+
+---
+
+## `/tts enable` - Bật Auto TTS
+Bật Auto TTS cho tin nhắn của bạn. Từ lúc này, bất cứ khi nào bạn nhắn trong chat của voice mà bạn đang ngồi, bot sẽ đọc tin nhắn đó.
+
+Bạn có thể chọn 1 trong 2 chế độ:
+ - `Tạm thời cho đến khi rời voice`: Bot đọc tin nhắn của bạn cho đến khi bạn rời voice, sau đó Auto TTS tự tắt. Chế độ này cần bạn đang ở trong một voice
+ - `Vĩnh viễn`: Bot đọc tin nhắn của bạn mỗi lần bạn ngồi trong voice, cho đến khi bạn tự tắt bằng [`/tts disable`](/commands/group/tts/#tts-disable---tắt-auto-tts)
+
+:::note[Note]
+Cài đặt này tính riêng cho từng server. Bật ở server này không làm bot đọc tin nhắn của bạn ở server khác.
+:::
+
+<h4>Tham số lệnh (Parameters)</h4>
+
+_Bắt buộc:_
+ - `mode`: Chọn chế độ `Tạm thời cho đến khi rời voice` hoặc `Vĩnh viễn`
+
+<h4>Ví dụ sử dụng lệnh</h4>
+Lệnh này sẽ bật Auto TTS cho bạn mãi mãi, cho đến khi bạn tự tắt
+<Code code="/tts enable mode:Vĩnh viễn" title="command" mark={highlights} />
+
+
+---
+
+## `/tts disable` - Tắt Auto TTS
+Tắt Auto TTS cho tin nhắn của bạn. Lệnh này cũng dùng được khi server đã [bật Auto TTS cho cả server](/commands/group/tts/#tts-server-enable---bật-cho-cả-server) mà bạn không muốn bị đọc, bot sẽ bỏ qua tin nhắn của bạn.
+
+:::note[Note]
+Dù đã tắt, bạn vẫn có thể ping bot ở đầu tin nhắn (`@bot nội dung cần đọc`) mỗi khi muốn bot đọc một câu nào đó.
+:::
+
+<h4>Tham số lệnh (Parameters)</h4>
+
+_Không có tham số_
+
+<h4>Ví dụ sử dụng lệnh</h4>
+<Code code="/tts disable" title="command" mark={highlights} />
+
+
+---
+
+## `/tts prefix` - Đặt prefix cho tin nhắn được đọc
+Đặt một prefix bắt buộc. Khi đã đặt prefix, bot chỉ đọc những tin nhắn của bạn **bắt đầu bằng prefix đó**, những tin nhắn còn lại bot sẽ bỏ qua. Bot sẽ không đọc phần prefix.
+
+Cách này rất hợp khi bạn vừa muốn chat bình thường trong voice, vừa thỉnh thoảng muốn bot đọc một vài câu. _Ví dụ:_ đặt prefix là `,` thì tin nhắn `, xin chào` sẽ được đọc là "xin chào", còn tin nhắn `ngon quá` thì không.
+
+Muốn xóa prefix, hãy dùng lệnh mà **không điền** `prefix`, mọi tin nhắn của bạn sẽ lại được đọc.
+
+:::note[Note]
+Prefix tính riêng cho từng server và có độ dài từ 1 đến 16 ký tự. Ping bot ở đầu tin nhắn thì không cần prefix.
+:::
+
+<h4>Tham số lệnh (Parameters)</h4>
+
+_Không bắt buộc:_
+ - `prefix`: Prefix cần đặt, từ 1 đến 16 ký tự. Để trống để xóa prefix, _mặc định: không có prefix_
+
+<h4>Ví dụ sử dụng lệnh</h4>
+Lệnh này sẽ đặt prefix `,` cho bạn
+<Code code="/tts prefix prefix:," title="command" mark={highlights} />
+
+Lệnh này sẽ xóa prefix của bạn
+<Code code="/tts prefix" title="command" mark={highlights} />
+
+
+---
+
+## `/tts language` - Chọn ngôn ngữ đọc
+Chọn ngôn ngữ mà bot dùng để đọc tin nhắn của bạn.
+ - `Tự động`: Bot đọc theo ngôn ngữ bạn đang dùng với bot (tiếng Việt thì đọc tiếng Việt, các ngôn ngữ còn lại bot đọc tiếng Anh)
+ - `Tiếng Việt`: Bot luôn đọc bằng tiếng Việt
+ - `English`: Bot luôn đọc bằng tiếng Anh
+
+:::note[Note]
+Ngôn ngữ đọc áp dụng cho bạn ở mọi server, không tính riêng từng server như prefix.
+:::
+
+<h4>Tham số lệnh (Parameters)</h4>
+
+_Bắt buộc:_
+ - `language`: Chọn ngôn ngữ `Tự động`, `Tiếng Việt` hoặc `English`
+
+<h4>Ví dụ sử dụng lệnh</h4>
+Lệnh này sẽ cho bot đọc tin nhắn của bạn bằng tiếng Anh
+<Code code="/tts language language:English" title="command" mark={highlights} />
+
+
+---
+
+## `/tts server enable` - Bật cho cả server
+Bật Auto TTS cho cả server. Khi lệnh này được bật, bất kỳ ai ngồi trong voice có bot rồi nhắn vào chat của voice đó đều sẽ được đọc, không cần tự bật. Ai không muốn bị đọc thì dùng [`/tts disable`](/commands/group/tts/#tts-disable---tắt-auto-tts).
+
+Lệnh này yêu cầu quyền `Manage Server`.
+
+<h4>Tham số lệnh (Parameters)</h4>
+
+_Không có tham số_
+
+<h4>Ví dụ sử dụng lệnh</h4>
+<Code code="/tts server enable" title="command" mark={highlights} />
+
+
+---
+
+## `/tts server disable` - Tắt cho cả server
+Tắt việc đọc tự động cho cả server. Những ai đã tự bật bằng [`/tts enable`](/commands/group/tts/#tts-enable---bật-auto-tts) thì vẫn được đọc như trước.
+
+Lệnh này yêu cầu quyền `Manage Server`.
+
+<h4>Tham số lệnh (Parameters)</h4>
+
+_Không có tham số_
+
+<h4>Ví dụ sử dụng lệnh</h4>
+<Code code="/tts server disable" title="command" mark={highlights} />
+
+
+---
+
+## `/tts server read-name` - Đọc tên người nhắn
+Bật hoặc tắt việc đọc tên người nhắn trước nội dung. Khi bật, bot sẽ đọc dạng "_Tên nói: nội dung_" mỗi khi đổi người nói, hoặc khi cùng một người đã im lặng hơn 1 phút. Những tin nhắn nối tiếp nhau của cùng một người sẽ chỉ đọc nội dung, để không bị lặp tên liên tục.
+
+Mặc định tính năng này **đang bật**. Lệnh này yêu cầu quyền `Manage Server`.
+
+<h4>Tham số lệnh (Parameters)</h4>
+
+_Bắt buộc:_
+ - `value`: Chọn `Bật` hoặc `Tắt`
+
+<h4>Ví dụ sử dụng lệnh</h4>
+Lệnh này sẽ tắt việc đọc tên, bot chỉ đọc nội dung tin nhắn
+<Code code="/tts server read-name value:Tắt" title="command" mark={highlights} />
+
+
+---
+
+## `say` - Nhờ bot đọc bằng prefix command
+Lệnh này dùng prefix thay vì slash. Gõ `gsay` kèm nội dung để bot đọc một câu, không cần bật Auto TTS và không cần gõ trong chat của voice, bạn gõ ở kênh nào cũng được.
+
+ - Nếu bot chưa ở trong voice, bot sẽ vào voice mà bạn đang ngồi và đọc. Bạn cần đang ở trong một voice.
+ - Nếu bot đang ở sẵn một voice, bot sẽ đọc trong voice đó.
+
+Ngoài `gsay`, bạn cũng gọi được bằng prefix riêng của server (ví dụ prefix là `!` thì gõ `!say`), hoặc ping bot rồi gõ `say`. `gsay` thì luôn dùng được, dù server đã đổi prefix.
+
+:::note[Note]
+Lệnh này có cooldown **1,5 giây** cho mỗi user và cũng giới hạn tối đa **200 ký tự** như tin nhắn Auto TTS.
+:::
+
+<h4>Ví dụ sử dụng lệnh</h4>
+<Code code="gsay xin chào mọi người" title="prefix command" />
+
+
+---
+
+## Bot sẽ đọc như thế nào?
+Bot đọc tin nhắn cho dễ nghe hơn thay vì đọc nguyên văn:
+ - **Link** sẽ được đọc là "một đường link"
+ - **Emoji** sẽ được đọc là "emoji" kèm tên emoji nếu bot biết tên đó, **emoji custom của server** thì bot đọc tên emoji
+ - **Ký tự lặp lại** quá nhiều (ví dụ `hahahahaha` hay `aaaaaaaa`) sẽ được rút gọn lại
+ - **File đính kèm** sẽ được đọc là "đã gửi một file ảnh", "một file video", "một file âm thanh" hoặc "nhiều file", đi cùng nội dung tin nhắn (nếu có)
+ - **Tin nhắn bị xóa** trước khi đến lượt đọc sẽ được bỏ qua
+
+Các tin nhắn được xếp hàng và đọc lần lượt, không bị đọc chồng lên nhau.
+
+## Bot tự vào và tự rời khi nào?
+ - **Tự vào:** khi có tin nhắn cần đọc (từ Auto TTS, ping bot hoặc `gsay`) mà bot chưa ở trong voice, hoặc khi bạn dùng [`/tts join`](/commands/group/tts/#tts-join---gọi-bot-vào-voice)
+ - **Tự rời:** khi trong voice không còn member nào ngoài bot, hoặc khi có người dùng [`/tts leave`](/commands/group/tts/#tts-leave---cho-bot-rời-voice)
+ - **Chế độ tạm thời** tự tắt cho bạn khi bạn rời hẳn khỏi voice
+
+Nếu bot không vào được voice, bot sẽ nhắn lý do vào chat (thiếu quyền Connect/Speak hoặc voice đã đủ người) và chỉ nhắc lại sau khoảng 10 phút để không làm phiền chat.

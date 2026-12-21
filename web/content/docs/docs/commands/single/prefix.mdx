@@ -1,0 +1,71 @@
+---
+title: "/prefix"
+description: "Nemuri - Quản lý prefix của server và cách dùng lệnh prefix"
+sidebar:
+  label: "/prefix"
+  order: 11
+---
+
+import { Code } from '@astrojs/starlight/components';
+export const highlights = ['prefix:'];
+
+## Mô tả
+Ngoài slash command (`/`), bot còn có rất nhiều lệnh dùng bằng cách gõ chữ trực tiếp vào chat, gọi là **lệnh prefix**. Lệnh prefix gồm một **prefix** đứng trước tên lệnh. Ví dụ với prefix mặc định `g`, bạn gõ `g8ball hôm nay có mưa không` để dùng lệnh `/8ball`, hay `gavatar @tudubucket` để xem avatar.
+
+Một số lệnh chỉ có ở dạng prefix, như `uwuunlock`, `massban` hay `quotemessage`. Bạn có thể xem danh sách lệnh prefix trong [`/help`](/commands/single/other), ở nút **Lệnh Prefix**.
+
+Nhóm lệnh `/prefix` giúp bạn đổi prefix cho server, thêm bớt tùy ý để phù hợp với các bot khác đang dùng chung.
+
+:::note[Note]
+ - Prefix mặc định của bot là `g`. Khi server chưa thêm prefix nào, bot sẽ dùng prefix này
+ - Bạn luôn có thể **mention bot** thay cho prefix, ví dụ `@nemuri avatar`. Cách này luôn dùng được kể cả khi bạn quên prefix của server
+ - Prefix **không phân biệt chữ hoa chữ thường**, nên `G` và `g` là một
+ - Prefix dài tối đa **4 ký tự**
+ - Server mới thêm prefix lần đầu sẽ giữ lại prefix mặc định `g` trong danh sách, và nó cũng được tính vào số lượng prefix tối đa. Bạn có thể xóa `g` đi khi đã có prefix khác
+:::
+
+## `/prefix add` - Thêm prefix
+Thêm một prefix mới cho server. Cần quyền `Manage Server`.
+
+Server được thêm tối đa **3 prefix** (tính cả prefix mặc định `g`). Gói cao hơn có giới hạn khác, xem bằng lệnh `/premium info`. Khi đã đủ, bạn cần xóa bớt một prefix bằng `/prefix remove` rồi mới thêm được.
+
+<h4>Tham số lệnh (Parameters)</h4>
+
+_Bắt buộc:_
+ - `prefix`: Prefix mới cần thêm (tối đa 4 ký tự)
+
+<h4>Ví dụ sử dụng lệnh</h4>
+Lệnh này sẽ thêm prefix `!` cho server, sau đó bạn có thể gõ `!avatar` thay cho `gavatar`
+<Code code="/prefix add prefix:!" title="command" mark={highlights} />
+
+Bạn có thể thêm nhanh bằng cách gõ `gprefix !` (cần quyền `Manage Server`).
+
+---
+
+## `/prefix remove` - Xóa prefix
+Xóa một prefix khỏi server. Cần quyền `Manage Server`.
+
+Server phải còn ít nhất **1 prefix**, nên bạn không thể xóa prefix cuối cùng. Nếu muốn đổi prefix hoàn toàn, hãy thêm prefix mới trước rồi mới xóa prefix cũ.
+
+<h4>Tham số lệnh (Parameters)</h4>
+
+_Bắt buộc:_
+ - `prefix`: Prefix cần xóa, nhập đúng như trong danh sách
+
+<h4>Ví dụ sử dụng lệnh</h4>
+Lệnh này sẽ xóa prefix `!` khỏi server
+<Code code="/prefix remove prefix:!" title="command" mark={highlights} />
+
+---
+
+## `/prefix list` - Xem các prefix
+Xem danh sách prefix hiện tại của server. Ai cũng dùng được lệnh này, và nó là cách nhanh nhất để biết server đang dùng prefix nào.
+
+Gõ `gprefix` (không kèm gì) cũng cho kết quả tương tự.
+
+<h4>Tham số lệnh (Parameters)</h4>
+
+_Không có tham số_
+
+<h4>Ví dụ sử dụng lệnh</h4>
+<Code code="/prefix list" title="command" />

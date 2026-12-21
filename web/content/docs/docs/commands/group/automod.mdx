@@ -1,6 +1,6 @@
 ---
 title: "🛡 AutoMod"
-description: "nemuri - Quản lý rule AutoMod của Discord"
+description: "Nemuri - Quản lý rule AutoMod của Discord"
 sidebar:
   label: "🛡 AutoMod"
   order: 36
@@ -11,7 +11,7 @@ export const highlights = ['rule:'];
 
 **AutoMod** là tính năng có sẵn của Discord, tin nhắn bị chặn ngay cả khi bot offline. Tuy nhiên tạo và chỉnh rule trong Server Settings khá mất thời gian, nhất là khi bạn cần nhập nhiều từ khóa hoặc regex.
 
-Các lệnh `/automod` giúp bạn tạo và chỉnh rule AutoMod ngay trong Discord, kèm một số template có sẵn. Bạn cần quyền `Manage Server`.
+Các lệnh `/automod` giúp bạn tạo và chỉnh rule AutoMod ngay trong Discord, kèm một số template có sẵn. User dùng lệnh cần quyền `Manage Server`, bot cũng cần quyền `Manage Server` để tạo và sửa rule.
 
 Các loại trigger hỗ trợ:
 - **Lọc từ khóa**: Chặn từ khóa, regex do bạn cấu hình, kèm allow list
@@ -22,6 +22,8 @@ Các loại trigger hỗ trợ:
 
 Các action: chặn tin nhắn (kèm cảnh báo tùy chỉnh), timeout, gửi cảnh báo tới 1 kênh, chặn member tương tác.
 
+Mỗi server có số rule tối đa theo từng loại trigger (do Discord quy định): **6** rule cho `Lọc từ khóa`, và **1** rule cho mỗi loại còn lại.
+
 :::note[Note]
 Theo cơ chế của Discord, member có quyền `Administrator` hoặc `Manage Server` luôn được bỏ qua AutoMod.
 :::
@@ -29,40 +31,90 @@ Theo cơ chế của Discord, member có quyền `Administrator` hoặc `Manage 
 ---
 
 ## `/automod create` - Tạo rule
-Tạo một rule AutoMod mới. Bạn có thể tự tạo từ đầu, hoặc chọn template có sẵn:
-- Chặn từ ngữ thô tục phổ biến (Tiếng Việt)
-- Chặn invite Discord (Regex), kèm timeout 5 phút
-- Chặn địa chỉ server Minecraft (Regex), kèm allow list cho các IP phổ biến
+Tạo một rule AutoMod mới. Lệnh này không có tham số, bot sẽ gửi một bảng cho bạn xem số rule đã dùng theo từng loại (`Giới hạn Rule theo loại`), cho biết bạn có thể tạo rule mới hay không, và liệt kê tối đa 15 rule hiện có. Bạn tạo rule bằng một trong hai nút bên dưới bảng.
 
 <Code code="/automod create" title="command" mark={highlights} />
+
+### Thao tác trong giao diện
+
+**Tạo thủ công**
+ 1. Bấm `✍️ Tạo thủ công (không dùng template)`.
+ 2. Trong hộp thoại **Tạo rule AutoMod**, nhập `Tên rule` (tối đa 100 ký tự) và chọn một `Loại trigger` (Lọc từ khóa, Phát hiện spam, Lọc từ khóa theo preset, Giới hạn Spam Ping hoặc Profile của Member), rồi gửi.
+ 3. Bot tạo rule và mở luôn bảng quản lý của rule đó (xem [`/automod manage`](#automod-manage---quản-lý-rule)). Action mặc định là `Chặn tin nhắn` (với `Profile của Member` là `Chặn member (khóa toàn bộ interactions)`).
+
+**Dùng template có sẵn**
+ 1. Bấm `🧩 Dùng template có sẵn`.
+ 2. Trong hộp thoại **Chọn template AutoMod**, chọn một template rồi gửi:
+    - `🚫 Chặn từ ngữ thô tục phổ biến (Tiếng Việt)`: chặn một số từ chửi thề tiếng Việt thường gặp, kèm lời nhắc "Vui lòng giữ thái độ văn minh trong kênh chat."
+    - `🔗 Chặn invite Discord (Regex)`: chặn link mời server Discord khác, kèm lời nhắc và timeout member 5 phút
+    - `⛏️ Chặn địa chỉ server Minecraft`: chặn IP và tên miền (kèm port) để không ai quảng cáo server Minecraft khác, có sẵn allow list cho các IP phổ biến như `1.1.1.1`, `8.8.8.8`, `127.0.0.1`
+ 3. Bot tạo rule và mở bảng quản lý của rule đó. Bạn có thể chỉnh tiếp từ khóa, action, ... như rule tự tạo.
+
+:::caution[Chú ý]
+- Rule vừa tạo **đang tắt**. Bạn cần bấm `Bật Rule` trong bảng quản lý thì rule mới hoạt động.
+- Nếu loại trigger đó đã đủ số rule tối đa, bot sẽ báo đã đạt giới hạn và không tạo thêm. Hãy xóa hoặc tận dụng lại rule cũ.
+- Template `Chặn invite Discord` có action timeout, nên cả bạn và bot đều cần quyền `Moderate Members`. Nếu thiếu, bot sẽ báo thiếu quyền và không tạo rule.
+- Nếu bạn thiếu quyền `Manage Server`, nút `Tạo thủ công` sẽ bị khóa và ghi rõ lý do.
+:::
 
 ---
 
 ## `/automod manage` - Quản lý rule
-Chỉnh sửa danh sách từ, regex, action, channel/role được ignore của một rule có sẵn.
+Mở bảng quản lý một rule có sẵn. Bảng hiện loại trigger, tên rule, danh sách từ bị chặn (và được cho phép), regex, các action, channel/role được bỏ qua và trạng thái (ID rule, `Bật` hoặc `Tắt`).
 
 <h4>Tham số lệnh (Parameters)</h4>
 
 _Bắt buộc:_
-- `rule`: Chọn rule AutoMod
+- `rule`: Chọn rule AutoMod trong danh sách gợi ý (hiện tên rule và loại trigger)
 
 <Code code="/automod manage rule:Chặn invite" title="command" mark={highlights} />
+
+### Thao tác trong giao diện
+Dưới bảng có một nút và hai menu. Sau mỗi lần bạn lưu một thay đổi, bảng sẽ tự cập nhật theo rule mới. Bảng chỉ dùng được trong 5 phút, hết thời gian bạn hãy gọi lại lệnh.
+
+ - `🔁 Bật Rule` / `🔁 Tắt Rule`: Bật hoặc tắt rule. Nút đổi tên và màu theo trạng thái hiện tại.
+ - Menu `Thiết lập theo trigger`: các lựa chọn thay đổi theo loại trigger của rule:
+    - **Lọc từ khóa** và **Profile của Member**:
+       - `🔤 Danh sách từ bị lọc`: Mở hộp thoại **Metadata của Trigger** với ô `Từ bị lọc`. Mỗi dòng một từ, hoặc phân tách bằng dấu phẩy (tối đa 1900 ký tự). Với rule `Lọc từ khóa`, ô này bắt buộc phải có ít nhất một từ.
+       - `🔍 Mẫu Regex`: Tương tự, nhưng ô là `Mẫu Regex`, mỗi dòng một pattern.
+       - `✅ Allow List`: Ô `Allow list`, những từ được bỏ qua dù khớp với danh sách lọc.
+    - Để lọc từ khóa theo preset, chọn `🏷️ Preset + Allow List` để mở hộp thoại **Config Trigger Preset**. Chọn một preset (`Từ ngữ thô tục`, `Nội dung tình dục` hoặc `Từ ngữ miệt thị`) và điền `Allow list` nếu cần. Mỗi rule chỉ dùng được một preset.
+    - Để giới hạn spam ping, chọn `💬 Thiết lập spam ping` để mở hộp thoại **Config Spam Đề Cập**. Nhập `Giới hạn ping` là một số từ **2** đến **40** (số ping tối đa trong một tin nhắn), và chọn có `Bật bảo vệ raid ping` hay không. Khi bật, Discord áp dụng cơ chế chống raid ping nghiêm ngặt hơn.
+    - Loại phát hiện spam không cần thiết lập thêm. Nếu bạn chọn mục `Không cần config trigger bổ sung`, bot sẽ báo trigger này không có gì để config.
+ - Menu `Thiết lập mặc định của rule`:
+    - `🛡️ Exempt roles/channels`: Mở hộp thoại **Exemption của Rule**. Chọn các `Bỏ qua channel` (tin nhắn trong channel đó bỏ qua rule) và `Bỏ qua role` (member có role đó bỏ qua rule), mỗi loại tối đa 20.
+    - `⚡ Thiết lập action AutoMod`: Mở hộp thoại **Action của Rule** (xem bên dưới).
+
+### Thiết lập action
+Hộp thoại **Action của Rule** gồm:
+ - `Các action của rule`: Tick `Chặn tin nhắn` và/hoặc `Timeout member`. Loại `Phát hiện spam` không có timeout. Nếu bạn không tick gì, bot vẫn giữ lại `Chặn tin nhắn`.
+ - `Custom block message`: Nội dung hiện cho member khi tin nhắn bị chặn (tối đa 150 ký tự, có thể để trống).
+ - `Thời lượng timeout`: Ví dụ `30s`, `10m`, `2h`, `7d`. Tối thiểu 30 giây, tối đa 28 ngày. Nếu nhập sai định dạng, bot dùng 60 giây.
+ - `Kênh cảnh báo`: Chọn một kênh text để Discord gửi cảnh báo mỗi khi có vi phạm (có thể để trống).
+
+Với rule `Profile của Member`, hộp thoại **Action cho Profile của Member** có `Chặn interactions của member` (tick để khóa toàn bộ interactions của member vi phạm), `Custom block message` (dùng khi bạn không chặn interactions) và `Kênh cảnh báo`.
+
+:::caution[Chú ý]
+Action `Timeout member` yêu cầu cả bạn và bot đều có quyền `Moderate Members`. Nếu thiếu, bot sẽ báo bên nào còn thiếu quyền, bạn hãy bỏ tick timeout hoặc nhờ Quản trị viên cấp quyền rồi lưu lại.
+:::
 
 ---
 
 ## `/automod list` - Danh sách rule
-Liệt kê các rule AutoMod trong server
+Liệt kê các rule AutoMod trong server, mỗi rule một trang với đầy đủ thông tin như bảng quản lý (chuyển trang bằng nút bên dưới). Lệnh này chỉ để xem, muốn sửa hãy dùng `/automod manage`.
 
 <Code code="/automod list" title="command" mark={highlights} />
 
 ---
 
 ## `/automod delete` - Xóa rule
-Xóa một rule AutoMod
+Xóa một rule AutoMod. Để tránh bấm nhầm, bot sẽ hỏi mã xác nhận trước khi xóa.
 
 <h4>Tham số lệnh (Parameters)</h4>
 
 _Bắt buộc:_
-- `rule`: Rule AutoMod cần xóa
+- `rule`: Chọn rule AutoMod cần xóa trong danh sách gợi ý
 
 <Code code="/automod delete rule:Chặn invite" title="command" mark={highlights} />
+
+Sau khi gửi lệnh, hộp thoại **Xác nhận hành động** hiện ra với dòng `Mã xác nhận hành động [xxxx]` (một số 4 chữ số). Bạn nhập đúng số đó trong vòng 1 phút rồi gửi, bot mới xóa rule.

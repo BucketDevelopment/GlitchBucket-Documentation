@@ -1,6 +1,6 @@
 ---
 title: "🏷 Tag"
-description: "nemuri - Tag cá nhân, gửi tin nhắn soạn sẵn ở mọi nơi"
+description: "Nemuri - Tag cá nhân, gửi tin nhắn soạn sẵn ở mọi nơi"
 sidebar:
   label: "🏷 Tag"
   order: 45
@@ -20,7 +20,8 @@ Nội dung tag hỗ trợ [BucketScript](/bucketscript/functions), bao gồm emb
 :::caution[Giới hạn]
 - Tối đa **50** tag mỗi người dùng
 - Tối đa **15** embed cho tag mỗi người dùng
-- Trigger chỉ được chứa chữ thường và dấu gạch dưới (`_`)
+- Trigger dài 1 - 32 ký tự, chỉ được chứa chữ thường và dấu gạch dưới (`_`), không dùng số
+- Các lệnh tạo, sửa, xóa, xem và liệt kê tag có cooldown: tối đa 3 lần mỗi 25 giây
 :::
 
 ---
@@ -28,7 +29,12 @@ Nội dung tag hỗ trợ [BucketScript](/bucketscript/functions), bao gồm emb
 ## Quản lý tag
 
 ### `/tag create` - Tạo tag
-Tạo một tag mới. Bot sẽ mở hộp thoại để bạn nhập trigger, tên hiển thị và nội dung.
+Tạo một tag mới. Bot sẽ mở hộp thoại **Tạo Tag** để bạn nhập:
+ - Ô **Trigger** (chữ thường + gạch dưới) là tên dùng để gọi tag. Ô này không hiện nếu bạn đã nhập `trigger` trong lệnh
+ - Ô **Tên hiển thị** (không bắt buộc, tối đa 100 ký tự) là tên hiện trong danh sách gợi ý của `/tag send`, để trống thì dùng trigger
+ - Ô **Nội dung phản hồi** (tối đa 2000 ký tự) nhập nội dung tag, hỗ trợ [BucketScript](/bucketscript/functions)
+
+Trigger không được trùng với tag khác của bạn.
 
 <h4>Tham số lệnh (Parameters)</h4>
 
@@ -42,6 +48,7 @@ Lệnh này sẽ tạo tag có trigger là `rules`
 ---
 
 ### `/tag send` - Gửi tag
+Gửi tag vào kênh hiện tại như một tin nhắn bình thường. Các mention trong nội dung tag sẽ không ping ai. Danh sách gợi ý hiện tên hiển thị của tag và chỉ liệt kê 25 tag đầu, nếu bạn có nhiều tag hơn thì gõ một phần tên để tìm.
 
 <h4>Tham số lệnh (Parameters)</h4>
 
@@ -55,6 +62,7 @@ Lệnh này sẽ gửi tag `rules`
 ---
 
 ### `/tag edit` - Chỉnh sửa tag
+Mở hộp thoại **Cập nhật Tag** để sửa **nội dung** tag. Trigger và tên hiển thị không đổi được, nếu cần bạn hãy xóa rồi tạo lại tag.
 
 <h4>Tham số lệnh (Parameters)</h4>
 
@@ -81,6 +89,7 @@ Lệnh này sẽ xóa tag `rules`
 ---
 
 ### `/tag view` - Xem thông tin tag
+Hiển thị trigger, ngày tạo và nội dung của tag (chỉ mình bạn thấy).
 
 <h4>Tham số lệnh (Parameters)</h4>
 
@@ -94,7 +103,7 @@ Lệnh này sẽ xem thông tin của tag `rules`
 ---
 
 ### `/tag list` - Danh sách tag
-Liệt kê tất cả tag của bạn
+Liệt kê tất cả tag của bạn, mỗi trang 10 tag (chỉ mình bạn thấy).
 
 <Code code="/tag list" title="command" mark={highlights} />
 
@@ -103,6 +112,8 @@ Liệt kê tất cả tag của bạn
 ## Embed, Layout, Button, Select cho tag
 
 Các lệnh dưới đây giống với [`/embed`](/bucketscript/embed), [`/layout`](/bucketscript/layout), [`/buttons`](/bucketscript/button), [`/selects`](/bucketscript/select), nhưng dữ liệu là của riêng bạn và chỉ dùng được trong tag. Dùng trong nội dung tag bằng `{embed:name}`, `{layout:name}`, `{button:name}`, `{select:name}`.
+
+Tên embed dài 3 - 20 ký tự và không bắt đầu bằng `__`. Tên layout dài 3 - 16 ký tự, chỉ gồm chữ thường, số và dấu gạch dưới.
 
 | Lệnh | Chức năng |
 |------|-----------|

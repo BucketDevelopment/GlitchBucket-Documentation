@@ -1,32 +1,34 @@
 ---
 title: "👶 Minecraft"
-description: "nemuri - Nhóm lệnh dành cho Minecraft"
+description: "Nemuri - Nhóm lệnh dành cho Minecraft"
 sidebar:
   label: "👶 Minecraft"
   order: 60
 ---
 
 import { Code } from '@astrojs/starlight/components';
-export const highlights = ['below_layer:', 'darken:', 'background:', 'address:', 'above_layer:', 'blur:', 'name:']
+export const highlights = ['below_layer:', 'darken:', 'background:', 'address:', 'above_layer:', 'blur:', 'name:', 'proxy_protocol:']
 
 
 ---
 
 ## `/minecraft server` - Hiển thị thông tin của một server Minecraft
-Hiển thị thông tin của một server Minecraft
+Hiển thị thông tin của một server Minecraft (Java Edition): MOTD, số người chơi, phiên bản, địa chỉ IP thật cùng nhà mạng (ASN), và một banner được vẽ theo MOTD của server. Bot sẽ tự tìm cổng (port) của server qua DNS, nếu bạn không ghi port thì dùng `25565`.
 
 <h4>Tham số lệnh (Parameters)</h4>
 _Bắt buộc:_
-- `address`: Địa chỉ server, có thể bao gồm cổng (port)
+- `address`: Địa chỉ server (3 - 200 ký tự), có thể bao gồm cổng (port), ví dụ `langdua.net` hoặc `langdua.net:25565`
 
 _Không bắt buộc:_
-- `name`: Tên cho server này
-- `proxy_protocol`: Server có bật PROXY protocol hay không, mặc định là không
-- `above_layer`: Lớp phía trên của nền (cho các khối trong suốt, như Kính hoặc Lá)
-- `below_layer`: Lớp phía dưới của nền (dưới các khối trong suốt, mặc định là Đá End)
-- `background`: Hình nền. Ép buộc blur trên 5. Bạn có thể chỉ định 1 URL image cỡ 2560x320 (16:2)
-- `darken`: Giá trị làm tối cho nền, mặc định là 160
-- `blur`: Làm mờ nền, mặc định là 0
+- `name`: Tên cho server này (tối đa 50 ký tự), _mặc định: `A Minecraft Server`_
+- `proxy_protocol`: Server có bật PROXY protocol hay không, _mặc định: không_. Khi bật và bạn không chọn `below_layer`, nền banner sẽ là `Nether Portal`
+- `above_layer`: Lớp phía trên của nền (cho các khối trong suốt, như Kính hoặc Lá). Chọn trong danh sách gợi ý
+- `below_layer`: Lớp phía dưới của nền (nằm dưới các khối trong suốt), _mặc định: Đá End (`End Stone`)_. Chọn trong danh sách gợi ý
+- `background`: Hình nền cho banner. Bạn chọn một nền có sẵn trong danh sách gợi ý, hoặc dán một URL ảnh (bắt đầu bằng `https://`, cỡ khuyến nghị 2560x320, tỉ lệ 8:1). Khi dùng `background`, độ mờ (`blur`) luôn được đẩy lên tối thiểu 5
+- `darken`: Giá trị làm tối cho nền (0 - 255), _mặc định: 160_
+- `blur`: Làm mờ nền (0 - 100), _mặc định: 0_
+
+Nếu bạn chọn `above_layer` hoặc `below_layer` không có trong danh sách, bot sẽ nhắc bạn chọn lại từ gợi ý. Với `below_layer`, bot dùng `End Stone` thay thế, còn `above_layer` thì bỏ qua.
 
 <h4>Ví dụ sử dụng lệnh</h4>
 
@@ -34,10 +36,18 @@ Lệnh này sẽ kiểm tra server [`langdua.net`](https://langdua.net)
 
 <Code code="/minecraft server address:langdua.net" title="command" mark={highlights} />
 
+Lệnh này sẽ kiểm tra một server có cổng riêng, đặt tên hiển thị và làm tối, làm mờ nền
+
+<Code code="/minecraft server address:langdua.net:25570 name:Lặng Dưa darken:200 blur:3" title="command" mark={highlights} />
+
+:::caution[Chú ý]
+Bot chỉ chờ server trả lời trong 5 giây. Nếu server đang offline, quá tải, hoặc chặn IP của bot, bot sẽ báo "Hết thời gian kết nối" hoặc "Không thể kết nối tới server" (kèm bảng DNS của tên miền để bạn kiểm tra), bạn có thể thử lại sau vài phút. Địa chỉ nhập vào không được chứa khoảng trắng.
+:::
+
 ---
 
 ## `/minecraft custom-server-banner` - Banner riêng cho server
-Hướng dẫn đặt một banner riêng cho server Minecraft của bạn, thay cho nền mặc định của `/minecraft server`
+Hướng dẫn đặt một banner riêng cho server Minecraft của bạn, thay cho nền mặc định của `/minecraft server`. Bot gửi một bản hướng dẫn chỉ mình bạn thấy, kèm hình minh họa.
 
 <h4>Tham số lệnh (Parameters)</h4>
 
@@ -45,3 +55,15 @@ _Không có tham số_
 
 <h4>Ví dụ sử dụng lệnh</h4>
 <Code code="/minecraft custom-server-banner" title="command" mark={highlights} />
+
+### Các bước đặt banner
+Bạn cần là người quản lí DNS của tên miền server (ví dụ qua [Cloudflare](https://dash.cloudflare.com/?to=/dns/records)) và chuẩn bị sẵn một URL ảnh cỡ 2560x320.
+
+ 1. Vào trình quản lí DNS của tên miền server, tạo một record loại **`URI`** cho chính tên miền đó (tên miền bạn dùng ở tham số `address`).
+ 2. Điền `Priority` (độ ưu tiên) là **`15`** và `Weight` (độ nặng) là **`2215`**.
+ 3. Ở phần `Target` (mục tiêu), điền URL dẫn đến ảnh banner bạn đã chuẩn bị.
+ 4. Lưu record. Từ lần sau, mỗi khi ai đó dùng `/minecraft server` với tên miền của bạn mà không chọn `background`, bot sẽ tự kiểm tra record này và dùng ảnh của bạn làm nền.
+
+:::note[Note]
+Việc tạo DNS record này nhằm đảm bảo bạn thực sự sở hữu hoặc quản lí tên miền đó, tránh việc người khác dùng dữ liệu dựa trên tên miền của bạn. Cách này chỉ dùng được với tên miền, không dùng được khi server chỉ có địa chỉ IP. Nếu user lệnh chọn `background` riêng, nền của họ sẽ được ưu tiên hơn record của bạn.
+:::

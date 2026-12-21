@@ -1,6 +1,6 @@
 ---
 title: "🔠 Nối từ"
-description: "nemuri - Khối lệnh liên quan tới nối từ"
+description: "Nemuri - Khối lệnh liên quan tới nối từ"
 sidebar:
   label: "🔠 Nối từ"
   order: 15
@@ -10,7 +10,7 @@ sidebar:
 ---
 
 import { Code } from '@astrojs/starlight/components';
-export const highlights = ['channel:']
+export const highlights = ['channel:', 'role:']
 
 ---
 
@@ -156,12 +156,14 @@ Vì vậy, việc một từ/cụm từ phổ biến chưa có trong bot không 
 
 ## Các lệnh của module
 ### `/wordconnect setup`
-Setup Nối từ/Nối chữ
+Setup Nối từ/Nối chữ. Cần quyền `Manage Messages`, hoặc role được cho phép bằng [`/wordconnect restart-allow`](#wordconnect-restart-allow). Bot cũng cần xem và nhắn được trong kênh chơi.
+
+Nếu server đang có một kênh nối từ chạy rồi, bot sẽ hỏi bạn có muốn dừng phiên hiện tại và bắt đầu ở kênh mới không. Bấm **Bắt đầu ở kênh mới** để chuyển kênh, hoặc **Hủy** để giữ nguyên như cũ. Mỗi server dùng lệnh này tối đa 2 lần trong 6 phút.
 
 <h4>Tham số lệnh (Parameters)</h4>
 
-_Bắt buộc:_
-- `channel`: Chọn một kênh, hoặc chỉ định ID kênh
+_Không bắt buộc:_
+- `channel`: Chọn một kênh, hoặc chỉ định ID kênh, _mặc định: kênh sử dụng lệnh_
 
 
 <h4>Ví dụ sử dụng lệnh</h4>
@@ -188,7 +190,9 @@ _Không có tham số_
 ---
 
 ### `/wordconnect restart`
-Restart Nối từ/Nối chữ
+Restart Nối từ/Nối chữ. Bot sẽ kết thúc phiên hiện tại và bắt đầu một phiên mới ở kênh nối từ đã setup. Cần quyền `Manage Messages`, hoặc role được cho phép bằng [`/wordconnect restart-allow`](#wordconnect-restart-allow).
+
+Để tránh bị spam, mỗi server chỉ restart được 2 lần trong một khoảng thời gian (khoảng 2 - 8 phút, server càng đông thì càng ngắn). Quá số lần này bot sẽ báo giờ có thể restart lại. Bạn cũng có thể gõ `stop!` ngay trong kênh nối từ để restart, với cùng điều kiện về quyền và cooldown.
 
 <h4>Tham số lệnh (Parameters)</h4>
 
@@ -222,7 +226,7 @@ Lệnh này sẽ kiểm tra Quy định Nối từ
 ---
 
 ### `/wordconnect end`
-Dừng phiên nối từ hiện tại
+Dừng phiên nối từ hiện tại. Bot sẽ kết thúc phiên và ngừng nối từ ở kênh đó cho tới khi bạn dùng lại `/wordconnect setup`. Cần quyền `Manage Messages`, hoặc role được cho phép bằng [`/wordconnect restart-allow`](#wordconnect-restart-allow).
 
 <h4>Tham số lệnh (Parameters)</h4>
 
@@ -234,6 +238,39 @@ _Không có tham số_
 Lệnh này sẽ dừng phiên nối từ hiện tại
 
 <Code code="/wordconnect end " title="command" mark={highlights} />
+
+---
+
+### `/wordconnect stop`
+Dừng phiên nối từ hiện tại. Lệnh này làm y hệt [`/wordconnect end`](#wordconnect-end), bạn dùng lệnh nào cũng được. Nếu server chưa setup nối từ, hoặc nối từ đang tắt rồi, bot sẽ báo lại và nhắc bạn dùng `/wordconnect setup`.
+
+<h4>Tham số lệnh (Parameters)</h4>
+
+_Không có tham số_
+
+<h4>Ví dụ sử dụng lệnh</h4>
+
+<Code code="/wordconnect stop" title="command" mark={highlights} />
+
+---
+
+### `/wordconnect restart-allow`
+Chọn một role được phép dùng `/wordconnect setup`, `/wordconnect restart`, `/wordconnect stop`, `/wordconnect end` và gõ `stop!` trong kênh nối từ. Mặc định chỉ admin và member có quyền `Manage Messages` làm được những việc này, lệnh này giúp bạn giao việc quản lí nối từ cho một role mà không cần cấp quyền `Manage Messages`. Bạn cần quyền `Manage Messages` để dùng lệnh, và server cần đã setup nối từ.
+
+Mỗi server chỉ đặt được một role. Đặt role mới sẽ thay role cũ. Dùng lệnh mà **không điền** `role` thì bot sẽ xóa role đã đặt, từ đó chỉ admin và member có quyền `Manage Messages` mới quản lí được nối từ.
+
+<h4>Tham số lệnh (Parameters)</h4>
+
+_Không bắt buộc:_
+- `role`: Chọn role được phép restart/stop/setup nối từ, để trống để xóa role đã đặt
+
+<h4>Ví dụ sử dụng lệnh</h4>
+
+Cho phép role `@Quản lí nối từ` restart/stop/setup nối từ
+<Code code="/wordconnect restart-allow role:@Quản lí nối từ" title="command" mark={highlights} />
+
+Xóa role đã đặt
+<Code code="/wordconnect restart-allow" title="command" mark={highlights} />
 
 ---
 

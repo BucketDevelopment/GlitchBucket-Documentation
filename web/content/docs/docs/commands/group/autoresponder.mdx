@@ -1,6 +1,6 @@
 ---
 title: "💬 Auto-responder"
-description: "nemuri - Tự động phản hồi lại chuỗi tin nhắn nhất định"
+description: "Nemuri - Tự động phản hồi lại chuỗi tin nhắn nhất định"
 sidebar:
   label: "💬 Auto-responder"
   order: 40
@@ -25,10 +25,25 @@ Bằng cách kết hợp với [`BucketScript`](/bucketscript/functions), **Auto
 - Làm bot economy trong server
 Giới hạn của tính năng nằm ở sự sáng tạo của bạn. 
 
+Các lệnh `/autoresponder` yêu cầu user có quyền `Manage Server`. Khi dùng `/autoresponder edit`, `matchmode`, `ignorecase`, `view` và `delete`, ô `trigger` có gợi ý tự động: bạn chỉ cần chọn autoresponder trong danh sách hiện ra (tối đa 25 trigger, gõ vài chữ để lọc).
+
 :::note[Note]
 Đây là một tính năng nâng cao thuộc [`BucketScript`](/bucketscript/functions). Nếu bạn gặp khó khăn trong quá trình sử dụng **Autoresponder**, đội ngũ hỗ trợ tại [Discord](https://bot.tudubucket.dev/support) luôn có mặt để giúp đỡ bạn. Hãy đặt câu hỏi khi bạn có thắc mắc nhé!
 :::
 
+
+---
+
+## Tạo autoresponder từ một tin nhắn có sẵn
+Nếu bạn đã có sẵn một tin nhắn với nội dung muốn bot dùng làm reply, bạn không cần gõ lại. Các bước như sau:
+
+ 1. Nhấp chuột phải vào tin nhắn đó (trên điện thoại thì nhấn giữ), chọn `Ứng dụng` (`Apps`), rồi chọn `Tạo thành một Autoresponder`.
+ 2. Bot mở hộp thoại **Tạo Autoresponder** với một ô `Trigger` (tối đa 256 ký tự). Nhập từ khóa bạn muốn rồi gửi.
+ 3. Bot tạo autoresponder với **nội dung của tin nhắn đó làm reply**, rồi gửi lại cấu hình vừa tạo.
+
+:::note[Note]
+Autoresponder tạo theo cách này luôn dùng chế độ `Khớp chính xác` và **phân biệt** chữ hoa - chữ thường (khác với `/autoresponder add`, mặc định bỏ qua phân biệt). Bạn có thể đổi lại bằng `/autoresponder matchmode` và `/autoresponder ignorecase`. Tin nhắn không có nội dung chữ (chỉ có ảnh hoặc embed) sẽ không dùng được, và autoresponder tạo ra vẫn tính vào giới hạn của gói.
+:::
 
 ---
 
@@ -59,7 +74,9 @@ _Không bắt buộc:_
  - `mode`: Chế độ khớp cho autoresponder (`Khớp chính xác`, `Chứa`, `Bắt đầu bằng`, `Kết thúc bằng`), _mặc định: Khớp chính xác_
  - `ignorecase`: Bỏ qua phân biệt chữ hoa - chữ thường khi khớp, _mặc định: có_
 
-Số autoresponder tối đa tùy theo [gói của server](/premium/plans).
+Số autoresponder tối đa tùy theo [gói của server](/premium/plans): **40** (Default), **100** (Plus), **300** (Extended). Khi đã dùng hết, bot sẽ báo số lượng hiện tại và không cho tạo thêm.
+
+Nếu bạn để trống `reply`, bot sẽ mở hộp thoại **Cập nhật Autoresponder** với ô `Nội dung` (tối đa 2000 ký tự, xuống dòng thoải mái) để bạn nhập reply. Trigger không được trùng với autoresponder đã có, muốn đổi thì dùng `/autoresponder edit`.
 
 <h4>Ví dụ sử dụng lệnh</h4>
 Lệnh này sẽ tạo 1 autoresponder với từ khóa `xd`, và sẽ được phản bot hồi là `xD`, chỉ khi tin nhắn chính xác là `xd` (do chế độ là `mode:Khớp chính xác`). Bot cũng sẽ xóa tin nhắn gốc (tin nhắn chứa từ khóa `xd` nhờ vào hàm `{delete_trigger:0}` (số `0` có nghĩa là sẽ xóa tin nhắn sau 0 giây))
@@ -92,7 +109,9 @@ _Bắt buộc:_
  - `trigger`: Từ khóa để kích hoạt autoresponder
 
 _Không bắt buộc:_
- - `reply`: Chuỗi để trả lời cho trigger. Để trống để sửa trong hộp thoại
+ - `reply`: Chuỗi để trả lời cho trigger. Để trống để sửa trong hộp thoại (hộp thoại hiện sẵn reply hiện tại để bạn sửa tiếp)
+
+Lệnh này chỉ đổi phần reply, không đổi được chính trigger. Muốn đổi trigger, bạn hãy xóa autoresponder cũ rồi tạo lại. Nếu server đang có nhiều autoresponder hơn giới hạn của gói (ví dụ gói đã hết hạn), bạn cần xóa bớt trước khi sửa tiếp.
 
 <h4>Ví dụ sử dụng lệnh</h4>
 Lệnh này sẽ chỉnh sửa cài đặt của autoresponder `xd` để chúng phản hồi lại là `xD`

@@ -1,0 +1,120 @@
+---
+title: "/uwulock"
+description: "Nemuri - Biến tin nhắn của một user hoặc cả kênh thành giọng tsundere dễ thương"
+sidebar:
+  label: "/uwulock"
+  order: 10
+---
+
+import { Code } from '@astrojs/starlight/components';
+export const highlights = ['member:', 'duration:', 'channel:'];
+
+## Mô tả
+Lệnh này sẽ "uwu-lock" một user (hoặc cả một kênh) trong một khoảng thời gian. Khi đã bị lock, mỗi tin nhắn gửi đi sẽ được bot xóa rồi gửi lại bằng **webhook** với đúng tên và avatar của user đó, nhưng nội dung đã được viết lại theo giọng tsundere dễ thương. Ví dụ:
+ - Lời chửi thề, từ nặng được đổi thành mấy câu ngại ngùng, dễ thương hơn
+ - Bot thêm vào những biểu cảm như `><`, `:3`, `^w^` hoặc hành động như `*phồng má*`, `*đỏ mặt*`
+ - Có chỗ bị nói lắp (`t-tớ`), và vài từ được đổi sang kiểu "cute" như `không` thành `hông`, `rồi` thành `gòy`, `yêu` thành `iu`
+ - Viết hoa toàn bộ thì vẫn giữ nguyên viết hoa, còn gõ không dấu thì kết quả cũng không dấu
+
+Phù hợp để "phạt" nhẹ nhàng thay cho timeout, hoặc đơn giản là để cả server chơi vui với nhau.
+
+:::note[Quyền cần thiết]
+ - **Bạn** cần quyền `Manage Messages` hoặc `Timeout Members` (trong kênh bạn dùng lệnh)
+ - **Bot** cần quyền `Manage Webhooks` và `Manage Messages`, nếu thiếu thì bot sẽ không thể gửi lại tin nhắn
+ - Bạn chỉ lock được user có role thấp hơn role cao nhất của bạn. Chủ server thì lock được tất cả mọi người, bot thì không thể bị lock
+:::
+
+:::caution[Chú ý]
+Những tin nhắn sau sẽ **không** được viết lại: tin nhắn của bot, tin nhắn là lệnh của bot, poll, và tin nhắn chỉ có mention.
+
+Tin nhắn dài hơn 1000 ký tự, lặp lại một ký tự từ 10 lần trở lên, hoặc gồm từ 3 dòng trở lên có code block sẽ bị bot **xóa luôn** mà không gửi lại. Nếu tin nhắn kèm file mà quá lớn để bot gửi lại (và không phải ảnh hoặc video), bot sẽ để nguyên tin nhắn.
+:::
+
+## Cách dùng
+
+Lệnh có đủ ba dạng: **slash**, **prefix** và **trả lời (reply)** vào tin nhắn của user cần lock.
+
+### `/uwulock` - Lock một user
+Slash command chỉ lock được **một** user mỗi lần. Nếu bỏ trống `member`, bạn sẽ tự lock chính mình.
+
+Lệnh prefix `uwulock` (hoặc `uwu-lock`, `tsundere-lock`) có thể lock **nhiều** user cùng lúc: mention hoặc nhập ID của từng người, sau đó là thời gian. Bạn cũng có thể reply vào tin nhắn của user rồi dùng lệnh mà không cần mention.
+
+<h4>Tham số lệnh (Parameters)</h4>
+
+_Không bắt buộc:_
+ - `member`: User cần lock, _mặc định: bạn_
+ - `duration`: Thời gian lock, _mặc định: vĩnh viễn_
+
+<h4>Ví dụ sử dụng lệnh</h4>
+Lệnh này sẽ lock `@tudubucket` trong 1 giờ 30 phút
+<Code code="/uwulock member:@tudubucket duration:1h30m" title="command" mark={highlights} />
+
+Lệnh prefix, lock hai user trong 7 ngày (thay `g` bằng [prefix của server](/commands/single/prefix))
+<Code code="guwulock @tudubucket @nemuri 7d" title="command" />
+
+---
+
+### `/uwulockchat` - Lock cả một kênh
+Lock cả một kênh (text, voice hoặc thread): **mọi** tin nhắn trong kênh đó (kể cả trong thread con của kênh) đều bị viết lại. Bỏ trống `channel` thì lock kênh bạn đang dùng lệnh.
+
+Lệnh prefix tương đương là `uwulockchat [kênh] [thời gian]`, ví dụ `guwulockchat #general 2h`.
+
+<h4>Tham số lệnh (Parameters)</h4>
+
+_Không bắt buộc:_
+ - `channel`: Kênh cần lock, _mặc định: kênh sử dụng lệnh_
+ - `duration`: Thời gian lock, _mặc định: vĩnh viễn_
+
+<h4>Ví dụ sử dụng lệnh</h4>
+Lệnh này sẽ lock kênh `#general` trong 30 phút
+<Code code="/uwulockchat channel:#general duration:30" title="command" mark={highlights} />
+
+---
+
+## Cách nhập thời gian
+ - Dạng ngắn: `15m`, `1h30m`, `7d`, `2w` (giây `s`, phút `m`, giờ `h`, ngày `d`, tuần `w`, tháng `mon`, năm `y`). Bạn cũng có thể dùng tiếng Việt như `1giờ30p`
+ - Chỉ nhập một con số, ví dụ `30`, bot sẽ hiểu là **30 phút**
+ - Nhập `vv`, `perm`, `permanent`, `forever`, `inf` hoặc `vĩnh viễn` (hoặc bỏ trống) để lock **vĩnh viễn**
+ - Thời gian lock tối đa là **1 năm**. Dài hơn thì hãy dùng lock vĩnh viễn
+
+---
+
+## Mở lock
+Mở lock chỉ có dạng lệnh prefix. Bạn có thể dùng thêm alias `uwu-unlock...` hoặc `tsundere-unlock...` cho cả ba lệnh.
+
+| Lệnh | Chức năng |
+|------|-----------|
+| `uwuunlock <user...>` | Mở lock cho một hoặc nhiều user (mention, ID, hoặc reply vào tin nhắn của họ) |
+| `uwuunlockchat [kênh]` | Mở lock cho một kênh, _mặc định: kênh sử dụng lệnh_ |
+| `uwuunlockall` | Mở lock cho **tất cả** user và kênh trong server |
+
+Ai mở lock được?
+ - Người đã lock ra có thể tự mở lock của mình
+ - User có quyền `Manage Messages` hoặc `Timeout Members` mở được lock của bất kì ai
+ - Nếu là lock do người khác đặt cho bạn, bạn **không** thể tự mở lock cho mình, kể cả khi bạn có quyền (hãy nhờ người khác trong team mod)
+
+Lock sẽ tự hết khi hết thời gian, nên bạn không cần mở thủ công.
+
+<h4>Ví dụ sử dụng lệnh</h4>
+<Code code="guwuunlock @tudubucket" title="command" />
+<Code code="guwuunlockchat #general" title="command" />
+
+### Mở lock tất cả (`uwuunlockall`)
+Dùng khi bạn muốn dọn sạch mọi lock trong server. Cần quyền `Manage Messages` hoặc `Timeout Members`, và mỗi người chỉ dùng được 2 lần mỗi phút.
+
+ 1. Dùng lệnh `uwuunlockall`, bot sẽ báo số lượng lock đang có và hỏi bạn có chắc không
+ 2. Bấm nút **Mở tất cả** (hoặc **Hủy** để dừng lại)
+ 3. Một khung **Xác nhận hành động** hiện ra, nhập đúng mã 4 số bot đưa ra trong khung đó rồi gửi
+
+Sau đó bot sẽ xóa toàn bộ lock và báo lại số lượng đã mở. Nếu server không có lock nào, bot sẽ báo là không có gì để mở.
+
+---
+
+## Giới hạn theo gói
+Số lượng lock cùng lúc được tính theo [gói (plan)](/premium/plans) của server. Gói **Default** được lock tối đa **50 user** và **2 kênh** cùng lúc. Gói cao hơn có giới hạn lớn hơn, xem bằng lệnh `/premium info`.
+
+Khi đã dùng hết giới hạn:
+ - **User:** bot báo đã đạt giới hạn, bạn cần mở bớt lock hoặc đợi lock hết hạn rồi mới lock thêm được
+ - **Kênh:** bot hỏi bạn có muốn **bỏ lock ở kênh cũ để chuyển sang kênh mới** không. Bấm **Chuyển kênh** để đồng ý (bot sẽ bỏ lock ở kênh có thời gian hết hạn gần nhất), hoặc **Hủy** để giữ nguyên
+
+Mỗi người dùng được 3 lần lock hoặc mở lock mỗi 30 giây.

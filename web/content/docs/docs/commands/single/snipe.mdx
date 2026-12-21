@@ -1,38 +1,63 @@
 ---
 title: "/snipe"
-description: "nemuri - Kiểm tra tin nhắn đã xóa gần đây"
+description: "Nemuri - Kiểm tra tin nhắn đã xóa gần đây"
 sidebar:
   label: "/snipe"
   order: 8
 ---
 
+import { Code } from '@astrojs/starlight/components';
+export const highlights = ['page:', 'channel:', 'action:'];
+
 ## Mô tả
-Lệnh này giúp bạn kiểm tra các tin nhắn đã được xóa gần đây, trong một kênh nhất định
+Lệnh này giúp bạn kiểm tra các tin nhắn đã được xóa hoặc chỉnh sửa gần đây, trong một kênh nhất định. Với tin nhắn đã chỉnh sửa, bot hiển thị nội dung **trước khi sửa**.
+
+:::note[Note]
+- Bot chỉ lưu tin nhắn của **member**, không lưu tin nhắn của bot.
+- Mỗi kênh giữ tối đa **10 tin nhắn** gần nhất, và mỗi tin nhắn chỉ được giữ trong **3 ngày**. Tin nhắn cũ hơn sẽ tự biến mất.
+- Tin nhắn có tệp đính kèm sẽ được hiển thị kèm ảnh (nếu chỉ có một tệp), hoặc danh sách link tệp (nếu có nhiều tệp).
+:::
 
 ## Tham số lệnh (Parameters)
 _Không bắt buộc_:
- - `page`: Nhập một trang từ 1 đến 10, nhập 'all' để kiểm tra tất cả tin nhắn đã xóa gần đây, _mặc định: trang 1_
+ - `page`: Nhập một số từ 1 đến 10 để xem từng tin nhắn (trang 1 là tin nhắn mới nhất), nhập `all` để xem danh sách tất cả tin nhắn gần đây trong một embed duy nhất, _mặc định: trang 1_
  - `channel`: Chỉ định một kênh, _mặc định: kênh sử dụng lệnh_
-## Ví dụ sử dụng lệnh
 
-import { Code } from '@astrojs/starlight/components';
-export const highlights = ['page:', 'channel:'];
+## Ví dụ sử dụng lệnh
+Lệnh sau sẽ xem tin nhắn đã xóa/sửa gần nhất của kênh hiện tại
 
 <Code code="/snipe page:1" title="command" mark={highlights} />
+
+Lệnh sau sẽ liệt kê tất cả tin nhắn gần đây của kênh `#general`
 
 <Code code="/snipe page:all channel:#general" title="command" mark={highlights} />
 
 ---
 
+## Xem kênh khác
+Khi chỉ định `channel` khác kênh bạn đang đứng, bot sẽ kiểm tra quyền của **bạn** ở kênh đó:
+ - Bạn cần quyền `View Channel` và `Read Message History` ở kênh đó, nếu không bot sẽ từ chối.
+ - Nếu kênh đó là kênh NSFW, bạn phải dùng lệnh ở một kênh NSFW khác.
+
+---
+
 ## `/setting snipe toggle`
-Bật/tắt việc lưu tin nhắn của **bạn** cho snipe. Khi tắt, tin nhắn bạn sửa/xóa sẽ không bị lưu lại.
+Bật/tắt snipe cho tin nhắn của **bạn**. Khi tắt, nếu có ai dùng `/snipe` mà gặp tin nhắn của bạn, bot sẽ không hiển thị nội dung mà thay bằng dòng `[snipe đã bị tắt đối với user này]`.
+
+Bot chỉ trả lời riêng cho bạn khi bạn dùng lệnh này.
 
 _Bắt buộc_:
- - `action`: `Bật` (tiếp tục lưu trữ) hoặc `Tắt` (không lưu trữ)
+ - `action`: `Bật (tiếp tục lưu trữ)` hoặc `Tắt (không lưu trữ)`
 
-<Code code="/setting snipe toggle action:Tắt" title="command" />
+<Code code="/setting snipe toggle action:Tắt (không lưu trữ)" title="command" mark={highlights} />
 
 ## `/setting snipe clear`
-Xóa toàn bộ tin nhắn snipe đã lưu của server. Cần quyền `Manage Messages`.
+Xóa toàn bộ tin nhắn snipe đã lưu của server. Bạn cần quyền `Manage Messages` để dùng lệnh. Nếu server không có tin nhắn nào đang được lưu, bot sẽ báo là không có gì để xóa.
 
 <Code code="/setting snipe clear" title="command" />
+
+---
+
+## Giới hạn sử dụng
+ - Cooldown của `/snipe`: **2 lần** mỗi 10 giây
+ - Bot cần có quyền gửi tin nhắn ở kênh để lưu lại tin nhắn bị xóa

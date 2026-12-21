@@ -1,6 +1,6 @@
 ---
 title: "🎫 Custom Role"
-description: "nemuri - Custom Role dành cho Thành viên, quản lí Role có thời hạn tự động"
+description: "Nemuri - Custom Role dành cho Thành viên, quản lí Role có thời hạn tự động"
 sidebar:
   label: "🎫 Custom Role"
   order: 30
@@ -28,10 +28,17 @@ Mọi thứ đều yêu cầu bạn phải thực hiện, bởi vì một ngư�
  - Giúp người sở hữu role có thể tự tùy chỉnh role một cách an toàn đối với server (thêm/xóa member, đổi tên/màu/icon của role, tất cả trong lệnh `/customrole user manage`)
  - Tạo 1 role tùy chỉnh có thời gian được gia hạn bởi admin (`/customrole admin create`)
  - Cho phép chủ role tự chỉnh, hoặc phải gửi yêu cầu để admin duyệt trước
- - Nếu như việc gia hạn đã kết thúc (`/customrole admin terminate` hoặc tự động hết hạn), bot sẽ tự xóa role, hoặc xóa tất cả member của role đó, tùy theo cài đặt của bạn (`/customrole configuration`)
+ - Nếu như việc gia hạn đã kết thúc (`/customrole admin terminate` hoặc tự động hết hạn), bot sẽ tự xóa role
 
 :::note[Note]
 Nếu bạn đang có role tùy chỉnh trong máy chủ của bạn, bạn có thể chuyển chúng sang cơ sở dữ liệu của bot bằng lệnh `/customrole admin migrate` để làm role đó được quản lí dễ dàng hơn!
+:::
+
+:::caution[Giới hạn]
+- Mỗi member chỉ được làm chủ tối đa **10 Custom Role** trong một server.
+- Số Custom Role tối đa của cả server tùy theo [gói của server](/premium/plans). Khi server đang có nhiều Custom Role hơn giới hạn (ví dụ gói đã hết hạn), bạn chỉ xóa bớt hoặc gỡ member được, menu `/customrole admin manage` sẽ chưa cho chỉnh sửa cho tới khi số Custom Role về lại giới hạn.
+- Bot cần quyền `Manage Roles` và role cao nhất của bot phải nằm **trên** Custom Role mới chỉnh sửa được role đó.
+- Role có quyền hạn (permission) sẽ không được đăng ký thành Custom Role, vì lý do bảo mật.
 :::
 
 ## Lệnh chung
@@ -60,6 +67,10 @@ Lệnh này sẽ mở menu để chủ role tự quản lý Custom Role của m�
 
 Tùy theo quyền admin cấp cho role, thay đổi sẽ được áp dụng ngay, hoặc được gửi thành yêu cầu để Quản trị viên duyệt.
 
+:::note[Note]
+Danh sách gợi ý của `role` chỉ hiện những Custom Role mà **bạn là chủ**. Nếu role đã hết hạn, bot sẽ báo role đã hết hạn và bạn cần liên hệ Quản trị viên server để gia hạn.
+:::
+
 <h4>Tham số lệnh (Parameters)</h4>
 
 _Bắt buộc:_
@@ -68,6 +79,46 @@ _Bắt buộc:_
 <h4>Ví dụ sử dụng lệnh</h4>
 Lệnh này sẽ mở menu quản lý role **@bucket**
 <Code code="/customrole user manage role:@bucket" title="command" mark={highlights} />
+
+<h4>Cách dùng menu quản lý</h4>
+Sau khi gõ lệnh, bot gửi một bảng thông tin của role (chủ role, màu, số thành viên tối đa, ngày tạo, thời hạn, **Quyền được cấp** và **Quyền bị hạn chế**) kèm một menu **Chọn một tùy chọn để cấu hình…**. Bấm vào menu, chọn một mục:
+
+| Mục trong menu | Việc bạn làm tiếp theo |
+|----------------|------------------------|
+| **Thêm Thành Viên** | Hộp thoại **Thêm Member Vào Role** hiện ra, chọn một member ở ô **Member** rồi bấm **Gửi** |
+| **Xóa Thành Viên** | Hộp thoại **Xóa Member Khỏi Role**, chọn member cần gỡ rồi bấm **Gửi** |
+| **Chỉnh Sửa Tên** | Hộp thoại **Chỉnh Sửa Tên Role**, nhập tên mới ở ô **Tên Role** (tối đa 30 ký tự) rồi bấm **Gửi** |
+| **Chỉnh Sửa Màu** | Hộp thoại **Chỉnh Sửa Màu Role**, xem chi tiết bên dưới |
+| **Icon** | Bot chuyển sang màn hình sửa icon, xem chi tiết bên dưới |
+| **@Đề cập Role** | Hộp thoại **Cho phép Custom Role có thể nhắc đến**, chọn bật hoặc tắt rồi bấm **Gửi** |
+
+Mỗi mục chỉ dùng được khi admin đã cho phép bạn ở mục đó. Nếu admin chọn **Không**, bot sẽ báo là Quản trị viên đã hạn chế bạn khỏi cài đặt này. Nếu admin chọn **Yêu cầu phê duyệt**, thay đổi của bạn sẽ được gửi đi để duyệt (xem [Phê duyệt yêu cầu](#phê-duyệt-yêu-cầu)). Chỉ khi admin chọn **Có**, bot mới áp dụng ngay.
+
+:::note[Thêm member vào role]
+Khi role đã đủ số thành viên tối đa, bot sẽ báo đã đạt tối đa và bạn cần gỡ bớt một người rồi mới thêm người khác được.
+:::
+
+**Đổi màu role**
+1. Chọn **Chỉnh Sửa Màu** trong menu.
+2. Nếu server **không** giới hạn màu, hộp thoại có ô **Màu Chính** (nhập mã hex dạng `#FF0000`) và ô **Màu Phụ (tùy chọn)**. Ô màu phụ chỉ xuất hiện khi server có tính năng màu thứ 2 cho role (Enhanced Role Colors). Để trống ô màu chính, role sẽ về màu mặc định.
+3. Nếu admin đã bật **chỉ cho dùng màu trong bảng màu** (xem [`/customrole admin color-palette`](#customrole-admin-color-palette---bảng-màu)), hộp thoại sẽ đổi thành ô chọn **Màu Chính** (và **Màu Phụ**) liệt kê các màu của server, bạn chỉ được chọn trong đó. Nếu bảng màu đang trống, bot sẽ báo bạn không đổi màu được.
+4. Bấm **Gửi**.
+
+**Đổi icon role**
+1. Chọn **Icon** trong menu. Bot hiện màn hình **Chỉnh sửa icon của Custom Role** với 3 nút: **Quay Lại**, **Xóa Icon** (đỏ) và **Sửa Icon** (xanh).
+2. Bấm **Sửa Icon**. Bot sẽ chờ bạn gửi icon mới trong **90 giây**, bạn gửi vào **đúng kênh đang dùng lệnh**, bằng một trong 3 cách:
+   - Một **emoji custom** của chính server này, hoặc một emoji Unicode có sẵn
+   - Một **link ảnh** (phải bắt đầu bằng `https://`)
+   - Một **file ảnh** đính kèm
+3. Bot đọc tin nhắn tiếp theo của bạn, kiểm tra và đổi icon cho role.
+4. Muốn bỏ icon, bấm **Xóa Icon**. Bấm **Quay Lại** để trở về menu.
+
+:::caution[Icon]
+- Server cần có tính năng icon cho role (từ **Level 2** boost của server), nếu không bot sẽ báo server chưa có access.
+- Ảnh phải là **PNG hoặc JPEG** và nhỏ hơn **256KB**. Bạn không dùng được emoji của server khác.
+- Nếu hết 90 giây mà bạn chưa gửi gì, bot sẽ báo hết thời gian và bạn bấm **Sửa Icon** lại là được.
+:::
+
 ---
 
 ### `/customrole user info` - Xem thông tin role
@@ -89,7 +140,9 @@ Các lệnh dưới đây cần quyền `Manage Roles`. Số Custom Role tối �
 :::
 
 ### `/customrole admin create` - Tạo Role tùy chỉnh
-Lệnh này sẽ tạo và gán một Custom Role (không có quyền) cho một thành viên
+Lệnh này sẽ tạo và gán một Custom Role (không có quyền) cho một thành viên. Bot đặt role mới ngay dưới `below_role`, rồi mở luôn menu quản lý role đó. Nếu bot không dời được role tới vị trí này, bot sẽ báo để bạn tự kéo role tới đúng chỗ trong **Server Settings > Roles**.
+
+Bạn phải có role cao hơn `below_role`, và role cao nhất của bot cũng phải cao hơn `below_role`. Lệnh có cooldown 5 giây mỗi server.
 
 <h4>Tham số lệnh (Parameters)</h4>
 
@@ -97,12 +150,12 @@ _Bắt buộc:_
  - `below_role`: Custom Role mới sẽ nằm dưới role này
  - `author`: Chỉ định chủ của role tùy chỉnh
  - `name`: Chỉ định tên role
- - `max_users`: Số người dùng tối đa có thể được gán vào role này
+ - `max_users`: Số user tối đa có thể được gán vào role này (1 - 10.000)
  - `expire_after`: Hỗ trợ ngày ở dạng ngắn (ví dụ: 2mon1d2h), nhập '0' để đặt là vĩnh viễn, '1' để cho đến khi bỏ boost
 
 _Không bắt buộc:_
- - `color`: Chỉ định màu của role
- - `secondary_color`: Màu phụ của role, để trống cho màu mặc định
+ - `color`: Chỉ định màu của role (`#hex` hoặc `rgb(số, số, số)`)
+ - `secondary_color`: Màu phụ của role, để trống cho màu mặc định. Chỉ dùng được khi server có tính năng màu thứ 2 cho role (Enhanced Role Colors)
  - `edit_name`: Cho phép chủ của role thay đổi tên role của họ
  - `edit_icon`: Cho phép chủ của role thay đổi icon của họ
  - `edit_color`: Cho phép chủ của role thay đổi màu của họ
@@ -111,10 +164,12 @@ _Không bắt buộc:_
 
 Các quyền bên trên có 4 lựa chọn: `Có`, `Gửi Yêu cầu cho Quản trị viên duyệt`, `Không`, `Mặc định`.
 
+Thời gian ở `expire_after` dùng các đơn vị `y` (năm), `mon` (tháng), `w` (tuần), `d` (ngày), `h` (giờ), `m` (phút), `s` (giây), viết liền theo đúng thứ tự từ lớn tới nhỏ, ví dụ `1mon2w`, `7d`, `12h30m`. Nhập `1` nếu bạn muốn role tồn tại cho tới khi chủ role không còn boost server (bot sẽ tự xóa role khi họ bỏ boost).
+
 :::caution[Chú ý]
 Nếu bạn không chỉ định một quyền ở trong tham số không bắt buộc bên trên, role sẽ sử dụng quyền hạn mặc định của server.
 
-Quyền hạn mặc định có thể được cài đặt thông qua `/customrole configuration`, giúp bạn có thể tùy chỉnh quyền của nhiều role trong 1 lúc.
+Quyền hạn mặc định có thể được cài đặt thông qua `/customrole configuration`, giúp bạn có thể tùy chỉnh quyền của nhiều role trong 1 lúc. Server mới được đặt mặc định là: cho chủ role đổi tên, màu, icon và thêm/xóa member, còn cho phép ping role thì **không**.
 :::
 
 <h4>Ví dụ sử dụng lệnh</h4>
@@ -124,11 +179,13 @@ Lệnh này sẽ tạo 1 role **@bucket** dưới role **@Custom Roles**, với 
 
 ### `/customrole admin manage` - Quản lý role (admin)
 Lệnh này sẽ mở menu quản lý một Custom Role với đầy đủ quyền của admin:
- - Đổi tên, màu, icon, bật/tắt ping
- - Sửa số người tối đa, thời hạn (gia hạn/rút ngắn)
+ - Đổi tên, màu, icon
+ - Sửa số người tối đa, thời hạn
  - Chuyển chủ role cho người khác
  - Ghi đè quyền của chủ role cho riêng role này
  - Thêm/Xóa thành viên
+
+Menu này cũng tự hiện ra sau khi bạn tạo role bằng `/customrole admin create`. Bạn cần có role cao hơn Custom Role đó (hoặc là owner server) mới quản lý được.
 
 <h4>Tham số lệnh (Parameters)</h4>
 
@@ -137,10 +194,43 @@ _Bắt buộc:_
 
 <h4>Ví dụ sử dụng lệnh</h4>
 <Code code="/customrole admin manage role:@bucket" title="command" mark={highlights} />
+
+<h4>Cách dùng menu quản lý (admin)</h4>
+Bot gửi bảng thông tin của role kèm menu **Chọn một tùy chọn để cấu hình…**. Chọn một mục:
+
+| Mục trong menu | Việc bạn làm tiếp theo |
+|----------------|------------------------|
+| **Chỉnh Sửa Tên** | Hộp thoại **Chỉnh Sửa Tên Role**, nhập tên mới (tối đa 30 ký tự) rồi **Gửi** |
+| **Chỉnh Sửa Màu** | Hộp thoại **Chỉnh Sửa Màu Role** có ô **Màu Chính** (hex `#RRGGBB`) và ô **Màu Phụ (tùy chọn)**, ô màu phụ chỉ áp dụng khi server có Enhanced Role Colors. Admin không bị giới hạn bởi bảng màu |
+| **Số Người Tối Đa** | Hộp thoại **Chỉnh Sửa Giới Hạn Người Dùng**, nhập số từ 1 đến 100 |
+| **Thời Hạn** | Hộp thoại **Chỉnh Sửa Thời Hạn**, xem bên dưới |
+| **Icon** | Màn hình sửa icon giống bên [user](#customrole-user-manage---quản-lý-role-của-bạn), nhưng admin không bị giới hạn bởi quyền hay phê duyệt |
+| **Chuyển Quyền Sở Hữu** | Hộp thoại **Chuyển Quyền Sở Hữu**, chọn **Chủ Sở Hữu Mới** rồi **Gửi** |
+| **Quyền** | Hộp thoại **Cấu Hình Quyền Role**, xem bên dưới |
+| **Thêm Thành Viên** / **Xóa Thành Viên** | Chọn một member rồi **Gửi**. Admin thêm member không bị giới hạn bởi số thành viên tối đa |
+
+**Chỉnh thời hạn**
+1. Chọn **Thời Hạn** trong menu.
+2. Ở ô **Thời Hạn**, nhập một khoảng thời gian (ví dụ `30d`, `6h`) hoặc `0` để role vĩnh viễn, `1` để gắn với boost của chủ role.
+3. Ô chọn **Gia Hạn Từ Thời Điểm Hiện Tại** (mặc định là có): nếu bật, thời hạn mới được tính từ **bây giờ**; nếu tắt, bot **cộng thêm** khoảng thời gian đó vào thời điểm role sắp hết hạn.
+4. Bấm **Gửi**.
+
+**Chỉnh quyền của riêng role này**
+1. Chọn **Quyền** trong menu.
+2. Hộp thoại **Cấu Hình Quyền Role** có 5 ô chọn: **Icon**, **Tên**, **Màu Sắc**, **Thành Viên**, **Được Đề Cập**. Mỗi ô có 4 lựa chọn:
+   - `Cho Phép` để chủ role chỉnh tự do
+   - `Yêu Cầu Phê Duyệt` để admin duyệt trước khi chủ role chỉnh
+   - `Từ Chối` để chủ role không chỉnh được
+   - `Mặc Định Server` để theo cài đặt mặc định trong `/customrole configuration`
+3. Chọn xong cả 5 ô, bấm **Gửi**. Các cài đặt này sẽ ghi đè lên mặc định của server, chỉ cho role này.
+
+:::note[Chuyển chủ role]
+Người nhận role mới cũng chỉ được làm chủ tối đa 10 Custom Role. Việc chuyển chủ không thêm hay gỡ member nào khỏi role.
+:::
 ---
 
 ### `/customrole admin terminate` - Ngừng role tùy chỉnh
-Lệnh này sẽ chấm dứt một Custom Role đang được gia hạn
+Lệnh này sẽ chấm dứt một Custom Role đang được gia hạn. Role không còn được bot quản lý nữa, chủ role không chỉnh được và bot cũng không tự xóa role khi hết hạn. Nếu bạn muốn xóa luôn role khỏi server, bật `delete_role` (bot cần có role cao hơn role đó).
 
 <h4>Tham số lệnh (Parameters)</h4>
 
@@ -156,14 +246,16 @@ Lệnh này sẽ ngừng Custom Role **@bucket**, nhưng không xóa role
 ---
 
 ### `/customrole admin migrate` - Chuyển sang role tùy chỉnh
-Lệnh này sẽ di chuyển một role hiện tại bạn đang quản lí sang role tùy chỉnh của bot
+Lệnh này sẽ di chuyển một role hiện tại bạn đang quản lí sang role tùy chỉnh của bot.
+
+Role phải **không có quyền hạn nào** (không bật permission nào), bot phải có role cao hơn role đó, bạn cũng cần có role cao hơn nó. Một role đã là Custom Role rồi thì không migrate lại được.
 
 <h4>Tham số lệnh (Parameters)</h4>
 
 _Bắt buộc:_
  - `role`: Chỉ định một role
  - `author`: Chỉ định chủ của role tùy chỉnh
- - `max_users`: Số người dùng tối đa có thể được gán vào role này
+ - `max_users`: Số user tối đa có thể được gán vào role này (1 - 10.000)
  - `expire_after`: Hỗ trợ ngày ở dạng ngắn (ví dụ: 2mon1d2h), nhập '0' để đặt là vĩnh viễn, '1' để cho đến khi bỏ boost
 
 <h4>Ví dụ sử dụng lệnh</h4>
@@ -180,14 +272,20 @@ _Không có tham số_
 
 <h4>Ví dụ sử dụng lệnh</h4>
 <Code code="/customrole admin color-palette" title="command" mark={highlights} />
+
+<h4>Cách dùng</h4>
+Bot hiện bảng màu hiện tại của server (kèm trạng thái: server đang **giới hạn** hay **không giới hạn** màu), cùng 3 thành phần để chỉnh:
+- Nút **🎨 Thêm một màu**: hộp thoại **Color Palette** hiện ra, nhập mã màu ở ô **Hex Color** (đúng 7 ký tự, dạng `#ABABAB`) và một ghi chú ngắn (tối đa 50 ký tự, có thể để trống) ở ô **Description**, rồi bấm **Gửi**. Bảng chứa tối đa 25 màu.
+- Nút **⚙️ Bật/Tắt chỉ sử dụng bảng màu**: bấm để chuyển qua lại giữa "chủ role chỉ được dùng màu trong bảng" và "chủ role dùng màu nào cũng được".
+- Ô chọn **Xóa một màu**: chọn một hoặc nhiều màu (tối đa 5 màu mỗi lần) để xóa khỏi bảng.
 ---
 
 ### `/customrole configuration` - Cài đặt Custom Role
-Lệnh này sẽ mở menu cài đặt Custom Role của server:
+Lệnh này sẽ mở menu cài đặt Custom Role của server (chỉ bạn thấy):
  - **Quyền mặc định của owner**: Quyền mặc định cho tất cả Custom Role
- - **Cảnh báo hết hạn**: Gửi cảnh báo cho chủ role trước khi role hết hạn
- - **Hành động khi hết hạn**: Xóa tất cả thành viên, chỉ xóa owner, hoặc xóa role
- - **Yêu cầu phê duyệt**: Kênh để admin duyệt yêu cầu, và số yêu cầu tối đa cùng lúc
+ - **Cảnh báo hết hạn**: Gửi cảnh báo trước khi role hết hạn
+ - **Hành động khi hết hạn**: Làm gì khi role hết hạn
+ - **Yêu cầu phê duyệt**: Kênh để admin duyệt yêu cầu
 
 <h4>Tham số lệnh (Parameters)</h4>
 
@@ -195,10 +293,47 @@ _Không có tham số_
 
 <h4>Ví dụ sử dụng lệnh</h4>
 <Code code="/customrole configuration" title="command" mark={highlights} />
+
+<h4>Cách dùng</h4>
+Bot gửi bảng tóm tắt (tổng số Custom Role, hành động khi hết hạn, quyền mặc định) kèm menu **Chọn một cài đặt để cấu hình…**. Chọn một mục để mở hộp thoại tương ứng:
+
+**Quyền Mặc Định Của Owner**
+1. Hộp thoại **Quyền Mặc Định Của Role Owner** có 5 ô chọn: **Icon**, **Tên**, **Màu Sắc**, **Thành Viên**, **Được Đề Cập**.
+2. Mỗi ô chọn một trong: **Cho Phép**, **Từ Chối** hoặc **Yêu Cầu Phê Duyệt**.
+3. Bấm **Gửi**. Mọi Custom Role đang để quyền ở **Mặc Định** sẽ theo cài đặt này.
+
+**Cảnh Báo Hết Hạn**
+1. Hộp thoại **Cảnh Báo Hết Hạn** có 3 ô:
+   - Ô **Kênh Cảnh Báo** chọn kênh văn bản bot sẽ gửi cảnh báo vào
+   - Ô **Cảnh Báo Trước Khi Hết Hạn** nhập thời gian cảnh báo trước khi role hết hạn, ví dụ `3d`, `12h`, `1w`
+   - Ô **Nội Dung Cảnh Báo** nhập nội dung cảnh báo, hỗ trợ [BucketScript](/bucketscript/functions) và các placeholder `{role}`, `{role_name}`, `{role_id}`, `{remaining}` (hoặc `{time}`, thời gian còn lại), `{timestamp}`
+2. Bấm **Gửi**.
+
+Để **tắt** cảnh báo, mở lại hộp thoại này, xóa trống ô **Nội Dung Cảnh Báo** rồi **Gửi**. Bot chỉ cảnh báo role có thời hạn cụ thể, role vĩnh viễn hay role theo boost thì không có cảnh báo.
+
+**Hành Động Khi Hết Hạn**
+Hộp thoại **Hành Động Khi Role Hết Hạn** hiện 3 lựa chọn, nhưng hiện chỉ còn **Xóa Role** hoạt động. Hai lựa chọn **Xóa Tất Cả Thành Viên** và **Chỉ Xóa Owner** đã không còn khả dụng, chọn các mục này bot vẫn đặt thành xóa role. Khi một Custom Role hết hạn, bot sẽ xóa luôn role đó khỏi server (bot kiểm tra mỗi phút).
+
+**Yêu Cầu Phê Duyệt**
+1. Hộp thoại **Yêu Cầu Phê Duyệt** có ô chọn **Kênh Phê Duyệt**, chọn kênh văn bản nhận yêu cầu.
+2. Bấm **Gửi**.
+
+Bot cần quyền `View Channel` và `Send Messages` trong kênh này.
+---
+
+## Phê duyệt yêu cầu
+
+Khi chủ role dùng một mục mà admin đặt là **Yêu cầu phê duyệt** (hoặc **Mặc định** mà mặc định server đang là yêu cầu phê duyệt), bot sẽ không đổi role ngay mà làm như sau:
+
+1. Bot báo cho chủ role một mã yêu cầu dạng `#ABC123DEF456`, kèm lời nhắn là đội ngũ Quản trị sẽ sớm xem xét.
+2. Bot gửi một tin nhắn vào **Kênh Phê Duyệt** (cài trong `/customrole configuration`), ví dụ "@member đã yêu cầu **chỉnh sửa tên hiển thị** thành **abc** cho @role", kèm 2 nút: **✅ Chấp nhận** và **📛 Từ chối**.
+3. Một Quản trị viên có quyền `Manage Roles` (và có role cao hơn Custom Role đó) bấm nút. Chấp nhận thì bot áp dụng thay đổi và xóa tin nhắn yêu cầu, từ chối thì bot xóa tin nhắn yêu cầu và báo đã từ chối.
+
+Nếu server chưa đặt Kênh Phê Duyệt, hoặc bot không gửi được tin vào kênh đó, chủ role sẽ nhận được thông báo để báo lại cho Quản trị viên. Các yêu cầu chỉnh icon cần icon là ảnh PNG/JPEG nhỏ hơn 256KB, nếu không bot sẽ không áp dụng được khi duyệt.
 ---
 
 ### `/customrole list` - Danh sách Custom Role
-Lệnh này sẽ liệt kê các Custom Role trong server
+Lệnh này sẽ liệt kê các Custom Role trong server, mỗi trang 10 role. Role của chính bạn được in đậm. Các role được sắp xếp theo thứ tự: vĩnh viễn, tới khi bỏ boost, rồi tới role có thời hạn.
 
 <h4>Tham số lệnh (Parameters)</h4>
 

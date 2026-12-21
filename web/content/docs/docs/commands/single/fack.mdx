@@ -1,21 +1,33 @@
 ---
 title: "/fack"
-description: "nemuri - ez get fuck'ed from nemuri"
+description: "Nemuri - ez get fuck'ed from nemuri"
 sidebar:
   label: "/fack"
   order: 2
 ---
 
-## Mô tả
-🖕
-
-## Tham số lệnh (Parameters)
-_Bắt buộc_:
- - `user`: Người dùng bạn muốn 🖕
-
-## Ví dụ sử dụng lệnh
-
 import { Code } from '@astrojs/starlight/components';
 export const highlights = ['user:'];
 
+## Mô tả
+🖕
+
+Lệnh này gửi một câu "chào hỏi" ngẫu nhiên và mention user mà bạn chọn. Chỉ để cho vui, đừng dùng để làm phiền người khác.
+
+:::note[Note]
+Bot có reply riêng nếu bạn chọn chính bạn, chọn bot, hoặc chọn chủ server. Thử xem sẽ ra gì.
+:::
+
+## Tham số lệnh (Parameters)
+_Bắt buộc_:
+ - `user`: User bạn muốn 🖕 (chọn trong server, hoặc nhập ID)
+
+## Ví dụ sử dụng lệnh
+
 <Code code="/fack user:@khoi1908vn" title="command" mark={highlights} />
+
+---
+
+## Giới hạn sử dụng
+ - Cooldown: **2 lần** mỗi 10 giây
+ - Lệnh dùng được cả trong server, DM và khi bạn cài bot vào tài khoản cá nhân (user install)

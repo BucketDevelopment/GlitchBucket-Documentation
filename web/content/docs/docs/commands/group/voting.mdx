@@ -1,6 +1,6 @@
 ---
 title: "🥇 Thống kê Vote"
-description: "nemuri - Thống kê vote từ reaction một cách nhanh chóng!"
+description: "Nemuri - Thống kê vote từ reaction một cách nhanh chóng!"
 sidebar:
   label: "🥇 Thống kê Vote"
   order: 5
@@ -50,7 +50,7 @@ Bạn có thể thêm bất kì 1 trong các requirement dưới đây cho vote 
 ---
 
 ## `/voting start` - Thiết lập phiên vote
-Thiết lập một phiên bầu chọn
+Thiết lập một phiên bầu chọn. Lệnh này chưa bắt đầu đếm ngay, bot sẽ mở bảng **Quy định vote** để bạn chỉnh cách đếm và các điều kiện, rồi bạn bấm nút bắt đầu khi đã sẵn sàng (xem [Thao tác trong giao diện](#thao-tác-trong-giao-diện-cấu-hình-vote)). Cần quyền `Manage Server`. Mỗi server chỉ có một phiên vote chạy tại một thời điểm.
 
 <h4>Tham số lệnh (Parameters)</h4>
 _Bắt buộc:_
@@ -63,15 +63,45 @@ _Không bắt buộc:_
 Lệnh này sẽ bắt đầu thiết lập lượt vote tại kênh `#vote` và tính từ sau tin nhắn có ID `12244382398348857345` trong kênh `#vote`
 <Code code="/voting start channel:#vote from:12244382398348857345" title="command" mark={highlights} />
 
+:::caution[Chú ý]
+- Bot cần các quyền `Manage Messages`, `Read Message History`, `View Channel` và `Add Reactions` trong kênh vote. Nếu thiếu, bot sẽ báo kênh nào còn thiếu quyền và không thiết lập.
+- Nếu `from` không phải ID của một tin nhắn nằm trong kênh vote, bot sẽ báo ID không hợp lệ.
+- Nếu server đang có phiên vote chạy, bot sẽ báo đang chạy ở kênh nào. Bạn cần `/voting end` trước khi thiết lập phiên mới.
+- Cài đặt (cách đếm, điều kiện) được giữ lại cho các phiên sau, bạn không phải làm lại từ đầu.
+- Phiên vote tự kết thúc sau **7 ngày** kể từ lúc bắt đầu. Mỗi lần bạn dùng `/voting statistics`, thời hạn này được tính lại 7 ngày nữa. Vì vậy nếu muốn lưu kết quả, hãy dùng `/voting end` với `save_data:True` trước khi hết hạn.
+:::
+
+### Thao tác trong giao diện (cấu hình vote)
+Bảng **Quy định vote** hiện cách đếm, điều kiện với người vote và điều kiện với người tham gia hiện tại. Từ `/voting start` bạn có các nút sau (từ `/voting configuration` thì không có nút bắt đầu). Chỉ member có quyền `Manage Server` mới bấm được, member khác chỉ xem.
+
+ - `📝 Cách đếm vote`: Chọn cách bot đếm vote. Trong màn hình này:
+    - `First Reaction`: Đếm tổng số reaction của emoji được thả đầu tiên trên tin nhắn
+    - `Member`: Đếm số member đã thả reaction vào tin nhắn (mỗi member chỉ tính một lần dù thả nhiều emoji)
+    - `Strict`: Chỉ đếm reaction của **một emoji duy nhất** do bạn chọn. Nút `Thiết lập emoji (chỉ dùng với Strict)` để chọn emoji: bot yêu cầu bạn gửi emoji (emoji thường hoặc custom emoji của server) vào kênh trong vòng 90 giây, rồi bot thả thử vào tin nhắn của bạn để kiểm tra. Khi phiên đang chạy ở chế độ này, bot sẽ **tự thả emoji đó vào mọi tin nhắn mới** trong kênh vote
+    - Nút `Reaction` (đếm tổng reaction trên tin nhắn) hiện tại đang bị khóa
+    - `⬅️ Quay lại`: về bảng chính
+ - `🧾 Điều kiện với người tham gia`: Điều kiện với người được vote (người gửi tin nhắn). Trong màn hình này:
+    - `Số tin nhắn tối đa mỗi người`: Mở hộp thoại nhập `Số lượng` (tối đa 99, để trống nếu không giới hạn). Người nào gửi nhiều tin nhắn hơn con số này sẽ bị loại khỏi phiên vote
+    - `Blacklist`, `Whitelist`, `Any`: Chọn chế độ lọc theo role. `Blacklist` loại member có role đã chọn, `Whitelist` chỉ cho member có role đã chọn, `Any` cho mọi member
+    - Menu `Chọn role cho blacklist/whitelist`: Chọn role áp dụng cho `Blacklist` hoặc `Whitelist` (bỏ chọn để xóa role)
+ - `🔰 Điều kiện với người vote`: Điều kiện để một lượt vote được tính. Trong màn hình này:
+    - `Thời gian ở trong server`: Mở hộp thoại `Thời lượng`. Nhập dạng rút gọn (vd: `1d2h`) hoặc số giây. Người vote phải ở trong server ít nhất khoảng thời gian này
+    - `Tuổi tài khoản`: Cũng nhập thời lượng. Tài khoản người vote phải được tạo ít nhất khoảng thời gian này
+    - `Bật/tắt 'Giữ vote khi người vote rời server'`: Mặc định, vote của người đã rời server sẽ không được tính. Bấm để chuyển qua lại giữa hai trạng thái, bảng sẽ cho bạn biết đang ở trạng thái nào
+    - Menu `Chọn role cho blacklist`: Member có role này sẽ không thể vote (bỏ chọn để xóa role)
+ - `🗳️ Bắt đầu phiên vote` (chỉ có khi mở từ `/voting start`): Bot hỏi lại ở bảng **Xác nhận bắt đầu**. Bấm `Bắt đầu` để bắt đầu đếm, hoặc `Hủy` để quay lại chỉnh tiếp.
+
+Bot bỏ qua tin nhắn của bot, tin nhắn có 0 vote, và tin nhắn của người đã rời server.
+
 ---
 
 ## `/voting end` - Kết thúc phiên vote
-Lệnh này sẽ kết thúc phiên bầu chọn của máy chủ
+Lệnh này sẽ kết thúc phiên bầu chọn của server. Cần quyền `Manage Server`, cooldown **1 lần mỗi 60 giây**. Sau khi kết thúc, bot ngừng đếm và (nếu có) ngừng tự thả emoji vào kênh vote.
 
 <h4>Tham số lệnh (Parameters)</h4>
 
 _Không bắt buộc:_
-- `save_data`: Lưu dữ liệu phiên vote vào lịch sử, _mặc định: không_. Bot sẽ mất một khoảng thời gian dài để làm mới dữ liệu và lưu
+- `save_data`: Lưu dữ liệu phiên vote vào lịch sử, _mặc định: không_. Bot sẽ mất một khoảng thời gian dài để làm mới dữ liệu và lưu. Khi lưu xong, bot gửi **ID phiên** (dạng `a90f50fb-9ab1-4688-afc3-82e384b90acb`), bạn hãy giữ lại ID này để xem lại bằng `/voting history`. Lưu dữ liệu cần bot có quyền `View Channel` và `Read Message History` ở kênh vote
 
 <h4>Ví dụ sử dụng lệnh</h4>
 Lệnh này sẽ kết thúc phiên vote đang chạy
@@ -81,7 +111,7 @@ Lệnh này sẽ kết thúc phiên vote đang chạy
 ---
 
 ## `/voting configuration` - Xem cấu hình
-Xem & Chỉnh sửa cấu hình bầu chọn
+Xem & Chỉnh sửa cấu hình bầu chọn. Mọi member đều xem được bảng **Quy định vote** (cách đếm, điều kiện với người vote và người tham gia), riêng member có quyền `Manage Server` mới thấy các nút để chỉnh. Cách dùng các nút giống như sau lệnh `/voting start`, xem [Thao tác trong giao diện](#thao-tác-trong-giao-diện-cấu-hình-vote). Nếu server chưa từng thiết lập phiên vote nào, bot sẽ nhắc bạn dùng `/voting start` trước.
 
 <h4>Tham số lệnh (Parameters)</h4>
 
@@ -94,14 +124,14 @@ _Không có tham số_
 ---
 
 ## `/voting history` - Xem một phiên vote
-Lệnh này sẽ xem một phiên bầu chọn trong lịch sử
+Lệnh này sẽ xem một phiên bầu chọn trong lịch sử (phiên đã kết thúc với `save_data:True`). Lệnh cần [vote cho bot](/premium/plans/#bỏ-qua-vote) trên top.gg, cooldown **1 lần mỗi 2 giây**.
 
 <h4>Tham số lệnh (Parameters)</h4>
 _Bắt buộc:_
-- `session`: Chọn một phiên từ autocomplete hoặc chỉ định ID phiên 
+- `session`: ID phiên (36 ký tự) mà bot đã gửi khi bạn kết thúc phiên bằng `/voting end save_data:True`
 
 _Không bắt buộc:_
-- `sort`: Sắp xếp kết quả theo thứ tự giảm dần hay không
+- `sort`: Sắp xếp kết quả theo số vote giảm dần, _mặc định: có_
 - `user`: Xem tin nhắn từ một người dùng cụ thể
 
 <h4>Ví dụ sử dụng lệnh</h4>
@@ -112,12 +142,12 @@ Lệnh này sẽ xem lịch sử phiên `a90f50fb-9ab1-4688-afc3-82e384b90acb`
 ---
 
 ## `/voting statistics` - Xem thống kê hiện tại
-Lệnh này sẽ xem thống kê hiện tại của phiên bầu chọn
+Lệnh này sẽ xem thống kê hiện tại của phiên bầu chọn đang chạy. Lệnh cần [vote cho bot](/premium/plans/#bỏ-qua-vote) trên top.gg, cooldown **1 lần mỗi 2 giây**. Lần đầu dùng lệnh với một phiên, bot cần tải lại các tin nhắn trong kênh vote nên sẽ hiện thanh tiến trình, server càng nhiều tin nhắn thì càng lâu. Những lần sau, dữ liệu được cập nhật theo thời gian thực.
 
 <h4>Tham số lệnh (Parameters)</h4>
 _Không bắt buộc:_
 - `hide_disqualified`: Ẩn những người bị loại, _mặc định: có_
-- `sort`: Sắp xếp kết quả theo thứ tự giảm dần hay không
+- `sort`: Sắp xếp kết quả theo số vote giảm dần, _mặc định: có_
 - `user`: Xem tin nhắn từ một người dùng cụ thể
 
 <h4>Ví dụ sử dụng lệnh</h4>
@@ -126,11 +156,11 @@ _Không bắt buộc:_
 ---
 
 ## `/voting detail` - Xem chi tiết 1 tin nhắn
-Lệnh này sẽ xem thống kê chi tiết của 1 tin nhắn (ai đã vote, vote nào bị loại)
+Lệnh này sẽ xem thống kê chi tiết của 1 tin nhắn (ai đã vote, vote nào bị loại). Lệnh cần [vote cho bot](/premium/plans/#bỏ-qua-vote) trên top.gg, cooldown **1 lần mỗi 2 giây**. Cần có phiên vote đang chạy, và bot cần quyền `Manage Messages`, `Read Message History`, `View Channel` và `Add Reactions` ở kênh vote.
 
 <h4>Tham số lệnh (Parameters)</h4>
 _Bắt buộc:_
-- `message`: Chọn tin nhắn từ autocomplete
+- `message`: Chọn tin nhắn từ gợi ý tự động. Mỗi mục hiện ID tin nhắn, người gửi và số lượt vote (chỉ hiện những tin nhắn hợp lệ)
 
 _Không bắt buộc:_
 - `hide_invalid`: Ẩn những người vote bị loại, _mặc định: không_

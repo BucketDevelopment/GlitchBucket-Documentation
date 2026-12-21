@@ -1,53 +1,66 @@
 ---
 title: "/age-calculator"
-description: "nemuri - Máy tính tuổi thông minh, đáng tin cậy, dự đoán tương lai và luôn đem lại chính xác tuyệt đối."
+description: "Nemuri - Máy tính tuổi thông minh, đáng tin cậy, dự đoán tương lai và luôn đem lại chính xác tuyệt đối."
+sidebar:
+  label: "/age-calculator"
+  order: 13
 ---
 
 import { Code } from '@astrojs/starlight/components';
-export const highlights = ['time_travel_machine:', 'use_google:', 'biometric_scan:', 'user:', 'country:', 'calculation_speed:', 'superpower:', 'past_life:', 'favorite_animal:', 'brain_injection:', 'horoscope_analysis:', 'use_starlink:', 'ancestry_dna:', 'blood_type:', 'palm_reading:', 'ask_discord:', 'height:', 'birth_date:', 'astrological_sign:', 'exploit_dna:', 'favorite_food:', 'hobby:', 'weight:', 'foot_size:', 'age:']
+export const highlights = ['user:', 'age:', 'calculation_speed:', 'birth_date:', 'country:', 'astrological_sign:', 'blood_type:', 'exploit_dna:', 'use_google:'];
 
-
----
-
-## `/age-calculator`
+## Mô tả
 Máy tính tuổi thông minh, đáng tin cậy, dự đoán tương lai và luôn đem lại chính xác tuyệt đối.
 
-<h4>Tham số lệnh (Parameters)</h4>
+Thực ra đây là một lệnh vui. Bot sẽ giả vờ "tính tuổi" của một user bằng đủ thứ phương pháp: xem tay, quét sinh trắc học, hack DNA, hỏi Google, hỏi Discord, du hành thời gian, tra cứu kiếp trước, ... Từng bước hiện lên dần trong tin nhắn, sau đó bot thông báo kết quả cuối cùng. Kết quả luôn là con số `age` mà bạn đã nhập vào, nên hãy dùng lệnh này để trêu bạn bè cho vui thôi.
 
+## Tham số lệnh (Parameters)
 _Bắt buộc:_
-- `user`: Chọn một thành viên trong server, hoặc chỉ định ID thành viên
-- `age`: Chỉ định tuổi của người đó
+ - `user`: Chọn một thành viên trong server, hoặc chỉ định ID thành viên
+ - `age`: Chỉ định tuổi của người đó (từ 1 đến 130)
 
+_Không bắt buộc, chọn cách tính toán:_
+ - `calculation_speed`: Chỉ định tốc độ tính toán, _mặc định: Chậm_
+   - `Chậm (chính xác hơn, mặc định)`: Hiện từng bước chậm rãi, mất khá nhiều thời gian
+   - `Bình thường (ít chính xác hơn)`: Hiện từng bước nhanh hơn
+   - `Nhanh (rất ít chính xác)`: Bỏ qua phần hiện từng bước, chỉ chạy thanh tiến trình cuối cùng
+ - `exploit_dna`: Có sử dụng khai thác để hack vào DNA của người đó để có kết quả chính xác hơn không, _mặc định: có_
+ - `use_starlink`: Có sử dụng Starlink của Elon Musk để tìm kiếm người đó không, _mặc định: có_
+ - `time_travel_machine`: Có sử dụng máy du hành thời gian để xác minh ngày sinh không, _mặc định: có_
+ - `palm_reading`: Sử dụng xem tay để tính tuổi, _mặc định: có_
+ - `biometric_scan`: Thực hiện quét sinh trắc học để chính xác, _mặc định: có_
+ - `horoscope_analysis`: Sử dụng phân tích cung hoàng đạo để tính tuổi, _mặc định: có_
+ - `use_google`: Tìm kiếm Google về tuổi của người đó, _mặc định: có_
+ - `ancestry_dna`: Sử dụng Ancestry DNA để xác minh tuổi của người đó, _mặc định: có_
+ - `past_life`: Tính tuổi bao gồm các kiếp trước, _mặc định: có_
+ - `ask_discord`: Có hỏi Discord về tuổi của người đó không, _mặc định: có_
+ - `brain_injection`: Có truy cập vào bộ não của người đó hay không, _mặc định: có_
 
-_Không bắt buộc:_
-- `calculation_speed`: Chỉ định tốc độ tính toán (có thể không chính xác nếu nhanh) (Mặc định: Không)
-- `exploit_dna`: Có sử dụng khai thác để hack vào DNA của người đó để có kết quả chính xác hơn không (Mặc định: Không)
-- `use_starlink`: Có sử dụng Starlink của Elon Musk để tìm kiếm người đó không (Mặc định: Không)
-- `birth_date`: Nhập ngày sinh của người đó (DD/MM/YYYY) (Mặc định: Không)
-- `country`: Chỉ định quốc gia của người đó (Mặc định: Không)
-- `time_travel_machine`: Có sử dụng máy du hành thời gian để xác minh ngày sinh không (Mặc định: Không)
-- `astrological_sign`: Chỉ định cung hoàng đạo của người đó (Mặc định: Không)
-- `blood_type`: Chỉ định nhóm máu của người đó (Mặc định: Không)
-- `foot_size`: Chỉ định kích thước chân của người đó theo cm (Mặc định: Không)
-- `superpower`: Chỉ định siêu năng lực ưa thích của người đó (Mặc định: Không)
-- `palm_reading`: Sử dụng xem tay để tính tuổi (Mặc định: Không)
-- `biometric_scan`: Thực hiện quét sinh trắc học để chính xác (Mặc định: Không)
-- `horoscope_analysis`: Sử dụng phân tích cung hoàng đạo để tính tuổi (Mặc định: Không)
-- `use_google`: Tìm kiếm Google về tuổi của người đó (Mặc định: Không)
-- `ancestry_dna`: Sử dụng Ancestry DNA để xác minh tuổi của người đó (Mặc định: Không)
-- `past_life`: Tính tuổi bao gồm các kiếp trước (Mặc định: Không)
-- `ask_discord`: Có hỏi Discord về tuổi của người đó không (Mặc định: Không)
-- `favorite_food`: Chỉ định món ăn yêu thích của người đó (Mặc định: Không)
-- `hobby`: Chỉ định sở thích yêu thích của người đó (Mặc định: Không)
-- `brain_injection`: Có truy cập vào bộ não của người đó hay không (Mặc định: Không)
-- `height`: Nhập chiều cao của người đó theo cm (Mặc định: Không)
-- `weight`: Nhập cân nặng của người đó theo kg (Mặc định: Không)
-- `favorite_animal`: Chỉ định động vật yêu thích của người đó (Mặc định: Không)
+_Không bắt buộc, thông tin về người đó:_
+ - `birth_date`: Ngày sinh của người đó, theo dạng `DD/MM/YYYY` (ví dụ `15/05/2003`)
+ - `country`: Quốc gia của người đó (2 - 30 ký tự)
+ - `astrological_sign`: Cung hoàng đạo của người đó (12 cung, hoặc `Khác`)
+ - `blood_type`: Nhóm máu của người đó (`A+`, `A-`, `B+`, `B-`, `O+`, `O-`, `AB+`, `AB-` hoặc `Khác`)
+ - `foot_size`: Kích thước chân của người đó theo cm (1 - 60)
+ - `superpower`: Siêu năng lực ưa thích của người đó (2 - 25 ký tự)
+ - `favorite_food`: Món ăn yêu thích của người đó (2 - 50 ký tự)
+ - `hobby`: Sở thích của người đó (2 - 50 ký tự)
+ - `favorite_animal`: Động vật yêu thích của người đó (1 - 50 ký tự)
+ - `height`: Chiều cao của người đó theo cm (1 - 250)
+ - `weight`: Cân nặng của người đó theo kg (1 - 250)
 
+:::note[Note]
+- Những thông tin về người đó mà bạn **không nhập**, bot sẽ tự bịa ra một giá trị ngẫu nhiên (ví dụ ngày sinh trong khoảng 1990 - 2010, một quốc gia, một siêu năng lực, một món ăn...) để tiếp tục "tính toán".
+- Với các tham số có/không, chọn `False` sẽ làm bước đó bị bỏ qua trong phần hiển thị.
+- Nếu `birth_date` sai định dạng, bot sẽ báo bạn dùng đúng dạng `DD/MM/YYYY`.
+- Cooldown: 1 lần mỗi 20 giây. Lệnh dùng được cả trong server, DM và khi bạn cài bot vào tài khoản cá nhân (user install).
+:::
 
-<h4>Ví dụ sử dụng lệnh</h4>
+## Ví dụ sử dụng lệnh
+Lệnh sau sẽ "tính tuổi" của `@tudubucket` là 20 tuổi, với tốc độ nhanh
 
-_Chưa có ví dụ sử dụng. Sẽ được bổ sung trong thời gian tới._
+<Code code="/age-calculator user:@tudubucket age:20 calculation_speed:Nhanh (rất ít chính xác)" title="command" mark={highlights} />
 
-<Code code="/age-calculator user: age:" title="command" mark={highlights} />
+Lệnh sau sẽ "tính tuổi" cho `@tudubucket`, kèm thông tin do bạn nhập và bỏ qua bước hỏi Google
 
+<Code code="/age-calculator user:@tudubucket age:20 birth_date:15/05/2003 country:Việt Nam blood_type:O+ use_google:False" title="command" mark={highlights} />

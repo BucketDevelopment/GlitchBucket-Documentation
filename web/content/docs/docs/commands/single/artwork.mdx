@@ -1,13 +1,16 @@
 ---
 title: "/artwork"
-description: "nemuri - Tìm kiếm art trên https://pixiv.net"
+description: "Nemuri - Tìm kiếm art trên https://pixiv.net"
 sidebar:
   label: "/artwork"
   order: 2
 ---
 
+import { Code } from '@astrojs/starlight/components';
+export const highlights = ['leaderboard:', 'archived:', 'favorited:'];
+
 ## Mô tả
-Lệnh này giúp bạn tìm kiếm art trên https://pixiv.net một cách nhanh chóng với chất lượng được đảm bảo ở mức cao.
+Lệnh này giúp bạn tìm kiếm art trên https://pixiv.net một cách nhanh chóng với chất lượng được đảm bảo ở mức cao. Bot sẽ chọn ngẫu nhiên một bức ảnh trong bảng xếp hạng, gửi kèm tên tác giả, link bài đăng gốc và hai nút để [lưu vào bộ sưu tập](#lưu-ảnh-vào-bộ-sưu-tập) hoặc [báo cáo](#báo-cáo-ảnh).
 
 :::caution[Chú ý]
 Chúng tôi không đảm bảo 100% rằng lệnh chỉ trả về các ảnh an toàn trong môi trường làm việc (ảnh không phản cảm, hoặc gọi là SFW).
@@ -15,20 +18,56 @@ Chúng tôi không đảm bảo 100% rằng lệnh chỉ trả về các ảnh a
 
 :::note[Note]
 Lệnh này không hỗ trợ tìm kiếm theo tag. Để tìm kiếm ảnh theo tag bạn có thể sử dụng lệnh [`/illustration`](/commands/single/illustration).
+
+Nếu bài đăng gốc có nhiều ảnh, bot chỉ gửi ngẫu nhiên một ảnh trong đó. Hãy bấm vào link bài đăng gốc để xem đủ các ảnh còn lại.
 :::
 
 ## Tham số lệnh (Parameters)
 _Bắt buộc_:
- - `leaderboard`: Chọn hình ảnh hàng đầu của phạm vi ngày cụ thể
+ - `leaderboard`: Chọn hình ảnh hàng đầu của phạm vi ngày cụ thể. Có 3 lựa chọn: `Hàng ngày`, `Hàng tuần` và `Hàng tháng` (hiển thị `Daily`, `Weekly`, `Monthly` nếu Discord của bạn đang để tiếng Anh)
 
 _Không bắt buộc_:
  - `archived`: Có chọn hình ảnh lưu trữ ngẫu nhiên không còn trong bảng xếp hạng hay không, _mặc định: không_
- - `favorited`: Chỉ chọn ảnh ngẫu nhiên trong danh sách ảnh yêu thích của bot, _mặc định: không_
+ - `favorited`: Chỉ chọn ảnh ngẫu nhiên trong danh sách ảnh yêu thích của bot (những ảnh đã được đánh dấu yêu thích), _mặc định: không_
 
 ## Ví dụ sử dụng lệnh
 Lệnh sau sẽ tìm ảnh ngẫu nhiên được xếp hạng cao trong ngày
 
-import { Code } from '@astrojs/starlight/components';
-export const highlights = ['leaderboard:'];
+<Code code="/artwork leaderboard:Hàng ngày" title="command" mark={highlights} />
 
-<Code code="/artwork leaderboard:Daily" title="command" mark={highlights} />
+Lệnh sau sẽ chỉ chọn ảnh trong danh sách ảnh yêu thích của bot
+
+<Code code="/artwork leaderboard:Hàng tuần favorited:True" title="command" mark={highlights} />
+
+---
+
+## Lưu ảnh vào bộ sưu tập
+Bên dưới mỗi ảnh có nút `💖 Lưu vào Bộ sưu tập!`. Bấm vào nút này, ảnh sẽ được lưu vào bộ sưu tập riêng của bạn, bot trả lời riêng cho bạn để xác nhận. Sau đó bạn có thể xem lại và xóa ảnh bằng lệnh [`/collections`](/commands/single/collections).
+
+Nút này dùng được cho **mọi user**, không riêng user lệnh. Bạn hoàn toàn có thể lưu ảnh của người khác vừa gọi.
+
+---
+
+## Báo cáo ảnh
+Nếu gặp một bức ảnh không phù hợp, bạn có thể bấm nút `⚠️ Báo cáo nội dung` bên dưới ảnh để gửi báo cáo cho đội kiểm duyệt của bot. Các bước như sau:
+
+ 1. Bấm `⚠️ Báo cáo nội dung`. Bot sẽ gửi một tin nhắn riêng cho bạn (chỉ mình bạn thấy) kèm phần lưu ý trước khi báo cáo.
+ 2. Chọn một lý do trong 4 nút:
+    - `🔞 Nội dung Phản cảm (NSFW) trong kênh thường (SFW)`: Ảnh NSFW xuất hiện ở lệnh SFW. Nút này bị khóa nếu bạn đang ở kênh NSFW
+    - `📝 Nội dung liên quan tới Hướng dẫn Vẽ tranh`: Ảnh là manga hoặc hướng dẫn vẽ (tutorial)
+    - `😭 Nội dung nhìn không hấp dẫn`: Ảnh có chất lượng kém
+    - `🚩 Lí do khác`: Mở một khung nhập, bạn điền lý do (từ 5 đến 200 ký tự, có thể để trống) rồi gửi
+ 3. Bot xác nhận đã nhận báo cáo. Nút bên dưới ảnh gốc sẽ đổi thành `🪧 Nội dung này đã được báo cáo` (bị khóa), nghĩa là mỗi ảnh chỉ báo cáo được một lần.
+
+:::caution[Chú ý]
+- Sau khi báo cáo, nút `💖 Lưu vào Bộ sưu tập!` của ảnh đó cũng biến mất. Nếu bạn muốn giữ ảnh, hãy lưu trước rồi mới báo cáo.
+- Ảnh trùng lặp **không phải** là lý do để báo cáo. Đội kiểm duyệt chỉ xử lý ảnh manga/tutorial, ảnh sai category và ảnh chất lượng kém.
+- Spam báo cáo sẽ bị blacklist.
+:::
+
+---
+
+## Giới hạn sử dụng
+ - Cooldown: **3 lần** mỗi 12 giây
+ - Lệnh dùng được cả trong server, DM và khi bạn cài bot vào tài khoản cá nhân (user install)
+ - Nếu bot không tìm được ảnh nào phù hợp, bot sẽ báo không tìm thấy hình ảnh và gửi kèm nút tới server hỗ trợ cùng trang status của bot

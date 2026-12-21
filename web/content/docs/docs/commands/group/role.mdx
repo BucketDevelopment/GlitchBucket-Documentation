@@ -1,6 +1,6 @@
 ---
 title: "🎭 Role"
-description: "nemuri - Thêm/xóa role cho thành viên"
+description: "Nemuri - Thêm/xóa role cho thành viên"
 sidebar:
   label: "🎭 Role"
 ---
@@ -61,6 +61,10 @@ _Bắt buộc:_
 Gán vai trò **@bucket** cho tất cả thành viên với tùy chọn "all"
 <Code code="/role add-all option:all role:@bucket" title="command" mark={highlights} />
 
+:::note[Note]
+Bot gán role từng người một nên sẽ mất một lúc nếu server đông. Sau khi dùng lệnh, bot báo số tài khoản cần xử lí cùng thời gian hoàn thành ước tính, và khi xong sẽ reply vào tin nhắn đó để báo kết quả. Mỗi server chỉ chạy được một tiến trình `add-all` hoặc `remove-all` cùng lúc. Nếu lỡ chọn nhầm role hoặc nhầm tùy chọn, hãy dừng bằng [`/role abort-all`](#role-abort-all).
+:::
+
 ---
 
 ## `/role remove`
@@ -94,3 +98,23 @@ _Bắt buộc:_
 
 Xóa vai trò **@bucket** khỏi tất cả thành viên với tùy chọn "all"
 <Code code="/role remove-all option:all role:@bucket" title="command" mark={highlights} />
+
+
+---
+
+## `/role abort-all`
+
+Dừng tiến trình `/role add-all` hoặc `/role remove-all` đang chạy trong server. Dùng khi bạn chọn nhầm role hoặc nhầm tùy chọn, hoặc muốn dừng sớm vì tiến trình chạy lâu quá. Cần quyền `Manage Roles`.
+
+Bot sẽ dừng ngay và báo đã xử lí xong bao nhiêu tài khoản trước khi dừng. Những tài khoản đã được thêm/xóa role rồi sẽ **không** bị hoàn tác. Nếu muốn đưa về như cũ, hãy chạy lệnh ngược lại (ví dụ lỡ `add-all` nhầm thì chạy `remove-all` với cùng role). Nếu server không có tiến trình nào đang chạy, bot sẽ báo lại như vậy.
+
+Khi bot báo server đang có một tiến trình khác chạy mà bạn muốn bắt đầu tiến trình mới, hãy đợi tiến trình đó xong, hoặc dừng nó bằng lệnh này.
+
+<h4>Tham số lệnh (Parameters)</h4>
+
+_Không có tham số_
+
+<h4>Ví dụ sử dụng lệnh</h4>
+
+Dừng tiến trình gán/xóa role hàng loạt đang chạy
+<Code code="/role abort-all" title="command" mark={highlights} />

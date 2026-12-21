@@ -1,6 +1,6 @@
 ---
 title: "Lệnh vui"
-description: "nemuri - 8ball, pick, gayrate, chỉnh ảnh, ..."
+description: "Nemuri - 8ball, pick, gayrate, chỉnh ảnh, ..."
 sidebar:
   label: "Lệnh vui"
   order: 9
@@ -12,7 +12,7 @@ export const highlights = ['question:', 'choices:', 'user:', 'seed_based:', 'ima
 Mấy lệnh cho vui, không có tác dụng gì cả 🤡
 
 ## `/8ball` - Quả cầu thần kỳ
-Hỏi quả cầu thần kỳ một câu hỏi có/không
+Hỏi quả cầu thần kỳ một câu hỏi có/không. Lệnh này cũng dùng được ở dạng prefix, ví dụ `g8ball mai có được nghỉ học không`.
 
 <h4>Tham số lệnh (Parameters)</h4>
 
@@ -25,7 +25,7 @@ _Bắt buộc:_
 ---
 
 ## `/ask` - Hỏi bot
-Hỏi bất cứ điều gì và nhận câu trả lời ngẫu nhiên
+Hỏi bất cứ điều gì và nhận câu trả lời ngẫu nhiên. Lệnh này cũng dùng được ở dạng prefix, ví dụ `gask tối nay ăn gì`.
 
 <h4>Tham số lệnh (Parameters)</h4>
 
@@ -38,7 +38,7 @@ _Bắt buộc:_
 ---
 
 ## `/pick` - Chọn ngẫu nhiên
-Chọn ngẫu nhiên 1 trong các lựa chọn, phân cách bằng dấu phẩy (ít nhất 2 lựa chọn)
+Chọn ngẫu nhiên 1 trong các lựa chọn, phân cách bằng dấu phẩy (ít nhất 2 lựa chọn). Lệnh này cũng dùng được ở dạng prefix, ví dụ `gpick táo, cam, chuối`.
 
 <h4>Tham số lệnh (Parameters)</h4>
 
@@ -52,7 +52,7 @@ Lệnh này sẽ chọn ngẫu nhiên 1 trong 3 loại quả
 ---
 
 ## `/gayrate` & `/penisize` - Đo chỉ số
-Đánh giá mức độ 🌈 hoặc đo kích thước 🍆 của một người
+Đánh giá mức độ 🌈 hoặc đo kích thước 🍆 của một người. Lệnh `/penisize` có thể gọi ngắn là `psize` khi dùng dạng prefix.
 
 <h4>Tham số lệnh (Parameters)</h4>
 
@@ -67,22 +67,77 @@ Lệnh này sẽ đo chỉ số của `@tudubucket`, lần nào dùng cũng ra c
 ---
 
 ## Chỉnh ảnh
-Gửi kèm ảnh vào `image`. Ảnh tối đa **8 MB**.
+Gửi kèm ảnh vào `image`, hoặc **reply vào một tin nhắn có ảnh** (ảnh đính kèm hoặc ảnh trong embed) khi dùng dạng prefix, bot sẽ lấy ảnh từ tin nhắn đó. Ảnh tối đa **8 MB**.
+
+Nếu ảnh bạn gửi là ảnh động (GIF), bot sẽ giữ nguyên hiệu ứng động và kết quả cũng là GIF.
 
 | Lệnh | Chức năng | Tham số |
 |------|-----------|---------|
-| `/blur` | Làm mờ ảnh | `image`, `togif` |
-| `/speechbubble` | Thêm speech bubble vào ảnh | `image`, `togif` |
-| `/caption` | Thêm caption vào ảnh | `image`, `caption`, `togif` |
-| `/imagetogif` | Chuyển ảnh sang GIF | `image` |
+| `/blur` (`blurimage`) | Làm mờ ảnh | `image`, `togif` |
+| `/speechbubble` (`bubble`) | Thêm speech bubble vào ảnh | `image`, `togif` |
+| `/caption` (`addcaption`) | Thêm caption vào ảnh | `image`, `caption`, `togif` |
+| `/imagetogif` (`img2gif`, `togif`) | Chuyển ảnh sang GIF | `image` |
+
+Tên trong ngoặc là lệnh gọi ngắn khi dùng dạng prefix.
 
 <h4>Tham số lệnh (Parameters)</h4>
 
 _Không bắt buộc:_
  - `image`: Ảnh cần chỉnh
- - `caption`: Chữ cần thêm vào ảnh (chỉ có ở `/caption`)
+ - `caption`: Chữ cần thêm vào ảnh, tối đa 300 ký tự (chỉ có ở `/caption`). Nếu bỏ trống và bạn đang reply vào một tin nhắn có chữ, bot sẽ lấy chữ của tin nhắn đó làm caption
  - `togif`: Xuất ra dạng GIF, _mặc định: không_
 
 <h4>Ví dụ sử dụng lệnh</h4>
 Lệnh này sẽ thêm caption vào ảnh bạn gửi kèm
 <Code code="/caption image:<attachment> caption:khi bot lỗi lúc 3h sáng" title="command" mark={highlights} />
+
+---
+
+## `/lemme lick` & `lick` - Liếm ai đó
+Hành động `lick` nằm trong nhóm [`/lemme`](/commands/single/lemme), bot sẽ gửi một ảnh anime kèm câu "ai đó đang liếm ai đó" cho vui. Ngoài dạng slash, hành động này (và mọi hành động khác của `/lemme`) còn dùng được dạng prefix: `glick @tudubucket`.
+
+Khi dùng dạng prefix, bạn có thể **reply** vào tin nhắn của người cần liếm thay vì mention. Nếu không chỉ định ai, bot sẽ để bạn tự liếm... chính mình. Mỗi user được 3 lần mỗi 25 giây.
+
+<h4>Tham số lệnh (Parameters)</h4>
+
+_Bắt buộc (với slash):_
+ - `user`: Người bị liếm
+
+<h4>Ví dụ sử dụng lệnh</h4>
+<Code code="/lemme lick user:@tudubucket" title="command" mark={highlights} />
+
+---
+
+## Quote Message - Biến tin nhắn thành ảnh quote
+Biến một tin nhắn thành một tấm ảnh quote (kèm avatar, tên người gửi), và hỗ trợ cả tin nhắn có **ảnh, GIF, video hoặc sticker**. Bạn có thể chỉnh font và thêm hiệu ứng ngay trên tin nhắn bot gửi.
+
+:::note[Note]
+ - Tin nhắn cần quote phải có chữ hoặc ảnh/video/sticker, tin nhắn trống thì bot không quote được
+ - Nếu tin nhắn có nhiều file, bot lấy file ảnh hoặc video đầu tiên (nhỏ hơn 25 MB). Ảnh, GIF hoặc video nằm trong embed (ví dụ link Tenor, ảnh từ link) cũng được tính
+ - Sticker dạng Lottie không được hỗ trợ
+:::
+
+### Cách dùng
+**Từ context menu (slash):** nhấn chuột phải (hoặc nhấn giữ trên điện thoại) vào tin nhắn, chọn **Apps** > **Quote Message**. Cách này dùng được ở mọi nơi: trong server, trong DM và khi bạn cài bot vào tài khoản cá nhân.
+
+**Từ lệnh prefix:** reply vào tin nhắn rồi gõ `gquotemessage`, hoặc gõ kèm ID/link của tin nhắn đó, ví dụ `gquote https://discord.com/channels/...`. Có thể gọi ngắn là `quote` hoặc `qm`. Bạn chỉ quote được những tin nhắn mà bạn có quyền xem và đọc lịch sử. Bot cần quyền `Attach Files` trong kênh.
+
+### Tùy chỉnh quote
+Sau khi bot gửi ảnh quote, bên dưới sẽ có một menu chọn **font** và một hàng nút (chỉ có biểu tượng). Nút nào đang bật sẽ có màu xanh. Mỗi lần bạn bấm, bot sẽ vẽ lại ảnh quote theo lựa chọn mới.
+
+| Điều khiển | Chức năng |
+|------------|-----------|
+| Menu **Select a font...** | Chọn font chữ cho quote: Dancing Script, Dela Gothic One, DotGothic16, Exo 2, M PLUS Rounded 1c (mặc định), Open Sans, Poltawski Nowy, Reggae One, RocknRoll One, Vina Sans |
+| Nút **màu** | Đổi giữa hai tông màu đen và trắng |
+| Nút **tương phản** | Tăng độ tương phản của ảnh |
+| Nút **lật** | Lật ngang ảnh |
+| Nút **GIF** | Bật/tắt xuất quote dạng GIF (đang bật sẵn) |
+| Nút **làm mờ** | Làm mờ ảnh |
+| Nút **độ sáng** | Chỉnh độ sáng của ảnh |
+| Nút **pixel** | Pixel hóa ảnh |
+| Nút **solarize** | Áp hiệu ứng solarize lên ảnh |
+| Nút **thùng rác** | Xóa tin nhắn quote |
+
+:::caution[Chú ý]
+Chỉ **người đã dùng lệnh** mới chỉnh được quote này, người khác bấm sẽ nhận thông báo không có quyền. Phần tùy chỉnh chỉ hoạt động trong khoảng **4 phút**, sau đó các nút sẽ hết tác dụng. Nếu cần chỉnh tiếp, hãy dùng lại lệnh quote.
+:::

@@ -1,44 +1,50 @@
 ---
 title: "🖥 Mạng"
-description: "nemuri - Các lệnh liên quan tới mạng."
+description: "Nemuri - Các lệnh liên quan tới mạng."
 ---
 
 import { Code } from '@astrojs/starlight/components';
-export const highlights = ['count:', 'address:', 'port:'];
+export const highlights = ['count:', 'address:', 'port:', 'unique_region:', 'sleep:', 'full_page:', 'resolve_turnstile:'];
+
+Nhóm lệnh `/network` dùng được ở mọi nơi bot có mặt: trong server, trong DM với bot, và cả khi bạn cài bot vào tài khoản cá nhân. Không lệnh nào yêu cầu quyền đặc biệt của user.
 
 ---
 
 ## `/network paping`
 
-Pap một địa chỉ mạng.
+Pap một địa chỉ mạng: bot sẽ thử kết nối TCP tới `address` ở cổng `port` nhiều lần liên tiếp để xem cổng đó có mở hay không, và độ trễ ra sao. Bot sẽ gửi một tin nhắn rồi liên tục cập nhật bảng kết quả (độ trễ từng lần, tổng kết thành công/thất bại, độ trễ thấp nhất/trung bình/cao nhất, và các mốc "Connection established" hoặc "Connection timed out").
 
 #### Tham số lệnh (Parameters)
 
 **Bắt buộc:**
-- `address`: Chỉ định tên miền hoặc địa chỉ IPv4.
-- `port`: Chỉ định cổng, mặc định là TCP 22, HTTP(s) 80/443.
+- `address`: Tên miền hoặc địa chỉ IPv4 (3 - 50 ký tự). Tên miền cần có bản ghi DNS, nếu không bot sẽ báo địa chỉ không hợp lệ.
+- `port`: Cổng cần kiểm tra (1 - 65535). Ví dụ SSH thường là `22`, web là `80` hoặc `443`, Minecraft là `25565`.
 
 **Không bắt buộc:**
 - `count`: Tổng số lần pap (10 - 300), mặc định là 20.
 
 #### Ví dụ sử dụng lệnh
 
-- Pap địa chỉ tên miền trên cổng mặc định:
-  <Code code="/network paping address:example.com" title="command" mark={highlights} />
+- Pap tên miền trên cổng 443:
+  <Code code="/network paping address:example.com port:443" title="command" mark={highlights} />
 
-- Pap địa chỉ IPv4 trên cổng 443 với 10 lần lặp:
-  <Code code="/network paping address:192.168.1.1 port:443 count:10" title="command" mark={highlights} />
+- Pap địa chỉ IPv4 trên cổng 25565 với 100 lần lặp:
+  <Code code="/network paping address:192.168.1.1 port:25565 count:100" title="command" mark={highlights} />
+
+:::note[Note]
+Mỗi kênh chỉ chạy được một phiên pap tại một thời điểm. Nếu kênh đang có người pap, bạn cần chờ phiên đó xong hoặc dùng lệnh ở kênh khác.
+:::
 
 ---
 
 ## `/network address`
 
-Xem thông tin của một địa chỉ mạng.
+Xem thông tin của một địa chỉ mạng: địa chỉ IP, hostname, quốc gia, khu vực, vị trí, CIDR, nhà mạng (ISP) và tổ chức. Kết quả có thể gồm nhiều trang tương ứng với các nguồn dữ liệu khác nhau, chuyển trang bằng nút bên dưới. Bên dưới mỗi trang có các link nhanh tới Check-host, ping, và AbuseIPDB.
 
 #### Tham số lệnh (Parameters)
 
 **Bắt buộc:**
-- `address`: Chỉ định tên miền hoặc địa chỉ IPv4.
+- `address`: Tên miền hoặc địa chỉ IPv4 (3 - 200 ký tự). Với tên miền, bot lấy bản ghi `A` để tìm IPv4.
 
 #### Ví dụ sử dụng lệnh
 
@@ -52,15 +58,19 @@ Xem thông tin của một địa chỉ mạng.
 
 ## `/network check-host`
 
-Kiểm tra xem một máy chủ có đang hoạt động không, sử dụng dịch vụ từ check-host.net.
+Kiểm tra xem một server web có đang hoạt động không, từ nhiều khu vực trên thế giới, sử dụng dịch vụ từ check-host.net. Bot hiển thị mã trạng thái HTTP và thời gian phản hồi của từng khu vực, kèm hai nút `📊 Result` (xem kết quả đầy đủ trên check-host.net) và `🔗 Web` (mở địa chỉ vừa kiểm tra). Kết quả được cập nhật trong tối đa 60 giây.
+
+Cooldown: **2 lần mỗi 10 giây** cho mỗi user trong mỗi server.
 
 #### Tham số lệnh (Parameters)
 
 **Bắt buộc:**
-- `address`: Chỉ định một địa chỉ IPv4 hoặc tên miền với giao thức (https:// hoặc http://) và cổng (HTTPS là 443, HTTP/IPv4 là 80).
+- `address`: Một địa chỉ IPv4 hoặc tên miền (4 - 300 ký tự), có thể kèm giao thức (`https://` hoặc `http://`) và cổng. Nếu bạn không ghi giao thức, bot dùng `https://`.
 
 **Không bắt buộc:**
 - `unique_region`: Chỉ hiển thị 1 kết quả cho mỗi khu vực, mặc định là có.
+
+Bạn cũng có thể dùng bằng prefix của server: `<prefix>check-host https://tudubucket.dev` (hoặc `<prefix>checkhost`).
 
 #### Ví dụ sử dụng lệnh
 
@@ -74,12 +84,14 @@ Kiểm tra xem một máy chủ có đang hoạt động không, sử dụng d�
 
 ## `/network icmp`
 
-Ping ICMP tới một địa chỉ từ nhiều khu vực, qua check-host.net.
+Ping ICMP tới một địa chỉ từ nhiều khu vực, qua check-host.net. Kết quả hiện độ trễ theo từng khu vực, kèm nút `📊 Result` để xem đầy đủ trên check-host.net.
+
+Cooldown: **2 lần mỗi 10 giây** cho mỗi user trong mỗi server.
 
 #### Tham số lệnh (Parameters)
 
 **Bắt buộc:**
-- `address`: Chỉ định tên miền hoặc địa chỉ IPv4.
+- `address`: Tên miền hoặc địa chỉ IPv4 (không cần giao thức, tối thiểu 7 ký tự).
 
 **Không bắt buộc:**
 - `unique_region`: Chỉ hiển thị 1 kết quả cho mỗi khu vực, mặc định là có.
@@ -93,19 +105,24 @@ Ping ICMP tới một địa chỉ từ nhiều khu vực, qua check-host.net.
 
 ## `/network web-capture`
 
-Chụp ảnh màn hình một trang web.
+Chụp ảnh màn hình một trang web. Bot sẽ gửi lại một embed kèm ảnh chụp và thời gian xử lí.
+
+Cooldown: **1 lần mỗi 15 giây** cho mỗi kênh. Lệnh này cần [vote cho bot](/premium/plans/#bỏ-qua-vote) trên top.gg: mỗi user được dùng **1 lần miễn phí mỗi 3 giờ**, những lần sau cần vote (vote có hiệu lực 12 giờ). Server dùng gói **Extended** và user có addon **Bypass Vote** không cần vote.
 
 #### Tham số lệnh (Parameters)
 
 **Bắt buộc:**
-- `address`: Địa chỉ trang web.
+- `address`: Địa chỉ trang web (10 - 300 ký tự), phải bắt đầu bằng `http://` hoặc `https://`. Bot chỉ chụp được trang công khai trên Internet, địa chỉ trỏ tới mạng nội bộ hoặc không phân giải được sẽ bị từ chối.
 
 **Không bắt buộc:**
-- `sleep`: Số giây chờ sau khi trang tải xong (0 - 15), mặc định là 0.
+- `sleep`: Số giây chờ sau khi trang tải xong (0 - 15), mặc định là 0. Hữu ích với trang tải chậm hoặc có hiệu ứng.
 - `full_page`: Chụp toàn bộ trang, mặc định là không.
-- `resolve_turnstile`: Tự động vượt Cloudflare Turnstile (Under Attack Mode) nếu có, mặc định là không.
+- `resolve_turnstile`: Tự động vượt Cloudflare Turnstile (Under Attack Mode) nếu có, mặc định là không. Tùy chọn này chỉ mở cho một số tài khoản được cấp quyền riêng, user khác bật sẽ bị bot từ chối và cần dùng lệnh lại không kèm tùy chọn này.
 
 #### Ví dụ sử dụng lệnh
 
 - Chụp toàn bộ trang chủ của bot:
   <Code code="/network web-capture address:https://bot.tudubucket.dev full_page:True" title="command" mark={highlights} />
+
+- Chụp sau khi chờ trang tải thêm 5 giây:
+  <Code code="/network web-capture address:https://example.com sleep:5" title="command" mark={highlights} />

@@ -1,6 +1,6 @@
 ---
 title: "/purge"
-description: "nemuri - Xóa hàng loạt tin nhắn trong kênh"
+description: "Nemuri - Xóa hàng loạt tin nhắn trong kênh"
 sidebar:
   label: "/purge"
   order: 8
@@ -15,19 +15,28 @@ Kênh của bạn vừa bị spam, hoặc có quá nhiều tin nhắn rác (link
 <h4>Giải pháp</h4>
 **Purge** giúp bạn xóa nhanh nhiều tin nhắn trong kênh hiện tại, có thể lọc theo người gửi, nội dung, link, ảnh, ...
 
-Bạn cần quyền `Manage Messages` để dùng lệnh, bot cũng cần quyền `Manage Messages` và `Read Message History` trong kênh đó.
+Bạn cần quyền `Manage Messages` để dùng lệnh, bot cũng cần quyền `Manage Messages` và `Read Message History` trong kênh đó. Mặc định lệnh chỉ hiện với những user có quyền `Manage Messages`, admin server có thể chỉnh lại ở **Cài đặt server > Tích hợp (Integrations)**.
+
+Lệnh chỉ dùng được trong server. Bot sẽ trả lời riêng cho bạn (chỉ mình bạn thấy) số tin nhắn đã xóa, số tin nhắn bị bỏ qua và số tin nhắn không xóa được (nếu có).
+
+:::note[Về tham số amount]
+`amount` là số tin nhắn **khớp bộ lọc** mà bạn muốn xóa, không phải số tin nhắn bot sẽ quét. Bot sẽ đi ngược từ tin nhắn mới nhất, lọc ra các tin nhắn khớp và dừng khi đủ `amount` tin. Ví dụ `/purge links amount:20` sẽ xóa 20 tin nhắn có link gần nhất, dù chúng nằm rải rác trong nhiều tin nhắn khác.
+:::
 
 :::caution[Chú ý]
-- Bot chỉ quét tối đa **1000** tin nhắn gần nhất cho mỗi lần purge
-- Discord không cho phép xóa hàng loạt tin nhắn cũ hơn **14 ngày**, bot sẽ bỏ qua các tin nhắn này và báo lại số lượng
+- Bot chỉ quét tối đa **1000** tin nhắn gần nhất cho mỗi lần purge, nên nếu bộ lọc ít khớp, số tin nhắn bị xóa có thể ít hơn `amount`
+- Discord không cho phép xóa hàng loạt tin nhắn cũ hơn **14 ngày**, bot sẽ bỏ qua các tin nhắn này và báo lại số lượng. Các tin nhắn này vẫn được tính vào `amount`
 - Tin nhắn đã ghim sẽ không bị xóa, trừ khi bạn đặt `pinned:True`
-- Mỗi kênh chỉ chạy được 1 lệnh purge cùng lúc
+- Mỗi kênh chỉ chạy được 1 lệnh purge cùng lúc, và cooldown là 2 lần mỗi 10 giây cho mỗi kênh
+- Tin nhắn đã xóa không khôi phục được, hãy kiểm tra kỹ bộ lọc trước khi dùng
 :::
+
+**Dùng `before` và `after`:** nếu bạn muốn dọn một đoạn chat cụ thể, hãy chuột phải vào tin nhắn trên Discord, chọn `Copy Message Link` (hoặc `Copy Message ID` khi đã bật chế độ nhà phát triển) rồi dán vào `before` hoặc `after`. Bot sẽ chỉ xóa các tin nhắn trước/sau tin nhắn đó. Dùng cả hai để xóa các tin nhắn nằm **giữa** hai mốc.
 
 ---
 
 ## `/purge all` - Xóa tin nhắn gần đây
-Xóa các tin nhắn gần đây trong kênh
+Xóa các tin nhắn gần đây trong kênh, bất kể ai gửi (member, bot hay webhook)
 
 <h4>Tham số lệnh (Parameters)</h4>
 
@@ -46,7 +55,7 @@ Lệnh này sẽ xóa 50 tin nhắn gần nhất trong kênh
 ---
 
 ## `/purge human` - Xóa tin nhắn của member
-Xóa tin nhắn của member, không tính bot
+Xóa tin nhắn của member, không tính bot và webhook
 
 <h4>Tham số lệnh (Parameters)</h4>
 
@@ -119,7 +128,7 @@ _Không bắt buộc:_
  - `pinned`: Xóa cả tin nhắn đã ghim, _mặc định: không_
 
 <h4>Ví dụ sử dụng lệnh</h4>
-Lệnh này sẽ xóa các tin nhắn có chứa chữ `spam`, trong 100 tin nhắn gần nhất
+Lệnh này sẽ xóa tối đa 100 tin nhắn có chứa chữ `spam`
 <Code code="/purge contains text:spam amount:100" title="command" mark={highlights} />
 
 ---
@@ -140,7 +149,7 @@ _Không bắt buộc:_
  - `pinned`: Xóa cả tin nhắn đã ghim, _mặc định: không_
 
 <h4>Ví dụ sử dụng lệnh</h4>
-Lệnh này sẽ xóa các tin nhắn bắt đầu bằng `!` (thường là lệnh của bot khác)
+Lệnh này sẽ xóa tối đa 50 tin nhắn bắt đầu bằng `!` (thường là lệnh của bot khác)
 <Code code="/purge startswith text:! amount:50" title="command" mark={highlights} />
 
 ---
@@ -161,7 +170,7 @@ _Không bắt buộc:_
  - `pinned`: Xóa cả tin nhắn đã ghim, _mặc định: không_
 
 <h4>Ví dụ sử dụng lệnh</h4>
-Lệnh này sẽ xóa các tin nhắn kết thúc bằng `xd`
+Lệnh này sẽ xóa tối đa 50 tin nhắn kết thúc bằng `xd`
 <Code code="/purge endswith text:xd amount:50" title="command" mark={highlights} />
 
 ---
@@ -181,7 +190,7 @@ _Không bắt buộc:_
  - `pinned`: Xóa cả tin nhắn đã ghim, _mặc định: không_
 
 <h4>Ví dụ sử dụng lệnh</h4>
-Lệnh này sẽ xóa các tin nhắn có link, trong 50 tin nhắn gần nhất
+Lệnh này sẽ xóa tối đa 50 tin nhắn có link
 <Code code="/purge links amount:50" title="command" mark={highlights} />
 
 ---
@@ -201,7 +210,7 @@ _Không bắt buộc:_
  - `pinned`: Xóa cả tin nhắn đã ghim, _mặc định: không_
 
 <h4>Ví dụ sử dụng lệnh</h4>
-Lệnh này sẽ xóa các tin nhắn có invite Discord
+Lệnh này sẽ xóa tối đa 50 tin nhắn có invite Discord
 <Code code="/purge invites amount:50" title="command" mark={highlights} />
 
 ---
@@ -221,13 +230,13 @@ _Không bắt buộc:_
  - `pinned`: Xóa cả tin nhắn đã ghim, _mặc định: không_
 
 <h4>Ví dụ sử dụng lệnh</h4>
-Lệnh này sẽ xóa các tin nhắn có tệp đính kèm
+Lệnh này sẽ xóa tối đa 50 tin nhắn có tệp đính kèm
 <Code code="/purge attachments amount:50" title="command" mark={highlights} />
 
 ---
 
 ## `/purge images` - Xóa tin nhắn có hình ảnh
-Xóa tin nhắn có hình ảnh (ảnh đính kèm, ảnh trong embed, GIF)
+Xóa tin nhắn có hình ảnh (ảnh đính kèm, ảnh trong embed, GIF, link ảnh được Discord hiển thị)
 
 <h4>Tham số lệnh (Parameters)</h4>
 
@@ -241,7 +250,7 @@ _Không bắt buộc:_
  - `pinned`: Xóa cả tin nhắn đã ghim, _mặc định: không_
 
 <h4>Ví dụ sử dụng lệnh</h4>
-Lệnh này sẽ xóa các tin nhắn có hình ảnh
+Lệnh này sẽ xóa tối đa 50 tin nhắn có hình ảnh
 <Code code="/purge images amount:50" title="command" mark={highlights} />
 
 ---
@@ -261,7 +270,7 @@ _Không bắt buộc:_
  - `pinned`: Xóa cả tin nhắn đã ghim, _mặc định: không_
 
 <h4>Ví dụ sử dụng lệnh</h4>
-Lệnh này sẽ xóa các tin nhắn có embed
+Lệnh này sẽ xóa tối đa 50 tin nhắn có embed
 <Code code="/purge embeds amount:50" title="command" mark={highlights} />
 
 ---
@@ -281,7 +290,7 @@ _Không bắt buộc:_
  - `pinned`: Xóa cả tin nhắn đã ghim, _mặc định: không_
 
 <h4>Ví dụ sử dụng lệnh</h4>
-Lệnh này sẽ xóa các tin nhắn có mention
+Lệnh này sẽ xóa tối đa 50 tin nhắn có mention
 <Code code="/purge mentions amount:50" title="command" mark={highlights} />
 
 ---
@@ -301,5 +310,5 @@ _Không bắt buộc:_
  - `pinned`: Xóa cả tin nhắn đã ghim, _mặc định: không_
 
 <h4>Ví dụ sử dụng lệnh</h4>
-Lệnh này sẽ xóa các tin nhắn có emoji của `@tudubucket`
+Lệnh này sẽ xóa tối đa 50 tin nhắn có emoji của `@tudubucket`
 <Code code="/purge emoji amount:50 user:@tudubucket" title="command" mark={highlights} />

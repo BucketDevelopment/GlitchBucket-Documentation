@@ -1,6 +1,6 @@
 ---
 title: "🎫 Ticket System"
-description: "nemuri - Hệ thống Ticket hỗ trợ member"
+description: "Nemuri - Hệ thống Ticket hỗ trợ member"
 sidebar:
   label: "🎫 Ticket System"
   order: 31
@@ -129,6 +129,96 @@ _Bắt buộc:_
 Lệnh này sẽ gửi multi-panel vào kênh `#support`
 <Code code="/ticket multi-panel send channel:#support" title="command" mark={highlights} />
 
+## Thao tác trong ticket
+---
+
+Phần này đi theo thứ tự một ticket thật sự diễn ra: user mở ticket, supporter nhận ticket, đóng ticket, user đánh giá và xem lại transcript. Hầu hết đều là nút bấm ngay trong Discord, không cần gõ lệnh.
+
+### 1. User mở ticket
+User bấm nút của bảng ticket trong kênh đã gửi bảng. Nếu server dùng multi-panel dạng hộp chọn, user mở hộp **Chọn danh mục ticket** và chọn category mình cần hỗ trợ.
+
+ - Nếu bảng ticket có câu hỏi, một form tên **Mở ticket** sẽ hiện ra. Câu trả lời ngắn tối đa 100 ký tự, câu trả lời dài tối đa 512 ký tự, câu hỏi nào được đặt là bắt buộc thì phải điền. Form chỉ chờ trong 5 phút, quá thời gian đó thì bot không tạo ticket và user chỉ cần bấm lại nút.
+ - Nếu bảng ticket không có câu hỏi, bot tạo ticket luôn.
+
+Trong lúc tạo, bot trả lời riêng cho user (chỉ user thấy) là `Đang tạo một ticket...`, rồi đổi thành link dẫn thẳng tới ticket vừa tạo. Ticket mới chỉ có user, các role hỗ trợ của bảng và bot nhìn thấy. Bot sẽ gửi vào ticket tin nhắn mở (do bạn chỉnh trong `/ticket panel configuration`), kèm câu trả lời của user ở embed **Thông tin ticket** (câu nào bỏ trống sẽ hiện _Không cung cấp_) và 3 nút:
+ - Bấm **🙋 Nhận ticket** để supporter nhận ticket
+ - Bấm **🔒 Đóng ticket** để đóng ticket ngay
+ - Bấm **🔒 Đóng với lí do** để đóng ticket kèm một lí do
+
+Bot sẽ không mở ticket (và chỉ báo riêng cho user) khi:
+ - User thuộc role bị chặn ở **Blacklist** trong `/ticket configuration`
+ - User đã đạt số ticket được mở cùng lúc, bot sẽ liệt kê các ticket đang mở của user để họ vào xem lại. Ticket đã đóng không tính vào giới hạn này
+ - Bot thiếu quyền để tạo ticket, bot sẽ nói rõ đang thiếu quyền nào
+ - Bảng ticket chưa có category để tạo ticket (với bảng dạng kênh), hoặc bảng đã bị xóa sau khi gửi. Trường hợp bảng bị xóa, bot gỡ luôn nút khỏi tin nhắn, bạn cần gửi lại bảng mới
+
+:::note[Ticket dạng thread]
+Với bảng ticket dạng thread, ticket là một private thread trong kênh đã gửi bảng, và user được thêm vào thread ngay khi mở. Các supporter được ping trong tin nhắn mở sẽ tự vào thread. Supporter khác vào thread bằng nút **📥 Tham gia ticket** ở kênh thông báo, nếu bảng ticket có đặt kênh thông báo thread: mỗi ticket mới bot sẽ gửi vào đó embed **Ticket mới** kèm nút này. Chỉ admin và user có role hỗ trợ bấm được. Nếu ticket đã có người nhận và cài đặt cho supporter khác xem ticket đang tắt, chỉ admin và người nhận mới vào được.
+
+Ở thread, `@everyone` cần quyền `Send Messages in Threads` ở kênh gửi bảng, nếu không user sẽ không gõ được trong ticket.
+:::
+
+### 2. Supporter nhận ticket (claim)
+Supporter bấm **🙋 Nhận ticket** ở tin nhắn mở ticket để cho mọi người biết ai đang xử lí. Chỉ admin (quyền `Administrator`) và user có role hỗ trợ bấm được, người khác bấm sẽ được báo không đủ quyền.
+
+ - Nút này chỉ dùng được khi **Cho phép người hỗ trợ nhận ticket** đang bật ở `/ticket configuration` > **Claim**. Khi tắt, nút bị xám.
+ - Mỗi ticket chỉ có một người nhận. Sau khi nhận, nút xám đi và bot trả lời vào tin nhắn mở là `Ticket hiện được claim bởi @supporter`. Người bấm chậm hơn một nhịp sẽ được báo là ticket đã có người nhận.
+ - Với ticket dạng thread có kênh thông báo, embed ở kênh thông báo sẽ hiện thêm ô **Claim bởi**.
+
+Sau khi nhận, các supporter khác bị ảnh hưởng theo 2 cài đặt ở **Claim**:
+ - **Người hỗ trợ khác được phép xem ticket** tắt: ticket ẩn đi với các role hỗ trợ khác (ở thread là bị đưa ra khỏi thread). Chỉ người nhận, user mở ticket và admin còn thấy.
+ - **Người hỗ trợ khác được phép nhắn vào ticket** tắt (nhưng vẫn được xem): các supporter khác chỉ đọc được. Với ticket dạng kênh, bot tắt quyền gửi tin nhắn của role hỗ trợ. Với ticket dạng thread, bot xóa tin nhắn của họ và nhắc là ticket đang được claim, lời nhắc tự mất sau 5 giây. Người nhận, user mở ticket và admin không bị ảnh hưởng.
+
+Nếu bot không đổi được quyền trong kênh, bot sẽ báo là bạn đã nhận ticket nhưng chưa ẩn/chặn được supporter khác, hãy cấp cho bot quyền `Manage Permissions` trong kênh ticket.
+
+Muốn bỏ nhận, dùng [`/ticket unclaim`](#ticket-unclaim---bỏ-nhận-ticket) (không có nút bấm). Admin, user có quyền `Manage Server` và chính người đã nhận đều dùng được. Sau khi bỏ nhận, nút **Nhận ticket** sáng lại (nếu Claim đang bật) để supporter khác nhận.
+
+### 3. Đóng ticket
+Có 3 cách đóng ticket, chỉ admin và user có role hỗ trợ dùng được:
+ - Bấm **🔒 Đóng ticket** để đóng ngay, không hỏi lí do.
+ - Bấm **🔒 Đóng với lí do**, một form tên **Đóng ticket** hiện ra, bạn nhập vào ô **Lý do đóng ticket** (bắt buộc, tối đa 1024 ký tự) rồi gửi form để đóng. Form chỉ chờ trong 5 phút, quá thời gian hoặc bỏ form giữa chừng thì ticket vẫn mở như cũ.
+ - Lệnh [`/ticket close`](#ticket-close---đóng-ticket), nhập lí do ngay trong lệnh.
+
+Để đóng được, bot cần xem và đọc lại được tin nhắn trong ticket, cùng quyền `Manage Channels` (ticket dạng kênh) hoặc `Manage Threads` và `Send Messages in Threads` (ticket dạng thread). Thiếu quyền, bot sẽ báo là đang thiếu quyền gì và ticket vẫn mở.
+
+Khi đóng, bot sẽ lần lượt:
+ 1. Lưu lại toàn bộ tin nhắn trong ticket thành transcript.
+ 2. Xóa kênh ticket. Với ticket dạng thread, bot gửi `Ticket đã được đóng bởi @người đóng. Thread đã được archive và lock.` rồi archive và khóa thread thay vì xóa, đồng thời embed ở kênh thông báo đổi tiêu đề thành **Ticket #0012 đã đóng** (số là ID ticket) và nút **Tham gia ticket** bị vô hiệu. Nếu bot xóa kênh không được, ticket sẽ được giữ lại như đang mở và bot báo bạn kiểm tra quyền `Manage Channels`.
+ 3. Gửi tin nhắn riêng (DM) cho người mở ticket, xem ở bước tiếp theo.
+ 4. Nếu server đã đặt kênh transcript, bot gửi vào đó một embed **Ticket đã được đóng** ghi lại ID ticket, người tạo, người đóng, thời gian mở, người nhận, đánh giá và lí do đóng, kèm nút **Xem Transcript**.
+
+### 4. User đánh giá ticket
+Người mở ticket sẽ nhận được DM từ bot với embed **Ticket đã được đóng** (nội dung giống log ở kênh transcript). Nếu bật **Cho phép đánh giá** ở `/ticket configuration` > **Close**, bên dưới sẽ có 5 nút **⭐ 1** tới **⭐ 5**.
+
+Khi user bấm một nút, bot lưu điểm đánh giá, báo riêng `Đã gửi feedback` kèm lời cảm ơn, và cập nhật điểm vào ô **Đánh giá** của log ở kênh transcript.
+
+Bot sẽ không hiện 5 nút đánh giá, mà ghi lí do ngay trên tin nhắn DM, khi:
+ - Người mở chưa nhắn tin nhắn nào trong ticket
+ - Người mở là supporter của server
+
+Nếu user tắt DM nên bot không nhắn được, user sẽ không nhận được phần đánh giá và transcript, nhưng log ở kênh transcript vẫn có đầy đủ.
+
+### 5. Xem transcript
+Trong DM có nút **🎫 Xem Transcript**. User bấm vào, bot trả lời riêng là transcript của ticket đã sẵn sàng, kèm một nút **Xem Transcript** dẫn tới trang transcript trên Dashboard. Staff cũng bấm được nút **Xem Transcript** ở log trong kênh transcript.
+
+ - Mỗi user chỉ mở được transcript một lần mỗi 30 giây, bấm sớm hơn thì bot báo lúc nào bấm lại được.
+ - Nếu ticket không lưu được transcript, bot báo ticket này không có transcript.
+ - Ai xem được transcript do bạn chọn ở `/ticket configuration` > **Transcript**, bấm nút **Đổi người được xem** để chuyển giữa _User trong ticket và staff_ và _Mọi người có link_. User có trong ticket và staff (có quyền `Administrator` hoặc `Manage Server`) luôn xem được.
+
+### 6. Mở lại ticket
+Hiện tại ticket đã đóng chưa mở lại được: ticket dạng kênh đã bị xóa, ticket dạng thread thì bị archive và khóa. Nếu user cần hỗ trợ thêm, hãy để họ mở một ticket mới.
+
+### Tổng hợp: ai bấm được gì
+
+| Thao tác | Ai làm được |
+|----------|-------------|
+| Mở ticket | Mọi user, trừ role bị Blacklist và user đã đạt số ticket mở cùng lúc |
+| 🙋 Nhận ticket | Admin hoặc user có role hỗ trợ, khi Claim đang bật |
+| 📥 Tham gia ticket (thread) | Admin hoặc user có role hỗ trợ |
+| 🔒 Đóng ticket, 🔒 Đóng với lí do, `/ticket close` | Admin hoặc user có role hỗ trợ |
+| `/ticket unclaim` | Admin, user có quyền `Manage Server` hoặc người đã nhận ticket |
+| ⭐ Đánh giá | Người mở ticket, từ tin nhắn DM của bot |
+| 🎫 Xem Transcript | Người nhận DM hoặc người xem log ở kênh transcript, cooldown 30 giây |
+
 ## Các lệnh trong ticket
 ---
 
@@ -186,8 +276,14 @@ Lệnh này sẽ xóa `@tudubucket` khỏi ticket
 <Code code="/ticket remove object:@tudubucket" title="command" mark={highlights} />
 ---
 
-### `/rename` - Đổi tên ticket
-Lệnh này sẽ đổi tên ticket hiện tại. Cần quyền `Manage Channels`.
+### `/ticket rename` - Đổi tên ticket
+Lệnh này sẽ đổi tên ticket hiện tại, tiện để đánh dấu tình trạng xử lí (ví dụ `đang-chờ`, `đã-xử-lí`). Bạn cần quyền `Manage Channels` và là admin hoặc thuộc role hỗ trợ của ticket, bot cũng cần quyền `Manage Channels`. Tên mới tối đa 100 ký tự.
+
+Lệnh này cũng dùng được với prefix, ví dụ `rename đã-xử-lí`.
+
+:::note[Note]
+Lệnh chỉ dùng được trong kênh/thread ticket, ở kênh khác bot sẽ báo đây không phải ticket. Tên mới sẽ thay hẳn tên ticket đặt theo định dạng ở `/ticket configuration`.
+:::
 
 <h4>Tham số lệnh (Parameters)</h4>
 
@@ -196,7 +292,7 @@ _Bắt buộc:_
 
 <h4>Ví dụ sử dụng lệnh</h4>
 Lệnh này sẽ đổi tên ticket thành `đã-xử-lí`
-<Code code="/rename name:đã-xử-lí" title="command" mark={highlights} />
+<Code code="/ticket rename name:đã-xử-lí" title="command" mark={highlights} />
 
 ## Kênh hay Thread?
 ---

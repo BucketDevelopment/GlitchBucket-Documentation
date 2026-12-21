@@ -1,33 +1,45 @@
 ---
 title: "⚒ Quản lí (Moderation)"
-description: "nemuri - Nhóm lệnh quản lí thành viên server"
+description: "Nemuri - Nhóm lệnh quản lí thành viên server"
 ---
 
 import { Code } from '@astrojs/starlight/components';
-export const highlights = ['reason:', 'member:']
+export const highlights = ['reason:', 'member:', 'user:', 'duration:', 'delete_message:', 'case:']
 
+Nhóm lệnh `/moderation` giúp Quản trị viên và Mod xử lí member ngay trong Discord: timeout, ban, softban, kick, warn, ... Mỗi lần dùng, bot sẽ ghi lại một **case** (số thứ tự tăng dần của cả server), gửi thông báo vào kênh bạn dùng lệnh, và gửi vào [Nhật kí Bot](/commands/group/logging) nếu server đã bật.
+
+Với hầu hết các lệnh, bot sẽ từ chối nếu:
+ - Bạn nhắm vào chính mình, chủ server, hoặc chính bot
+ - Role cao nhất của bạn **không cao hơn** role cao nhất của member đó (chủ server thì không bị giới hạn này)
+ - Role cao nhất của bot **không cao hơn** role cao nhất của member đó. Nếu gặp lỗi này, bạn hãy kéo role của bot lên cao hơn trong `Server Settings > Roles`
+
+Mọi lệnh có cooldown riêng cho mỗi user trong mỗi server, ghi ở từng lệnh bên dưới.
 
 ---
 
 ## `/moderation timeout`
-Tạm thời chặn một thành viên
+Tạm thời chặn một thành viên (không gửi tin nhắn, không thả reaction, không vào voice được). Cần quyền `Moderate Members` cho cả bạn và bot, cooldown **8 lần mỗi 30 giây**.
 
 <h4>Tham số lệnh (Parameters)</h4>
 _Bắt buộc:_
 - `member`: Chọn một thành viên trong server, hoặc chỉ định ID thành viên
-- `duration`: Chỉ định thời gian dưới dạng ngắn (vd: 10m25s), hoặc số giây (vd: 86400)
+- `duration`: Chỉ định thời gian dưới dạng ngắn (vd: `10m25s`), hoặc số giây (vd: `86400`). Tối đa **7 ngày**
 
 _Không bắt buộc:_
 - `reason`: Lý do cho hành động này
 
 <h4>Ví dụ sử dụng lệnh</h4>
+Lệnh này sẽ timeout member trong 1 tiếng 30 phút với lý do spam
+<Code code="/moderation timeout member:@bucket duration:1h30m reason:spam" title="command" mark={highlights} />
 
-<Code code="/moderation timeout member: duration: reason:" title="command" mark={highlights} />
+:::note[Note]
+Discord không cho timeout member có quyền `Administrator`. Nếu cần, bạn hãy gỡ quyền này của member trước rồi thử lại.
+:::
 
 ---
 
 ## `/moderation untimeout`
-Bỏ chặn tạm thời một thành viên
+Bỏ chặn tạm thời một thành viên đang bị timeout. Cần quyền `Moderate Members` cho cả bạn và bot, cooldown **10 lần mỗi 30 giây**.
 
 <h4>Tham số lệnh (Parameters)</h4>
 _Bắt buộc:_
@@ -38,12 +50,12 @@ _Không bắt buộc:_
 
 <h4>Ví dụ sử dụng lệnh</h4>
 
-<Code code="/moderation untimeout member: reason:" title="command" mark={highlights} />
+<Code code="/moderation untimeout member:@bucket reason:hiểu lầm" title="command" mark={highlights} />
 
 ---
 
 ## `/moderation ban`
-Cấm một thành viên
+Cấm một user. Cần quyền `Ban Members` cho cả bạn và bot, cooldown **5 lần mỗi 30 giây**. Bạn có thể ban cả user chưa hoặc không còn ở trong server bằng cách nhập ID của họ.
 
 <h4>Tham số lệnh (Parameters)</h4>
 _Bắt buộc:_
@@ -51,16 +63,16 @@ _Bắt buộc:_
 
 _Không bắt buộc:_
 - `reason`: Lý do cho hành động này
-- `delete_message`: Số ngày tin nhắn cũ cần xóa (0 - 7), mặc định là 1
+- `delete_message`: Số ngày tin nhắn cũ cần xóa (0 - 7), _mặc định: 1_
 
 <h4>Ví dụ sử dụng lệnh</h4>
 
-<Code code="/moderation ban user: reason: delete_message:" title="command" mark={highlights} />
+<Code code="/moderation ban user:@bucket reason:quảng cáo server khác delete_message:7" title="command" mark={highlights} />
 
 ---
 
 ## `/moderation softban`
-Ban một thành viên, và unban ngay lập tức. Dùng để xóa tin nhắn gần đây của thành viên đó.
+Ban một user, và unban ngay lập tức. Dùng để xóa tin nhắn gần đây của người đó mà không cấm họ vào lại server. Cần quyền `Ban Members` cho cả bạn và bot, cooldown **5 lần mỗi 30 giây**.
 
 <h4>Tham số lệnh (Parameters)</h4>
 _Bắt buộc:_
@@ -68,16 +80,16 @@ _Bắt buộc:_
 
 _Không bắt buộc:_
 - `reason`: Lý do cho hành động này
-- `delete_message`: Số ngày tin nhắn cũ cần xóa (0 - 7), mặc định là 1
+- `delete_message`: Số ngày tin nhắn cũ cần xóa (0 - 7), _mặc định: 1_
 
 <h4>Ví dụ sử dụng lệnh</h4>
 
-<Code code="/moderation softban user: reason: delete_message:" title="command" mark={highlights} />
+<Code code="/moderation softban user:@bucket reason:spam link delete_message:1" title="command" mark={highlights} />
 
 ---
 
 ## `/moderation unban`
-Bỏ cấm một người dùng
+Bỏ cấm một user đang bị ban trong server. Cần quyền `Ban Members` cho cả bạn và bot, cooldown **10 lần mỗi 30 giây**.
 
 <h4>Tham số lệnh (Parameters)</h4>
 _Bắt buộc:_
@@ -88,45 +100,43 @@ _Không bắt buộc:_
 
 <h4>Ví dụ sử dụng lệnh</h4>
 
-<Code code="/moderation unban user: reason:" title="command" mark={highlights} />
+<Code code="/moderation unban user:123456789012345678 reason:kháng cáo thành công" title="command" mark={highlights} />
 
 ---
 
 ## `/moderation warn`
-Cảnh cáo một thành viên
+Cảnh cáo một thành viên. Việc cảnh cáo chỉ ghi lại một case để Mod theo dõi, bot sẽ không tự phạt thêm gì. Cần quyền `Moderate Members` cho bạn, cooldown **8 lần mỗi 30 giây**.
 
 <h4>Tham số lệnh (Parameters)</h4>
 _Bắt buộc:_
 - `member`: Chọn một thành viên trong server, hoặc chỉ định ID thành viên
-
-_Không bắt buộc:_
 - `reason`: Lý do cho hành động này
 
 <h4>Ví dụ sử dụng lệnh</h4>
 
-<Code code="/moderation warn member: reason:" title="command" mark={highlights} />
+<Code code="/moderation warn member:@bucket reason:nói tục trong kênh chat" title="command" mark={highlights} />
 
 ---
 
 ## `/moderation unwarn`
-Bỏ cảnh cáo một thành viên
+Bỏ cảnh cáo một user. Cần quyền `Moderate Members` cho bạn, cooldown **10 lần mỗi 30 giây**.
 
 <h4>Tham số lệnh (Parameters)</h4>
 _Bắt buộc:_
 - `user`: Chọn một người dùng, hoặc chỉ định ID người dùng
+- `reason`: Lý do cho hành động này
 
 _Không bắt buộc:_
-- `reason`: Lý do cho hành động này
-- `case`: Chỉ định ID của trường hợp, để trống cho trường hợp gần nhất
+- `case`: Chỉ định số case của lần cảnh cáo cần bỏ, để trống để bỏ lần cảnh cáo gần nhất mà chưa được bỏ
 
 <h4>Ví dụ sử dụng lệnh</h4>
 
-<Code code="/moderation unwarn user: reason: case:" title="command" mark={highlights} />
+<Code code="/moderation unwarn user:@bucket reason:nhầm người case:12" title="command" mark={highlights} />
 
 ---
 
 ## `/moderation kick`
-Đuổi một thành viên
+Đuổi một thành viên ra khỏi server (họ vẫn vào lại được nếu có link mời). Cần quyền `Kick Members` cho cả bạn và bot, cooldown **5 lần mỗi 30 giây**.
 
 <h4>Tham số lệnh (Parameters)</h4>
 _Bắt buộc:_
@@ -137,4 +147,32 @@ _Không bắt buộc:_
 
 <h4>Ví dụ sử dụng lệnh</h4>
 
-<Code code="/moderation kick member: reason:" title="command" mark={highlights} />
+<Code code="/moderation kick member:@bucket reason:vi phạm nội quy" title="command" mark={highlights} />
+
+---
+
+## Lệnh prefix
+Bên cạnh slash command, các lệnh này cũng dùng được bằng prefix của server (xem bằng `/prefix list`) hoặc bằng cách ping bot. Ở dưới, `<prefix>` là prefix của server bạn. Quyền cần có và cooldown giống bản slash (riêng `warn` và `unwarn` bản prefix cần thêm quyền `Moderate Members` cho bot), và cooldown của lệnh prefix tính theo user, không phân biệt server.
+
+| Lệnh | Cách dùng |
+|------|-----------|
+| `<prefix>timeout` | `<prefix>timeout @member 10m lý do` |
+| `<prefix>untimeout` | `<prefix>untimeout @member lý do` |
+| `<prefix>ban` | `<prefix>ban @user1 @user2 [số ngày xóa tin nhắn] lý do` |
+| `<prefix>softban` | `<prefix>softban @user1 @user2 [số ngày xóa tin nhắn] lý do` |
+| `<prefix>unban` | `<prefix>unban @user lý do` |
+| `<prefix>warn` | `<prefix>warn @member lý do` |
+| `<prefix>unwarn` | `<prefix>unwarn @user [số case] lý do` |
+| `<prefix>kick` | `<prefix>kick @user1 @user2 lý do` |
+| `<prefix>massban` | `<prefix>massban id1,id2,id3, lý do` |
+
+Khác với bản slash, bạn có thể ghi nhiều user trong một lệnh `ban`, `softban`, `kick` (mention hoặc ID, tối đa **30** user mỗi lần). Số ngày xóa tin nhắn (nếu có) đặt ngay sau danh sách user, _mặc định: 1_. Với lệnh prefix, `reason` luôn không bắt buộc.
+
+### `<prefix>massban` - Ban hàng loạt
+Dùng khi cần ban nhiều tài khoản cùng lúc (ví dụ raid). Bạn ghi các ID (hoặc mention) cách nhau bằng dấu phẩy, sau ID cuối là một dấu phẩy rồi tới lý do. Một lần ban được tối đa **200** user và mỗi lần xóa tin nhắn của họ trong 1 ngày gần nhất.
+
+ - Bạn cần quyền `Ban Members`, bot cần cả `Ban Members` và `Manage Server`
+ - Cooldown: **2 lần mỗi 60 giây**
+ - Sau khi xong, bot báo số user đã ban, số user không ban được (ví dụ role cao hơn bot) và danh sách ID bị lỗi
+
+<Code code="<prefix>massban 111111111111111111,222222222222222222, raid" title="command" />

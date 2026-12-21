@@ -1,6 +1,9 @@
 ---
 title: "💰 Item (Tiền ảo trong Server)"
-description: "nemuri - Xây dựng economy trong chính server của bạn!"
+description: "Nemuri - Xây dựng economy trong chính server của bạn!"
+sidebar:
+  label: "💰 Item"
+  order: 42
 ---
 
 import { Code } from '@astrojs/starlight/components';
@@ -14,10 +17,13 @@ Bằng cách kết hợp với [`Autoresponder`](/commands/group/autoresponder) 
 Giới hạn của tính năng nằm ở sự sáng tạo của bạn. 
 
 :::note[Note]
-Đây là một tính năng nâng cao thuộc [`BucketScript`](/bucketscript/functions). Nếu bạn gặp khó khăn trong quá trình sử dụng **Item**, đội ngũ hỗ trợ tại [Discord](https://bot.tudubucket.dev/support) luôn có mặt để giúp đỡ bạn. Hãy đặt câu hỏi khi bạn có thắc mắc nhé!
+Đây là một tính năng nâng cao thuộc [`BucketScript`](/bucketscript/functions). Nếu bạn gặp khó khăn trong quá trình sử dụng **Item**, đội ngũ hỗ trợ tại [Discord](https://bot.tudubucket.dev/support) luôn có mặt để giúp đỡ bạn. Hãy đặt câu hỏi khi bạn có thắc mắc!
 :::
 
 
+:::note[Quyền dùng lệnh]
+`/item create`, `delete`, `add`, `subtract` và `leaderboard` cần quyền `Manage Server`. `/item list` thì ai cũng dùng được.
+:::
 
 ---
 
@@ -26,9 +32,9 @@ Tạo item trong máy chủ của bạn. Số item tối đa tùy theo [gói c�
 
 <h4>Tham số lệnh (Parameters)</h4>
 _Bắt buộc:_
-- `name`: Chỉ định tên nhận dạng item. Đây không phải là tên để hiển thị
-- `display_icon`: Chỉ định biểu tượng để hiển thị. Có thể là chuỗi ký tự
-- `display_name`: Chỉ định tên để hiển thị
+- `name`: Chỉ định tên nhận dạng (ID) item, dài 2 - 20 ký tự, chỉ gồm chữ thường (a-z), số và dấu gạch dưới (`_`). Đây không phải là tên để hiển thị, và không được trùng với item khác
+- `display_icon`: Chỉ định biểu tượng để hiển thị (tối đa 60 ký tự). Có thể là emoji hoặc chuỗi ký tự
+- `display_name`: Chỉ định tên để hiển thị (tối đa 50 ký tự)
 
 <h4>Ví dụ sử dụng lệnh</h4>
 
@@ -40,7 +46,11 @@ Lệnh này sẽ tạo một Economy mang tên `bucket`, với emoji hiển th�
 ---
 
 ## `/item delete` - Xóa một item có sẵn trong máy chủ của bạn
-Xóa một item có sẵn trong máy chủ của bạn
+Xóa một item có sẵn trong server của bạn. **Toàn bộ số dư item của mọi người cũng bị xóa theo** và không khôi phục lại được, nên bot sẽ yêu cầu xác nhận:
+
+1. Sau khi dùng lệnh, bot hỏi bạn có chắc không, kèm nút **Confirm**. Bạn có 20 giây để bấm nút.
+2. Hộp thoại **Xác nhận xóa** hiện ra cùng một mã gồm 6 chữ số. Nhập đúng mã đó vào ô trong vòng 15 giây rồi bấm **Gửi**.
+3. Bot xóa item và mọi bản ghi của nó.
 
 <h4>Tham số lệnh (Parameters)</h4>
 _Bắt buộc:_
@@ -53,11 +63,11 @@ Lệnh này sẽ xóa một economy mang tên BucketCoin
 ---
 
 ## `/item list` - Liệt kê tất cả các item có sẵn trong máy chủ của bạn
-Liệt kê tất cả các item có sẵn trong máy chủ của bạn
+Liệt kê tất cả các item có sẵn trong server của bạn, kèm số người đang giữ và tổng số lượng của từng item.
 
 <h4>Tham số lệnh (Parameters)</h4>
-_Bắt buộc:_
 
+_Không có tham số_
 
 <h4>Ví dụ sử dụng lệnh</h4>
 
@@ -73,7 +83,7 @@ Thêm một số lượng item cụ thể cho một người dùng
 _Bắt buộc:_
 - `balance`: Chọn một item hoặc chỉ định ID item
 - `user`: Chọn một người dùng, hoặc chỉ định ID người dùng
-- `amount`: Hãy ghi số lượng
+- `amount`: Hãy ghi số lượng (1 - 50.000.000)
 
 <h4>Ví dụ sử dụng lệnh</h4>
 Lệnh này sẽ thêm `10,000` **BucketCoin** cho người dùng **@tudubucket**
@@ -88,7 +98,7 @@ Trừ một số lượng item cụ thể từ một người dùng
 _Bắt buộc:_
 - `balance`: Chọn một item hoặc chỉ định ID item
 - `user`: Chọn một người dùng, hoặc chỉ định ID người dùng
-- `amount`: Hãy ghi số lượng
+- `amount`: Hãy ghi số lượng (1 - 50.000.000)
 
 <h4>Ví dụ sử dụng lệnh</h4>
 Lệnh này trừ `10,000` **BucketCoin** khỏi người dùng **@tudubucket**
@@ -102,6 +112,7 @@ Hiển thị bảng xếp hạng của một item cụ thể
 <h4>Tham số lệnh (Parameters)</h4>
 _Bắt buộc:_
 - `balance`: Chọn một item hoặc chỉ định ID item
+
 _Không bắt buộc:_
 - `limit`: Chỉ định giới hạn số lượng mục mỗi trang (5 - 25), mặc định là 10
 

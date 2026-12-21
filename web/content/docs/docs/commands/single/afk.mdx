@@ -1,23 +1,48 @@
 ---
 title: "/afk"
-description: "nemuri - Thiết lập cho bạn AFK"
+description: "Nemuri - Thiết lập cho bạn AFK"
 sidebar:
   label: "/afk"
   order: 7
 ---
 
-## Mô tả
-Lệnh này thiết lập cho bạn AFK, lưu lại các đề cập (ping) tới bạn, và sẽ thông báo lại cho bạn khi bạn quay trở lại chat.
-
-## Tham số lệnh (Parameters)
-_Không bắt buộc_:
- - `reason`: Lý do AFK, mặc định là "AFK"
- - `global`: AFK ở toàn bộ server, hay chỉ AFK tại server này, _mặc định: toàn bộ server_
- - `silent`: Cho biết lệnh này có nên được thực hiện ở chế độ im lặng hay không, mặc định là Không.
-
-## Ví dụ sử dụng lệnh
-
 import { Code } from '@astrojs/starlight/components';
 export const highlights = ['reason:', 'global:', 'silent:'];
 
-<Code code="/afk reason:tui đang bận, quay trở lại sau nha silent:False" title="command" mark={highlights} />
+## Mô tả
+Lệnh này thiết lập cho bạn AFK, lưu lại các đề cập (ping) tới bạn, và sẽ thông báo lại cho bạn khi bạn quay trở lại chat.
+
+Khi bạn đang AFK:
+ - Mỗi khi có user ping bạn, bot sẽ trả lời tin nhắn đó, cho họ biết bạn đang AFK, đã AFK từ khi nào và vì lý do gì. Bot cũng ghi nhớ link tới tin nhắn ping đó cho bạn
+ - Khi bạn gửi **bất kỳ tin nhắn nào** trong server, bot sẽ tự gỡ AFK và chào mừng bạn trở lại, kèm thời gian bạn đã AFK và số ping bạn nhận được
+ - Nếu bạn có bị ping, bot gửi kèm một embed `Các ping đã nhận` liệt kê tối đa 10 ping gần nhất (tên người ping và link tới tin nhắn) để bạn xem lại
+
+:::note[Note]
+Bạn không cần dùng lệnh để gỡ AFK, chỉ cần nhắn một tin nhắn bình thường. Danh sách ping chỉ hiển thị các ping trong server mà bạn vừa nhắn.
+:::
+
+## Tham số lệnh (Parameters)
+_Không bắt buộc_:
+ - `reason`: Lý do AFK, _mặc định: "AFK"_
+ - `global`: AFK ở toàn bộ server, hay chỉ AFK tại server này, _mặc định: toàn bộ server_
+ - `silent`: Cho biết lệnh này có nên được thực hiện ở chế độ im lặng hay không (bot chỉ trả lời riêng cho bạn thay vì hiện cho cả kênh), _mặc định: không_
+
+:::note[Note]
+- `reason` dài tối đa 300 ký tự và 5 dòng, phần vượt quá sẽ bị cắt. Các link (`https://`, `discord.gg/`, `discord.com/`) trong lý do sẽ được đổi thành `[link]`.
+- Nếu bạn đang AFK rồi, bot sẽ báo bạn đang AFK với lý do trước đó và không đổi sang lý do mới. Hãy nhắn một tin nhắn để gỡ AFK rồi dùng lại lệnh.
+- Lệnh chỉ dùng được trong server, cooldown 1 lần mỗi 10 giây.
+:::
+
+## Ví dụ sử dụng lệnh
+Lệnh sau sẽ đặt AFK ở toàn bộ server mà bot có mặt với lý do `tui đang bận, quay trở lại sau nha`
+
+<Code code="/afk reason:tui đang bận, quay trở lại sau nha" title="command" mark={highlights} />
+
+Lệnh sau chỉ đặt AFK ở server hiện tại, bot trả lời riêng cho bạn
+
+<Code code="/afk reason:đi ngủ global:False silent:True" title="command" mark={highlights} />
+
+---
+
+## Dùng bằng prefix
+Ngoài slash command, bạn cũng có thể dùng lệnh bằng prefix của server, ví dụ `<prefix>afk đang học bài`. Cách này luôn AFK ở **toàn bộ server**, phần chữ sau `afk` là lý do (nếu bỏ trống sẽ là "AFK"). Prefix có cooldown 1 lần mỗi 10 giây.

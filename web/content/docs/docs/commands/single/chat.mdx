@@ -1,20 +1,44 @@
 ---
 title: "/ai"
-description: "nemuri - Chat với Trí tuệ nhân tạo!"
+description: "Nemuri - Chat với Trí tuệ nhân tạo!"
 sidebar:
   label: "/ai"
   order: 6
 ---
 
+import { Code } from '@astrojs/starlight/components';
+export const highlights = ['message:'];
+
 ## Mô tả
-Lệnh này giúp bạn chat với AI (Trí tuệ nhân tạo) với tin nhắn của bạn.
+Lệnh này giúp bạn chat với AI (Trí tuệ nhân tạo) với tin nhắn của bạn. Bot sẽ gửi lại tin nhắn của bạn kèm câu trả lời của AI ngay bên dưới.
+
+:::note[Note]
+- Mỗi lần dùng lệnh là một cuộc trò chuyện **mới**, AI không nhớ những tin nhắn bạn đã hỏi trước đó. Nếu muốn hỏi tiếp một chủ đề, hãy nhắc lại ngữ cảnh trong tin nhắn mới.
+- `message` phải dài từ 2 đến 400 ký tự.
+- Nếu tin nhắn của bạn chứa nội dung bạo lực hoặc xúc phạm, AI có thể từ chối trả lời, lúc đó bot sẽ báo yêu cầu đã bị hủy. Hãy đổi cách hỏi.
+:::
 
 ## Tham số lệnh (Parameters)
 _Bắt buộc_:
  - `message`: Tin nhắn của bạn
+
 ## Ví dụ sử dụng lệnh
 
-import { Code } from '@astrojs/starlight/components';
-export const highlights = ['message:'];
-
 <Code code="/ai message:bạn có thể giới thiệu về bản thân không?" title="command" mark={highlights} />
+
+---
+
+## Câu trả lời dài
+Khi câu trả lời của AI dài hơn một tin nhắn Discord, bot sẽ chia ra thành nhiều trang và hiện các nút điều hướng bên dưới:
+
+ - `⬅️ Trước`: Quay lại trang trước
+ - `➡️ Sau`: Sang trang tiếp theo
+ - `🛑 Dừng`: Khóa các nút, giữ nguyên trang đang xem
+
+Chỉ **bạn** (user lệnh) mới bấm được các nút này, các nút sẽ bị khóa nếu bạn không thao tác gì trong 2 phút. Các link trong câu trả lời được bot bọc lại để không hiện bản xem trước (embed) làm rối tin nhắn, và mọi mention trong câu trả lời đều không ping ai.
+
+---
+
+## Giới hạn sử dụng
+ - Cooldown: **1 lần** mỗi 10 giây
+ - Lệnh dùng được cả trong server, DM và khi bạn cài bot vào tài khoản cá nhân (user install)

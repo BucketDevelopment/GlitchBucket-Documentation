@@ -1,6 +1,6 @@
 ---
 title: "💶 Ghi Donate"
-description: "nemuri - Tự động ghi & nhận donate!"
+description: "Nemuri - Tự động ghi & nhận donate!"
 sidebar:
   label: "💶 Ghi Donate"
   order: 10
@@ -26,20 +26,33 @@ Chúng tôi mang đến tính năng này hoàn toàn miễn phí, để giúp b�
  - Tự động trao phần thưởng khi đạt một mốc donate nhất định
  - Ghi lại thông tin donate, cũng như có bảng xếp hạng, v.v.
 
+:::note[Bot nào được nhận diện?]
+Việc ghi donate **hoàn toàn tự động** hiện chỉ hoạt động với tiền **cowoncy của [OwOBot](https://owobot.com/)**. Khi có người `owo give` cowoncy cho người nhận trong một kênh nhận ủng hộ, bot sẽ đọc tin nhắn xác nhận của OwO (chỉ tin nhắn mới, tính từ sau khi bot khởi động) và ghi lại khoản donate. Mỗi tin nhắn xác nhận chỉ được ghi 1 lần.
+
+Khi ghi được, bot sẽ thả reaction ✅ vào tin nhắn của OwO để báo đã nhận, nên bot cần quyền `Add Reactions` và `Read Message History` trong kênh đó. Với các loại tiền tệ khác, bạn dùng [`/donation add`](#donation-add---thêm-số-tiền-ủng-hộ) để ghi bằng tay.
+:::
+
+:::note[Quyền dùng lệnh]
+- `/donation enable`, `/donation disable` cần quyền `Manage Server`
+- `/donation reward add`, `/donation reward remove` cần quyền `Manage Roles` và `Manage Channels`
+- Các lệnh cài đặt còn lại (`threshold`, `message`, `receiverole`, `receiver`, `announcement`, `channel`, `add`, `subtract`) cần quyền `Manage Channels`
+- `/donation leaderboard`, `serverstats`, `userstats`, `configuration` thì ai cũng dùng được
+:::
+
 ## Các lệnh hiển thị thông tin
 ---
 
 ### `/donation leaderboard` - Bảng xếp hạng ủng hộ
-Lệnh này sẽ gửi cho bạn bảng xếp hạng ủng hộ
+Lệnh này sẽ gửi cho bạn bảng xếp hạng ủng hộ, chia thành nhiều trang nếu có nhiều người. Lệnh có cooldown 60 giây mỗi kênh.
 
 <h4>Tham số lệnh (Parameters)</h4>
 
 _Không bắt buộc:_
  - `range`: Chỉ định phạm vi cho truy vấn (`Từ trước tới nay`, `24 giờ qua`, `7 ngày qua`, `30 ngày qua`, `1 năm qua`, `Năm nay`, `Tháng này`, `Tuần này`)
- - `limit`: Số người trong bảng (5 - 20), _mặc định: 10_
+ - `limit`: Số người hiển thị trên **mỗi trang** (5 - 20), _mặc định: 10_
 
 <h4>Ví dụ sử dụng lệnh</h4>
-Lệnh này sẽ xem top 20 người donate nhiều nhất trong tháng này
+Lệnh này sẽ xem bảng xếp hạng donate trong tháng này, mỗi trang 20 người
 <Code code="/donation leaderboard range:Tháng này limit:20" title="command" mark={highlights} />
 ---
 
@@ -56,7 +69,7 @@ _Không có tham số_
 ---
 
 ### `/donation userstats` - Kiểm tra thông tin ủng hộ
-Lệnh này sẽ kiểm tra thông tin ủng hộ của một người dùng
+Lệnh này sẽ kiểm tra thông tin ủng hộ của một user: tổng số điểm, thứ hạng trong server, và lịch sử các lần ủng hộ (mỗi trang 7 lần, có ghi chú các lần được cộng/trừ bằng tay).
 
 <h4>Tham số lệnh (Parameters)</h4>
 
@@ -83,7 +96,9 @@ _Không có tham số_
 ---
 
 ### `/donation enable` - Thiết lập bản ghi ủng hộ cho máy chủ
-Lệnh này sẽ bắt đầu thiết lập bản ghi ủng hộ cho máy chủ
+Lệnh này sẽ bắt đầu thiết lập bản ghi ủng hộ cho server. Bạn cần quyền `Manage Server`.
+
+Kênh bạn đang gõ lệnh sẽ là **kênh thông báo ủng hộ** mặc định (đổi bằng `/donation announcement`). Nếu server đã từng thiết lập mà đang tắt, lệnh này sẽ bật lại và thêm người nhận/kênh mới vào danh sách cũ, còn nếu đang bật rồi thì bot sẽ báo là đã bật.
 
 <h4>Tham số lệnh (Parameters)</h4>
 
@@ -100,11 +115,13 @@ Lệnh này sẽ bắt đầu thiết lập bản ghi ủng hộ cho máy chủ,
 ### `/donation reward add` - Thêm phần thưởng ủng hộ
 Lệnh này sẽ đặt phần thưởng (role) sau khi ủng hộ một số điểm nhất định. Số phần thưởng tối đa tùy theo [gói của server](/premium/plans).
 
+Role phần thưởng không được có quyền hạn nâng cao (như `Administrator`, `Manage Server`, ...), và phải nằm dưới role cao nhất của cả bạn lẫn bot. Nếu số điểm của một người bị trừ xuống dưới ngưỡng, bot sẽ gỡ role phần thưởng đó khỏi họ.
+
 <h4>Tham số lệnh (Parameters)</h4>
 
 _Bắt buộc:_
  - `role`: Chọn vai trò (đóng vai như phần thưởng)
- - `threshold`: Chỉ định ngưỡng, bot thêm phần thưởng cho người dùng, nếu số tiền ủng hộ lớn hơn ngưỡng này
+ - `threshold`: Chỉ định ngưỡng (từ 1 trở lên), bot thêm phần thưởng cho user khi tổng số tiền ủng hộ đạt tới ngưỡng này
 
 <h4>Ví dụ sử dụng lệnh</h4>
 Lệnh này sẽ thêm vai trò `@donator` khi người dùng đạt được 100.000 điểm ủng hộ
@@ -112,6 +129,7 @@ Lệnh này sẽ thêm vai trò `@donator` khi người dùng đạt được 10
 ---
 
 ### `/donation reward remove` - Xóa phần thưởng ủng hộ
+Chọn role phần thưởng từ danh sách gợi ý. Bot sẽ chỉ xóa phần thưởng khỏi cài đặt, role vẫn giữ nguyên với những người đã nhận.
 
 <h4>Tham số lệnh (Parameters)</h4>
 
@@ -122,15 +140,15 @@ _Bắt buộc:_
 ---
 
 ### `/donation threshold` - Ngưỡng thông báo ủng hộ
-Lệnh này sẽ chỉnh sửa ngưỡng thông báo ủng hộ. Khi một người dùng donate nhiều hơn số lượng được cài đặt ở đây, bot sẽ tự động thông báo tới kênh nhất định.
+Lệnh này sẽ chỉnh sửa ngưỡng thông báo ủng hộ. Khi một lần donate có số lượng từ ngưỡng này trở lên, bot sẽ tự động thông báo tới kênh thông báo. Ngưỡng tính theo **từng lần donate**, không phải tổng số điểm của người đó.
 
 <h4>Tham số lệnh (Parameters)</h4>
 
 _Bắt buộc:_
- - `threshold`: Chỉ định ngưỡng, nếu số tiền ủng hộ lớn hơn ngưỡng này, chúng tôi sẽ thông báo
+ - `threshold`: Chỉ định ngưỡng (1 - 1.000.000.000), một lần donate từ ngưỡng này trở lên sẽ được thông báo
 
 <h4>Ví dụ sử dụng lệnh</h4>
-Lệnh này sẽ chỉnh sửa ngưỡng thông báo ủng hộ trên 100.000 đơn vị donate
+Lệnh này sẽ chỉnh sửa ngưỡng thông báo ủng hộ từ 100.000 đơn vị donate trở lên
 <Code code="/donation threshold threshold:100000" title="command" mark={highlights} />
 ---
 
@@ -142,11 +160,17 @@ Bạn có thể kết hợp với [BucketScript Functions](/bucketscript/functio
 Placeholder bổ sung bạn có thể sử dụng: 
 
 - `{amount}`: Hiển thị số tiền donate
+- `{donator}` hoặc `{donator_mention}`: Mention người donate
+- `{donator_displayname}`: Tên hiển thị của người donate
+- `{donator_name}`: Tên tài khoản của người donate
+- `{donator_id}`: ID của người donate
+
+Nếu bạn chưa đặt tin nhắn, bot sẽ dùng tin nhắn mặc định: `{user} đã ủng hộ cho **{server_name}** bằng __Tiền OwOBot__ và nhận được **{amount}** điểm ủng hộ!`
 
 <h4>Tham số lệnh (Parameters)</h4>
 
 _Bắt buộc:_
- - `message`: Tin nhắn hiển thị khi có donate mới. 
+ - `message`: Tin nhắn hiển thị khi có donate mới (1 - 1024 ký tự)
 
 <h4>Ví dụ sử dụng lệnh</h4>
 Lệnh này sẽ chỉnh tin nhắn ủng hộ thành `Cảm ơn bạn {user} đã ủng hộ cho {server_name} {amount}!`, và react thêm emoji 😋 vào tin nhắn cảm ơn 
@@ -154,7 +178,7 @@ Lệnh này sẽ chỉnh tin nhắn ủng hộ thành `Cảm ơn bạn {user} đ
 ---
 
 ### `/donation receiverole` - Đặt vai trò cho người nhận
-Lệnh này sẽ đặt vai trò cho người nhận. Có nghĩa rằng, nếu bạn gửi tiền tệ của bot khác cho người có vai trò (role) này, thì bot sẽ công nhận đó là khoản donate.
+Lệnh này sẽ đặt vai trò cho người nhận. Có nghĩa rằng, nếu bạn gửi tiền tệ của bot khác cho người có vai trò (role) này, thì bot sẽ công nhận đó là khoản donate. Server chỉ có tối đa 1 role nhận, đặt role mới sẽ thay role cũ.
 
 <h4>Tham số lệnh (Parameters)</h4>
 
@@ -162,7 +186,7 @@ _Bắt buộc:_
  - `role`: Chọn vai trò
 
 _Không bắt buộc:_
- - `delete`: Có đóng vai trò lệnh này như để xóa role nhận này hay không. _Mặc định: không_
+ - `delete`: Bật để xóa role nhận này khỏi cài đặt. _Mặc định: không_
 
 <h4>Ví dụ sử dụng lệnh</h4>
 Lệnh này sẽ đặt role `@Staff` trở thành role có thể được nhận donate.
@@ -183,6 +207,7 @@ Lệnh này sẽ **thêm** người dùng `@tudubucket` là người nhận ủn
 ---
 
 ### `/donation receiver remove` - Xóa người nhận
+Chọn người nhận từ danh sách gợi ý.
 
 <h4>Tham số lệnh (Parameters)</h4>
 
@@ -195,7 +220,7 @@ Lệnh này sẽ **xóa** người dùng `@tudubucket` khỏi danh sách ngườ
 ---
 
 ### `/donation announcement` - Đặt kênh thông báo ủng hộ
-Lệnh này sẽ đặt kênh thông báo ủng hộ khi có ủng hộ tới.
+Lệnh này sẽ đặt kênh thông báo ủng hộ khi có ủng hộ tới. Mặc định, đây là kênh bạn gõ `/donation enable`. Nếu kênh đó bị xóa, bot sẽ thông báo ngay tại kênh vừa có donate.
 
 <h4>Tham số lệnh (Parameters)</h4>
 
@@ -222,6 +247,7 @@ Lệnh này sẽ thêm kênh `#general` làm kênh nhận ủng hộ
 ---
 
 ### `/donation channel remove` - Xóa kênh nhận ủng hộ
+Chọn kênh từ danh sách gợi ý.
 
 <h4>Tham số lệnh (Parameters)</h4>
 
@@ -232,18 +258,18 @@ _Bắt buộc:_
 ---
 
 ### `/donation add` - Thêm số tiền ủng hộ
-Lệnh này sẽ thêm số tiền ủng hộ vào số dư của người dùng
+Lệnh này sẽ thêm số tiền ủng hộ vào số dư của user, dùng cho các khoản donate bằng cách khác ngoài OwO. Bot vẫn cập nhật phần thưởng và thông báo như khi donate tự động. Cooldown 4 giây.
 
 <h4>Tham số lệnh (Parameters)</h4>
 
 _Bắt buộc:_
  - `user`: Chọn người dùng
- - `amount`: Hãy ghi số lượng
+ - `amount`: Hãy ghi số lượng (1 - 50.000.000)
 
 _Không bắt buộc:_
  - `announce`: Có nên thông báo về việc này hay không, _mặc định: có_
- - `reason`: Hãy nhập lý do cho hành động này, _mặc định: không có_
- - `silent`: Cho biết lệnh này có nên được thực hiện ở chế độ im lặng hay không, _mặc định: không_
+ - `reason`: Hãy nhập lý do cho hành động này (tối đa 128 ký tự), _mặc định: không có_
+ - `silent`: Cho biết lệnh này có nên được thực hiện ở chế độ im lặng hay không (chỉ mình bạn thấy câu trả lời), _mặc định: không_
 
 <h4>Ví dụ sử dụng lệnh</h4>
 Lệnh này sẽ thêm 50.000 điểm cho `@tudubucket`, với lí do `thích thì cho`
@@ -251,17 +277,17 @@ Lệnh này sẽ thêm 50.000 điểm cho `@tudubucket`, với lí do `thích th
 ---
 
 ### `/donation subtract` - Trừ số dư ủng hộ
-Lênh này sẽ trừ số tiền ủng hộ khỏi số dư của người dùng
+Lênh này sẽ trừ số tiền ủng hộ khỏi số dư của user. Bot sẽ báo lỗi nếu người đó chưa ủng hộ lần nào, hoặc số tiền trừ lớn hơn tổng số đã ủng hộ. Role phần thưởng nào người đó không còn đủ điểm sẽ bị gỡ. Cooldown 4 giây.
 
 <h4>Tham số lệnh (Parameters)</h4>
 
 _Bắt buộc:_
  - `user`: Chọn người dùng
- - `amount`: Hãy ghi số lượng
+ - `amount`: Hãy ghi số lượng (1 - 50.000.000)
 
 _Không bắt buộc:_
- - `reason`: Hãy nhập lý do cho hành động này
- - `silent`: Cho biết lệnh này có nên được thực hiện ở chế độ im lặng hay không
+ - `reason`: Hãy nhập lý do cho hành động này (tối đa 128 ký tự)
+ - `silent`: Cho biết lệnh này có nên được thực hiện ở chế độ im lặng hay không (chỉ mình bạn thấy câu trả lời)
 
 <h4>Ví dụ sử dụng lệnh</h4>
 Lệnh này sẽ trừ 100.000 điểm của `@tudubucket`, với lí do `láo`
@@ -275,6 +301,10 @@ Lệnh này sẽ vô hiệu hóa bản ghi ủng hộ cho máy chủ này
 
 _Không bắt buộc:_
  - `delete`: Xóa dữ liệu ủng hộ của máy chủ, _mặc định: không_
+
+:::caution[Chú ý]
+Khi bật `delete`, bot chỉ **xóa toàn bộ dữ liệu ủng hộ** (các khoản donate và tổng điểm của mọi người) mà **không** tắt tính năng. Dữ liệu xóa rồi không khôi phục lại được. Muốn tắt tính năng thì chạy lệnh mà không bật `delete`.
+:::
 
 <h4>Ví dụ sử dụng lệnh</h4>
 Lệnh này sẽ tắt tính năng donate, nhưng không xóa dữ liệu

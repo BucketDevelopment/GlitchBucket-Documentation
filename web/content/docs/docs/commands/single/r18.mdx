@@ -1,21 +1,30 @@
 ---
 title: "/r18"
-description: "nemuri - Tìm kiếm Art R18 trên https://pixiv.net"
+description: "Nemuri - Tìm kiếm Art R18 trên https://pixiv.net"
 sidebar:
   label: "/r18"
   order: 4
 ---
 
+import { Code } from '@astrojs/starlight/components';
+export const highlights = ['leaderboard:', 'archived:'];
+
 ## Mô tả
-Lệnh này giúp bạn tìm kiếm Art R18 trên https://pixiv.net một cách nhanh chóng với chất lượng được đảm bảo ở mức cao.
+Lệnh này giúp bạn tìm kiếm Art R18 trên https://pixiv.net một cách nhanh chóng với chất lượng được đảm bảo ở mức cao. Bot sẽ chọn ngẫu nhiên một bức ảnh trong bảng xếp hạng, gửi kèm tên tác giả, link bài đăng gốc và hai nút để [lưu vào bộ sưu tập](/commands/single/artwork#lưu-ảnh-vào-bộ-sưu-tập) hoặc [báo cáo](/commands/single/artwork#báo-cáo-ảnh).
+
+:::caution[Chú ý]
+Lệnh này chỉ dùng được trong **kênh NSFW** (kênh chat văn bản đã bật Age-Restricted Channel). Ở các kênh khác, bot sẽ báo lệnh chỉ dùng được trong kênh NSFW.
+:::
 
 :::note[Note]
-Lệnh này không hỗ trợ tìm kiếm theo tag. Để tìm kiếm ảnh theo tag bạn có thể sử dụng lệnh [`/illustration`](/commands/single/illustration).
+Lệnh này không hỗ trợ tìm kiếm theo tag. Để tìm kiếm ảnh theo tag bạn có thể sử dụng lệnh [`/illustration`](/commands/single/illustration) với `nsfw:True`, hoặc [`/r34`](/commands/single/r34).
+
+Nếu bài đăng gốc có nhiều ảnh, bot chỉ gửi ngẫu nhiên một ảnh trong đó. Hãy bấm vào link bài đăng gốc để xem đủ các ảnh còn lại.
 :::
 
 ## Tham số lệnh (Parameters)
 _Bắt buộc_:
- - `leaderboard`: Chọn hình ảnh hàng đầu của phạm vi ngày cụ thể
+ - `leaderboard`: Chọn hình ảnh hàng đầu của phạm vi ngày cụ thể. Có 2 lựa chọn: `Hàng ngày` và `Hàng tuần` (hiển thị `Daily`, `Weekly` nếu Discord của bạn đang để tiếng Anh)
 
 _Không bắt buộc_:
  - `archived`: Có chọn hình ảnh lưu trữ ngẫu nhiên không còn trong bảng xếp hạng hay không, _mặc định: không_
@@ -23,7 +32,17 @@ _Không bắt buộc_:
 ## Ví dụ sử dụng lệnh
 Lệnh sau sẽ tìm ảnh ngẫu nhiên được xếp hạng cao trong ngày
 
-import { Code } from '@astrojs/starlight/components';
-export const highlights = ['leaderboard:'];
+<Code code="/r18 leaderboard:Hàng ngày" title="command" mark={highlights} />
 
-<Code code="/r18 leaderboard:Daily" title="command" mark={highlights} />
+---
+
+## Lưu ảnh và báo cáo
+Giống như [`/artwork`](/commands/single/artwork), bên dưới mỗi ảnh có nút `💖 Lưu vào Bộ sưu tập!` để lưu ảnh vào [`/collections`](/commands/single/collections), và nút `⚠️ Báo cáo nội dung` để báo cáo ảnh với đội kiểm duyệt. Cách báo cáo được hướng dẫn chi tiết ở [Báo cáo ảnh](/commands/single/artwork#báo-cáo-ảnh).
+
+Ảnh NSFW đã lưu trong bộ sưu tập chỉ hiển thị khi bạn xem ở kênh NSFW.
+
+---
+
+## Giới hạn sử dụng
+ - Cooldown: **3 lần** mỗi 12 giây
+ - Lệnh chỉ chạy ở kênh NSFW của server, không dùng được trong DM

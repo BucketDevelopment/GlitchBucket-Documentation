@@ -1,6 +1,6 @@
 ---
 title: "🔰 Sticky Message"
-description: "nemuri - Đặt một thông báo nhúng cố định"
+description: "Nemuri - Đặt một thông báo nhúng cố định"
 sidebar:
   label: "🔰 Sticky Message"
   order: 70
@@ -23,18 +23,28 @@ Tuy nhiên, bạn không đơn thuần chỉ muốn chúng ghim trên chat. Có 
  - Tin nhắn được ghim **chỉ hiển thị khi chat đã không còn ai chat**. _Ví dụ:_ tin nhắn được ghim sẽ hiển thị khi chat ngừng hoạt động trong một thời gian, có thể là 15 giây
  - Tin nhắn được ghim **chỉ hiển thị khi mọi người đã chat được một lượng tin nhắn**. _Ví dụ:_ tin nhắn được ghim sẽ hiển thị khi mọi người trong chat đã gửi được 50 tin nhắn, sau mỗi 50 tin nhắn, bot sẽ gửi lên một tin nhắn khác (và xóa tin nhắn cũ)
  - Tin nhắn được ghim **là một [Webhook](https://support.discord.com/hc/vi/articles/228383668-Gi%E1%BB%9Bi-thi%E1%BB%87u-v%E1%BB%81-Webhook) có Avatar và tên theo ý muốn của bạn**. _Ví dụ:_ tin nhắn được ghim sẽ có tên là **Nhắc nhở**, với một avatar được tùy chỉnh bởi bạn.
- - Tin nhắn được ghim **là một Embed**, giúp hiển thị thông tin một cách trực quan hơn (Bạn cần tạo embed bằng [BucketScript](/commands/group/bucketscript/)).
+ - Tin nhắn được ghim **là một Embed**, giúp hiển thị thông tin một cách trực quan hơn (Bạn cần tạo embed bằng [BucketScript](/bucketscript/embed)).
 
 Bạn không thể trả tiền cho những bot premium cho những tính năng trên, nhưng bạn cũng không muốn tin nhắn đó lặp lại quá nhiều, và bạn cũng muốn tin nhắn cố định kia có tên của riêng mình.
 
 <h4>Giải pháp</h4>
 Khối lệnh dưới đây sẽ giúp bạn cài đặt một tin nhắn cố định với đầy đủ các tính năng đã được liệt kê bên trên.
 
+:::note[Quyền cần có]
+Tất cả lệnh `/stickie` cần bạn có quyền `Manage Channels` và `Manage Messages` (trong kênh đó). Riêng `/stickie webhook` cần thêm quyền `Manage Webhooks`. Bot cần quyền `View Channel`, `Send Messages` và `Embed Links` trong kênh có tin nhắn cố định.
+:::
+
+:::caution[Giới hạn]
+- Số tin nhắn cố định tối đa của server tùy theo [gói của server](/premium/plans). Khi đã đạt giới hạn, bạn xóa bớt một tin nhắn cố định rồi mới tạo thêm kênh mới được.
+- Để tránh làm phiền chat, bot luôn chờ ít nhất **2 giây** giữa các lần gửi tin nhắn cố định, và số giây này tăng lên theo số tin nhắn cố định của server (server có 10 tin nhắn cố định thì chờ ít nhất 10 giây).
+- Khi bot gửi tin nhắn cố định mới, tin nhắn cũ sẽ được xóa. Xóa kênh thì tin nhắn cố định của kênh đó cũng tự bị xóa.
+:::
+
 
 ---
 
 ## `/stickie configuration` - Xem cài đặt
-Xem cấu hình Tin nhắn cố định hiện tại của một kênh
+Xem cấu hình Tin nhắn cố định hiện tại của một kênh (chế độ, độ trễ, ngưỡng tin nhắn và nội dung gốc)
 
 <h4>Tham số lệnh (Parameters)</h4>
 
@@ -49,7 +59,9 @@ Lệnh này sẽ hiển thị cấu hình Tin nhắn cố định hiện tại c
 ---
 
 ## `/stickie message` - Đặt Tin nhắn cố định
-Lệnh này sẽ đặt một Tin nhắn cố định cho một kênh. Khi bạn sử dụng lệnh một khung lệnh sẽ xuất hiện và bạn sẽ nhập vào khung lệnh đó
+Lệnh này sẽ đặt một Tin nhắn cố định cho một kênh. Khi bạn sử dụng lệnh, hộp thoại **Message Content** sẽ xuất hiện để bạn nhập nội dung (tối đa 1950 ký tự). Nội dung hỗ trợ [BucketScript](/bucketscript/functions), bạn có thể dùng để thêm embed, button, ...
+
+Nếu kênh đó đã có tin nhắn cố định, lệnh chỉ cập nhật lại nội dung, các cài đặt khác giữ nguyên. Với kênh mới, tin nhắn cố định sẽ dùng chế độ `MessageThreshold` với ngưỡng 1 tin nhắn (nghĩa là bot gửi lại sau mỗi tin nhắn của member), bạn có thể chỉnh lại bằng `/stickie mode`, `/stickie msgthreshold` và `/stickie delay`.
 
 <h4>Tham số lệnh (Parameters)</h4>
 
@@ -65,8 +77,8 @@ Lệnh này sẽ tạo một Tin nhắn cố định tại kênh `#general`
 
 ## `/stickie mode` - Chỉnh sửa StickMode cho Tin nhắn cố định
 Chỉnh sửa cách Tin nhắn cố định hoạt động. Bạn có thể chọn 1 trong 2 cách: 
- - `ChatInactive`: Tin nhắn cố định sẽ hiển thị **sau một thời gian chat không còn hoạt động**
- - `MessageThreshold`: Tin nhắn cố định sẽ hiển thị **sau một lượng tin nhắn nhất định**
+ - `ChatInactive` (trong lệnh hiển thị là **Thời gian trì hoãn trò chuyện không hoạt động**): Tin nhắn cố định sẽ hiển thị **sau một thời gian chat không còn hoạt động**
+ - `MessageThreshold` (trong lệnh hiển thị là **Ngưỡng tin nhắn**): Tin nhắn cố định sẽ hiển thị **sau một lượng tin nhắn nhất định**
 
 <h4>Tham số lệnh (Parameters)</h4>
 
@@ -84,6 +96,8 @@ Lệnh này sẽ chỉnh mode tin nhắn cố định của kênh `#general` th�
 ## `/stickie webhook` - Đặt webhook tùy chỉnh
 Lệnh này sẽ đặt webhook tùy chỉnh cho Tin nhắn cố định. Tính năng này dành cho server có [plan Plus trở lên](/premium/plans), những tin nhắn cố định đã bật webhook từ trước vẫn chạy bình thường.
 
+Bot sẽ tạo một webhook tên **GlitchBucket Stickie Webhook Message** trong kênh đó (kênh cần còn chỗ cho webhook, Discord giới hạn 15 webhook mỗi kênh). Sau đó bạn vào **Cài đặt kênh > Tích hợp > Webhook** để đổi tên và avatar của webhook. Nếu webhook bị xóa hoặc gửi lỗi, bot sẽ tự gửi tin nhắn cố định bằng chính bot.
+
 <h4>Tham số lệnh (Parameters)</h4>
 
 _Bắt buộc:_
@@ -97,7 +111,7 @@ Lệnh này sẽ cho tin nhắn cố định tại lênh `#general` thành Webho
 ---
 
 ## `/stickie delay` - Đặt độ trễ
-Lệnh này sẽ đặt độ trễ cho Tin nhắn cố định. Tin nhắn cố định sẽ xuất hiện trong chat sau khi chat không hoạt động trong `delay` giây
+Lệnh này sẽ đặt độ trễ cho Tin nhắn cố định. Tin nhắn cố định sẽ xuất hiện trong chat sau khi chat không hoạt động trong `delay` giây (nhưng không ngắn hơn khoảng chờ tối thiểu giữa các lần gửi ở phần giới hạn bên trên)
 :::note[Note]
 Bạn cần chỉnh chế độ của tin nhắn cố định thành [`ChatInactive`](/commands/group/stickie/#stickie-mode---chỉnh-sửa-stickmode-cho-tin-nhắn-cố-định) để sử dụng lệnh này.
 :::
@@ -106,7 +120,7 @@ Bạn cần chỉnh chế độ của tin nhắn cố định thành [`ChatInact
 
 _Bắt buộc:_
  - `channel`: Chọn một kênh để chỉ định Cấu hình tin nhắn cố định
- - `delay`: Phạm vi từ 1 - 15 giây
+ - `delay`: Phạm vi từ 0 - 86400 giây (tối đa 24 giờ)
 
 <h4>Ví dụ sử dụng lệnh</h4>
 Lệnh này sẽ chỉnh delay tin nhắn cố định của kênh `#general` xuống _8 giây_ (Sau 8 giây không ai chat thì tin nhắn sẽ được hiển thị)
@@ -135,12 +149,12 @@ Lệnh này sẽ chỉnh ngưỡng tin nhắn để gọi tin nhắn cố địn
 ---
 
 ## `/stickie remove` - Xóa Tin nhắn cố định
-Lệnh này sẽ xóa một Tin nhắn cố định đã tồn tại tại một kênh 
+Lệnh này sẽ xóa một Tin nhắn cố định đã tồn tại tại một kênh. Danh sách gợi ý của `channel` hiển thị cả những kênh đã bị xóa mà vẫn còn tin nhắn cố định, bạn có thể chọn để dọn chúng đi.
 
 <h4>Tham số lệnh (Parameters)</h4>
 
 _Bắt buộc:_
- - `channel`: Chọn một kênh để xóa Tin nhắn cố định
+ - `channel`: Chọn một kênh có Tin nhắn cố định để xóa
 
 <h4>Ví dụ sử dụng lệnh</h4>
 Lệnh này sẽ xóa tin nhắn cố định tại kênh `#general`
