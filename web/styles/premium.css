@@ -28,6 +28,8 @@
 .p-amount span{color:var(--mute);font-weight:600}
 .p-alt{margin-top:6px;color:var(--mute);font-size:14px}
 .p-alt strong{color:var(--ink);font-weight:650}
+.p-was{display:inline-flex;align-items:center;gap:6px;color:var(--mute);font-size:14px;white-space:nowrap}
+.p-was b{padding:3px 7px;border-radius:999px;background:#fba71b;color:#1b1d33;font-size:12px;font-weight:700;line-height:1}
 .p-points{display:grid;gap:10px;align-content:start;flex:1;margin-bottom:26px}
 .p-points li{display:flex;align-items:flex-start;gap:10px;font-size:15px;line-height:1.5}
 .p-points svg{flex:none;width:16px;height:16px;margin-top:3px;color:#0c8f5e}

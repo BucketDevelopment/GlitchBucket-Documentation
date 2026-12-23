@@ -3,6 +3,8 @@
 // Docs: https://github.com/discord/discord-api-docs/blob/main/developers/link-previews/component-embeds.mdx
 // Giới hạn 3.000 byte (tính cả escape <…) và 40 component; ảnh phải là URL tuyệt đối http(s).
 
+import { listPrice, money, salePercent, salePrice } from './premium.mjs';
+
 export const SITE = 'https://bot.tudubucket.dev';
 export const DASHBOARD = `${SITE}/dashboard`;
 export const EMBED_IMAGE = `${SITE}/landing/embed-banner.png`;
@@ -38,12 +40,15 @@ export const homeEmbed = componentEmbed({
     ],
 });
 
+const planPrice = (plan, term, locale) =>
+    (salePercent(plan, term, locale) ? `~~${money(listPrice(plan, term, locale), locale)}~~ ` : '') + money(salePrice(plan, term, locale), locale);
+
 export const premiumEmbed = componentEmbed({
     heading: 'Quản lí server ở một mức độ cao hơn',
     description: 'Nâng giới hạn Autoresponder, Embed, Ticket, Giveaway và nhiều tính năng khác cho server của bạn.',
     sections: [
-        section('**Plus** · 36.000đ/tháng\n-# hoặc vĩnh viễn với 250.000đ', link('Mua Plus', DASHBOARD)),
-        section('**Extended** · 59.000đ/tháng\n-# hoặc vĩnh viễn với 500.000đ', link('Mua Extended', DASHBOARD)),
+        section(`**Plus** · ${planPrice('plus', 'month', 'vi')}/tháng\n-# hoặc vĩnh viễn với ${planPrice('plus', 'lifetime', 'vi')}`, link('Mua Plus', DASHBOARD)),
+        section(`**Extended** · ${planPrice('extended', 'month', 'vi')}/tháng\n-# hoặc vĩnh viễn với ${planPrice('extended', 'lifetime', 'vi')}`, link('Mua Extended', DASHBOARD)),
     ],
 });
 
@@ -51,7 +56,7 @@ export const premiumEmbedEn = componentEmbed({
     heading: 'Manage your server at a higher level',
     description: 'Raise the limits of Autoresponder, Embed, Ticket, Giveaway and more for your server.',
     sections: [
-        section('**Plus** · €2.99/month\n-# or lifetime for €21.99', link('Get Plus', DASHBOARD)),
-        section('**Extended** · €4.99/month\n-# or lifetime for €43.99', link('Get Extended', DASHBOARD)),
+        section(`**Plus** · ${planPrice('plus', 'month', 'en')}/month\n-# or lifetime for ${planPrice('plus', 'lifetime', 'en')}`, link('Get Plus', DASHBOARD)),
+        section(`**Extended** · ${planPrice('extended', 'month', 'en')}/month\n-# or lifetime for ${planPrice('extended', 'lifetime', 'en')}`, link('Get Extended', DASHBOARD)),
     ],
 });

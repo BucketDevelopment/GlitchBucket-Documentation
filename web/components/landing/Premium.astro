@@ -3,6 +3,7 @@ import '../../styles/premium.css';
 import Page from './Page.astro';
 import { premiumEmbed, premiumEmbedEn } from '../../data/embed.mjs';
 import { BRAND } from '../../data/brand.mjs';
+import { listPrice, money, salePercent, salePrice } from '../../data/premium.mjs';
 
 interface Props { locale: 'vi' | 'en' }
 const { locale } = Astro.props;
@@ -62,6 +63,7 @@ const no = t('Không', 'No');
 const term = t('Theo tháng/Lifetime', 'Monthly/Lifetime');
 const extras = [
     [t('Sticky Message gửi bằng webhook', 'Sticky Message sent via webhook'), no, yes, yes],
+    [t('Name style của bot', 'Bot name style'), yes, yes, yes],
     [t('Ảnh đại diện và banner bot tùy chỉnh', 'Custom bot avatar and banner'), no, yes, yes],
     [t('Thời hạn', 'Duration'), t('Vĩnh viễn', 'Forever'), term, term],
 ];
@@ -69,24 +71,22 @@ const custom = t('Tùy chỉnh', 'Custom');
 
 const numberLocale = locale === 'vi' ? 'vi-VN' : 'en-US';
 const fmt = (n: number) => (n === UNLIMITED ? '∞' : n.toLocaleString(numberLocale));
-// bản tiếng Anh bán giá ngoại tệ: khoảng 2.5 lần giá VN, quy ra euro (1 EUR ≈ 28.200đ ngày 19/11/2026) rồi làm tròn về .99
-const EUR = { 36000: 2.99, 250000: 21.99, 59000: 4.99, 500000: 43.99 } as Record<number, number>;
-const price = (vnd: number) => (locale === 'vi' ? vnd : EUR[vnd]);
 const currency = locale === 'vi' ? 'VND' : 'EUR';
-const money = (vnd: number) => (locale === 'vi' ? `${vnd.toLocaleString('vi-VN')}đ` : `€${EUR[vnd].toFixed(2)}`);
+const price = (plan: string, term: string) => money(salePrice(plan, term, locale), locale);
+const original = (plan: string, term: string) => money(listPrice(plan, term, locale), locale);
+const off = (plan: string, term: string) => salePercent(plan, term, locale);
 
 const plans = [
     {
         id: 'plus',
         name: 'Plus',
         tagline: t('Cho những server community ở mức vừa phải.', 'For mid-sized community servers.'),
-        month: 36000,
-        lifetime: 250000,
+        paid: true,
         featured: true,
         includes: 'Default',
         points: [
             t('Giới hạn cao hơn (x3-x5)', 'Higher limits (x3-x5)'),
-            t('Cho phép custom avatar bot, banner, style tên bot & bio bot', 'Custom bot avatar, banner, name style and bio'),
+            t('Cho phép custom avatar bot, banner & bio bot', 'Custom bot avatar, banner and bio'),
             t('Trả theo tháng hoặc mua lifetime', 'Pay monthly or buy lifetime'),
         ],
     },
@@ -94,8 +94,7 @@ const plans = [
         id: 'extended',
         name: 'Extended',
         tagline: t('Cho server lớn, muốn gần như không phải đếm.', 'For large servers that would rather not count at all.'),
-        month: 59000,
-        lifetime: 500000,
+        paid: true,
         includes: 'Plus',
         points: [
             t('Giới hạn cao nhất (x7-x20)', 'The highest limits (x7-x20)'),
@@ -180,8 +179,8 @@ const plain = (s: string) => s.replace(/\[([^\]]+)\]\(([^)]+)\)/g, '$1');
 
 const title = t(`Bảng giá Premium | ${name}`, `Premium pricing | ${name}`);
 const description = t(
-    `Bảng giá Premium của ${name}: plan Plus từ 36.000đ/tháng, Extended từ 59.000đ/tháng hoặc lifetime, nâng giới hạn Autoresponder, Embed, Ticket, Giveaway cho server Discord của bạn.`,
-    `${name} premium pricing: Plus from €2.99/month, Extended from €4.99/month or lifetime, raising the limits of Autoresponder, Embed, Ticket and Giveaway for your Discord server.`,
+    `Bảng giá Premium của ${name}: plan Plus từ ${price('plus', 'month')}/tháng, Extended từ ${price('extended', 'month')}/tháng hoặc lifetime, nâng giới hạn Autoresponder, Embed, Ticket, Giveaway cho server Discord của bạn.`,
+    `${name} premium pricing: Plus from ${price('plus', 'month')}/month, Extended from ${price('extended', 'month')}/month or lifetime, raising the limits of Autoresponder, Embed, Ticket and Giveaway for your Discord server.`,
 );
 const keywords = `${name} premium, GlitchBucket premium, GlitchBucket bảng giá, GlitchBucket pricing, bot discord premium, discord bot premium, nâng cấp server discord, autoresponder, ticket bot, giveaway bot`;
 const offer = (plan: string, price: number, period: string) => ({
@@ -200,7 +199,7 @@ const schema = [
         description,
         image: 'https://bot.tudubucket.dev/landing/embed-banner.png',
         brand: { '@type': 'Brand', name },
-        offers: plans.flatMap((p) => (p.month ? [offer(p.name, price(p.month), t('1 tháng', '1 month')), offer(p.name, price(p.lifetime!), t('vĩnh viễn', 'lifetime'))] : [])),
+        offers: plans.flatMap((p) => (p.paid ? [offer(p.name, salePrice(p.id, 'month', locale), t('1 tháng', '1 month')), offer(p.name, salePrice(p.id, 'lifetime', locale), t('vĩnh viễn', 'lifetime'))] : [])),
     },
     {
         '@context': 'https://schema.org',
@@ -231,10 +230,11 @@ const plus = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-
                         <h2>{plan.name}</h2>
                         <p class="p-tagline">{plan.tagline}</p>
                         <div class="p-price">
-                            {plan.month ? (
+                            {plan.paid ? (
                                 <>
-                                    <p class="p-amount"><strong class="num">{money(plan.month)}</strong><span>{t('/tháng', '/month')}</span></p>
-                                    <p class="p-alt">{t('hoặc vĩnh viễn với', 'or lifetime for')} <strong>{money(plan.lifetime!)}</strong></p>
+                                    {off(plan.id, 'month') > 0 && <p class="p-was"><s>{original(plan.id, 'month')}</s><b>-{off(plan.id, 'month')}%</b></p>}
+                                    <p class="p-amount"><strong class="num">{price(plan.id, 'month')}</strong><span>{t('/tháng', '/month')}</span></p>
+                                    <p class="p-alt">{t('hoặc vĩnh viễn với', 'or lifetime for')} <strong>{price(plan.id, 'lifetime')}</strong>{off(plan.id, 'lifetime') > 0 && <> <span class="p-was"><s>{original(plan.id, 'lifetime')}</s><b>-{off(plan.id, 'lifetime')}%</b></span></>}</p>
                                 </>
                             ) : (
                                 <>
@@ -247,8 +247,8 @@ const plus = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-
                             <li class="p-includes">{t(`Bao gồm mọi quyền lợi của ${plan.includes}, và`, `Everything in ${plan.includes}, plus`)}</li>
                             {plan.points.map((point) => <li><Fragment set:html={check} />{point}</li>)}
                         </ul>
-                        <a class:list={['btn', plan.featured ? 'btn-main' : 'btn-ghost']} href={plan.month ? links.dashboard : links.support}>
-                            {plan.month ? t('Mua trên Dashboard', 'Buy on the Dashboard') : t('Liên hệ ở server hỗ trợ', 'Contact us on our support server')}<Fragment set:html={arrow} />
+                        <a class:list={['btn', plan.featured ? 'btn-main' : 'btn-ghost']} href={plan.paid ? links.dashboard : links.support}>
+                            {plan.paid ? t('Mua trên Dashboard', 'Buy on the Dashboard') : t('Liên hệ ở server hỗ trợ', 'Contact us on our support server')}<Fragment set:html={arrow} />
                         </a>
                     </article>
                 ))}
