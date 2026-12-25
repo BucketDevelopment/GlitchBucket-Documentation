@@ -13,9 +13,10 @@ export const highlights = ['message:'];
 Lệnh này giúp bạn chat với AI (Trí tuệ nhân tạo) với tin nhắn của bạn. Bot sẽ gửi lại tin nhắn của bạn kèm câu trả lời của AI ngay bên dưới.
 
 :::note[Note]
-- Mỗi lần dùng lệnh là một cuộc trò chuyện **mới**, AI không nhớ những tin nhắn bạn đã hỏi trước đó. Nếu muốn hỏi tiếp một chủ đề, hãy nhắc lại ngữ cảnh trong tin nhắn mới.
+- AI nhớ **3 lượt hỏi đáp gần nhất** của bạn trong cùng một kênh, nên bạn có thể hỏi tiếp mà không cần nhắc lại từ đầu. Sau 30 phút không hỏi thêm, AI sẽ quên cuộc trò chuyện cũ. Mỗi user có cuộc trò chuyện riêng, AI không dùng tin nhắn của người khác.
 - `message` phải dài từ 2 đến 400 ký tự.
-- Nếu tin nhắn của bạn chứa nội dung bạo lực hoặc xúc phạm, AI có thể từ chối trả lời, lúc đó bot sẽ báo yêu cầu đã bị hủy. Hãy đổi cách hỏi.
+- Nếu tin nhắn của bạn chứa nội dung bạo lực hoặc xúc phạm, AI có thể từ chối trả lời. Hãy đổi cách hỏi.
+- Nếu bot báo AI đang quá tải hoặc không phản hồi, hãy thử lại sau ít phút.
 :::
 
 ## Tham số lệnh (Parameters)

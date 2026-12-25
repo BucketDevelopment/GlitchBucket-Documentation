@@ -15,10 +15,12 @@ Các lệnh nhỏ để xem thông tin của bot, server, người dùng, ID, ..
 ## `/help` - Trợ giúp
 Lệnh này sẽ hiển thị danh sách lệnh của bot, hoặc cách sử dụng của một lệnh cụ thể
 
+Khi không chọn lệnh, bot sẽ gửi menu trợ giúp. Bạn chọn một module, rồi chọn lệnh trong module đó để xem chi tiết. Hai nút **Lệnh Prefix** và **Lệnh Slash** hiển thị danh sách lệnh theo từng loại. Chỉ user dùng lệnh mới bấm được menu này.
+
 <h4>Tham số lệnh (Parameters)</h4>
 
 _Không bắt buộc:_
- - `command`: Chọn một lệnh bạn cần trợ giúp
+ - `command`: Chọn một lệnh bạn cần trợ giúp, có thể nhập cả lệnh con (`ticket close`) hoặc lệnh prefix
 
 <h4>Ví dụ sử dụng lệnh</h4>
 Lệnh này sẽ trả về hỗ trợ sử dụng lệnh [`/artwork`](/commands/single/artwork)
@@ -131,7 +133,7 @@ Lệnh này sẽ so sánh thời gian giữa 2 tin nhắn
 Cách nhanh hơn để so sánh một tin nhắn mà bạn không cần sao chép ID. Dùng được ở mọi nơi, kể cả trong DM.
 
  1. Nhấn chuột phải (hoặc nhấn giữ trên điện thoại) vào tin nhắn bạn muốn kiểm tra, chọn **Apps** > **Snowflake this Message**
- 2. Một khung **Snowflake** hiện ra với ô **ID to compare with**. Bạn có thể nhập ID hoặc link của một tin nhắn khác để so sánh với tin nhắn đã chọn, hoặc **để trống** để so sánh với thời điểm hiện tại
+ 2. Một khung **Snowflake** hiện ra với ô **ID cần so sánh**. Bạn có thể nhập ID hoặc link của một tin nhắn khác để so sánh với tin nhắn đã chọn, hoặc **để trống** để so sánh với thời điểm hiện tại
  3. Gửi khung đó, bot sẽ trả về khoảng cách thời gian giữa hai ID cùng thời điểm gửi của từng cái
 
 ---

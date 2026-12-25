@@ -61,6 +61,8 @@ _Bắt buộc:_
 Gán vai trò **@bucket** cho tất cả thành viên với tùy chọn "all"
 <Code code="/role add-all option:all role:@bucket" title="command" mark={highlights} />
 
+Bạn chỉ thêm được role thấp hơn role cao nhất của bạn (trừ Owner của server), và role đó cũng phải thấp hơn role cao nhất của bot. Bot không thêm hàng loạt role có các quyền quản trị. `/role remove-all` cũng áp dụng các giới hạn này.
+
 :::note[Note]
 Bot gán role từng người một nên sẽ mất một lúc nếu server đông. Sau khi dùng lệnh, bot báo số tài khoản cần xử lí cùng thời gian hoàn thành ước tính, và khi xong sẽ reply vào tin nhắn đó để báo kết quả. Mỗi server chỉ chạy được một tiến trình `add-all` hoặc `remove-all` cùng lúc. Nếu lỡ chọn nhầm role hoặc nhầm tùy chọn, hãy dừng bằng [`/role abort-all`](#role-abort-all).
 :::

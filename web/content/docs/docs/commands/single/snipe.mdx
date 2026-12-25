@@ -42,14 +42,14 @@ Khi chỉ định `channel` khác kênh bạn đang đứng, bot sẽ kiểm tra
 ---
 
 ## `/setting snipe toggle`
-Bật/tắt snipe cho tin nhắn của **bạn**. Khi tắt, nếu có ai dùng `/snipe` mà gặp tin nhắn của bạn, bot sẽ không hiển thị nội dung mà thay bằng dòng `[snipe đã bị tắt đối với user này]`.
+Bật/tắt snipe cho tin nhắn của **bạn**. Khi tắt, nếu có ai dùng `/snipe` mà gặp tin nhắn của bạn, bot sẽ không hiển thị nội dung mà thay bằng dòng `[snipe đã bị tắt đối với người dùng này]`.
 
 Bot chỉ trả lời riêng cho bạn khi bạn dùng lệnh này.
 
 _Bắt buộc_:
- - `action`: `Bật (tiếp tục lưu trữ)` hoặc `Tắt (không lưu trữ)`
+ - `action`: `Bật (tin nhắn của bạn hiện trong /snipe)` hoặc `Tắt (ẩn nội dung tin nhắn của bạn)`
 
-<Code code="/setting snipe toggle action:Tắt (không lưu trữ)" title="command" mark={highlights} />
+<Code code="/setting snipe toggle action:Tắt (ẩn nội dung tin nhắn của bạn)" title="command" mark={highlights} />
 
 ## `/setting snipe clear`
 Xóa toàn bộ tin nhắn snipe đã lưu của server. Bạn cần quyền `Manage Messages` để dùng lệnh. Nếu server không có tin nhắn nào đang được lưu, bot sẽ báo là không có gì để xóa.

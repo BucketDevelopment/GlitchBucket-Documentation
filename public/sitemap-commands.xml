@@ -182,11 +182,6 @@
 <priority>0.7</priority>
 </url>
 <url>
-<loc>https://bot.tudubucket.dev/docs/commands/single/r34/</loc>
-<changefreq>daily</changefreq>
-<priority>0.7</priority>
-</url>
-<url>
 <loc>https://bot.tudubucket.dev/docs/commands/single/snipe/</loc>
 <changefreq>daily</changefreq>
 <priority>0.7</priority>

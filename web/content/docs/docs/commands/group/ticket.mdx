@@ -18,14 +18,14 @@ Member cần hỗ trợ (báo lỗi, khiếu nại, mua bán, ...) nhưng lại 
 
 <h4>Giải pháp</h4>
 **Ticket System** cho phép member tự mở một kênh (hoặc thread) riêng chỉ có họ và đội ngũ hỗ trợ nhìn thấy, chỉ bằng 1 nút bấm. Bạn có thể:
- - Tạo nhiều bảng ticket (danh mục) khác nhau, mỗi bảng có category, role hỗ trợ, câu hỏi và tin nhắn riêng
+ - Tạo nhiều panel khác nhau, mỗi panel có category, role hỗ trợ, câu hỏi và tin nhắn riêng
  - Hỏi member vài câu (form) trước khi mở ticket
  - Cho supporter nhận (claim) ticket để biết ai đang xử lí
  - Tự động đóng ticket khi người mở thoát server, hoặc khi không ai nhắn
  - Lưu transcript khi đóng ticket, và cho member đánh giá (1 - 5 sao)
 
 :::note[Note]
-Số bảng ticket, số role ưu tiên mỗi bảng và số ticket mở cùng lúc mỗi member tối đa tùy theo [gói của server](/premium/plans).
+Số panel, số role ưu tiên mỗi panel và số ticket mở cùng lúc mỗi member tối đa tùy theo [gói của server](/premium/plans).
 :::
 
 ## Thiết lập ban đầu
@@ -36,7 +36,7 @@ Lệnh này sẽ tự động tạo mọi thứ cần thiết để bạn có th
  - Kênh `#transcripts` để lưu lịch sử ticket
  - Category `Hỗ trợ` và kênh `🎫〡ticket`
  - Role `Hỗ trợ Ticket` và `Admin Ticket`
- - Một bảng ticket mặc định, và gửi luôn bảng đó vào kênh vừa tạo
+ - Một panel mặc định, và gửi luôn panel đó vào kênh vừa tạo
 
 Bạn cần quyền `Manage Server` và `Manage Channels`, bot cần quyền `Manage Roles` và `Manage Channels`.
 
@@ -49,17 +49,16 @@ _Không bắt buộc:_
 Lệnh này sẽ thiết lập hệ thống ticket cho server lần đầu
 <Code code="/ticket setup" title="command" mark={highlights} />
 
-## Cài đặt
+## Config
 ---
 
-### `/ticket configuration` - Cài đặt chung
-Lệnh này sẽ mở menu cài đặt áp dụng cho toàn bộ hệ thống ticket, bao gồm:
- - **Thể loại**: Ticket là 1 kênh trong category, hoặc 1 thread trong kênh
+### `/ticket configuration` - Config chung
+Lệnh này sẽ mở menu config áp dụng cho toàn bộ hệ thống ticket, bao gồm:
  - **Transcript**: Kênh để lưu các ticket đã đóng
  - **Định dạng tên ticket**: Ví dụ `ticket-{id}`
- - **Số lượng ticket/1 người**: Số ticket tối đa 1 người được mở cùng lúc
- - **Close**: Người mở có được tự đóng không, cho phép đánh giá, tự động đóng (khi người mở thoát, khi người mở không nhắn, khi không ai nhắn)
- - **Claim**: Cho phép supporter nhận ticket, và supporter khác còn được xem/nhắn vào ticket đã được nhận hay không
+ - **Số ticket của mỗi user**: Số ticket tối đa 1 user được mở cùng lúc
+ - **Đóng ticket**: Người mở có được tự đóng không, cho phép đánh giá, và [tự động đóng ticket](#tự-động-đóng-ticket)
+ - **Nhận ticket**: Cho phép supporter nhận ticket, và supporter khác còn được xem/nhắn vào ticket đã được nhận hay không
  - **Blacklist**: Chặn một role bất kì khỏi tạo ticket
 
 <h4>Tham số lệnh (Parameters)</h4>
@@ -70,17 +69,18 @@ _Không có tham số_
 <Code code="/ticket configuration" title="command" mark={highlights} />
 ---
 
-### `/ticket panel configuration` - Cài đặt bảng ticket
-Lệnh này sẽ mở menu quản lí các bảng ticket (danh mục). Mỗi nút bấm mở ticket được coi là 1 bảng ticket. Với mỗi bảng, bạn có thể chỉnh:
- - **Tên danh mục**: Tên, emoji và màu của nút mở ticket
- - **Category tạo ticket**: Category (hoặc kênh, nếu thể loại là thread) mà ticket mới sẽ được tạo trong đó
+### `/ticket panel configuration` - Config panel
+Lệnh này sẽ mở menu quản lí các panel. Mỗi nút bấm mở ticket được coi là 1 panel. Với mỗi panel, bạn có thể chỉnh:
+ - **Chế độ ticket**: Ticket là 1 kênh trong category, hoặc 1 thread trong kênh
+ - **Tên panel (nút mở ticket)**: Tên, emoji và màu của nút mở ticket
+ - **Category tạo ticket**: Category (hoặc kênh, nếu chế độ là thread) mà ticket mới sẽ được tạo trong đó
  - **Quản lí câu hỏi**: Các câu hỏi khi mở ticket (tối đa 5 câu, giới hạn của Discord), loại câu trả lời ngắn/dài, bắt buộc hay không
  - **Role hỗ trợ**: Các role sẽ được thêm vào ticket mỗi khi được mở
  - **Tin nhắn mở**: Tin nhắn chào mừng khi ticket được mở
- - **Tin nhắn bảng**: Tin nhắn hiển thị ngoài bảng ticket (embed và/hoặc nội dung)
+ - **Tin nhắn của panel**: Tin nhắn hiển thị cùng nút mở ticket (embed và/hoặc nội dung)
  - **Ưu tiên**: Ticket của role ưu tiên sẽ được đẩy lên trên cùng của category, có thể đặt tên ticket riêng cho từng role
 
-Tin nhắn mở và tin nhắn bảng đều hỗ trợ [BucketScript](/bucketscript/functions) và [Embed](/bucketscript/embed).
+Tin nhắn mở và tin nhắn của panel đều hỗ trợ [BucketScript](/bucketscript/functions) và [Embed](/bucketscript/embed).
 
 <h4>Tham số lệnh (Parameters)</h4>
 
@@ -89,25 +89,33 @@ _Không có tham số_
 <h4>Ví dụ sử dụng lệnh</h4>
 <Code code="/ticket panel configuration" title="command" mark={highlights} />
 
-## Gửi bảng ticket
+## Gửi panel
 ---
 
-### `/ticket panel send` - Gửi một bảng ticket
-Lệnh này sẽ gửi một (không phải nhiều) bảng ticket vào kênh
+### `/ticket panel send` - Gửi một panel
+Lệnh này sẽ gửi một (không phải nhiều) panel vào kênh
 
 <h4>Tham số lệnh (Parameters)</h4>
 
 _Bắt buộc:_
  - `channel`: Chọn kênh
- - `panel`: Chọn một bảng ticket
+ - `panel`: Chọn một panel
 
 <h4>Ví dụ sử dụng lệnh</h4>
-Lệnh này sẽ gửi bảng ticket `Hỗ trợ chung` vào kênh `#support`
+Lệnh này sẽ gửi panel `Hỗ trợ chung` vào kênh `#support`
 <Code code="/ticket panel send channel:#support panel:Hỗ trợ chung" title="command" mark={highlights} />
 ---
 
 ### `/ticket multi-panel manage` - Quản lí multi-panel
-Multi-panel là 1 tin nhắn chứa nhiều bảng ticket cùng lúc. Lệnh này sẽ mở menu để bạn chọn các bảng ticket được gắn vào multi-panel, và chọn hiển thị dạng nút (button) hay hộp chọn (dropdown).
+Multi-panel là 1 tin nhắn chứa nhiều panel cùng lúc. Lệnh này sẽ mở menu để bạn chỉnh:
+ - **Chọn các panel cần gắn cho multi-panel này**: Chỉ những panel bạn chọn mới hiện trong multi-panel. Mặc định, mọi panel của server đều được gắn. Hộp chọn này chỉ hiện khi server có từ 2 panel trở lên
+ - **Sử dụng dropdown**: Hiển thị dạng hộp chọn (dropdown) thay cho nút (button)
+ - **Tin nhắn của panel**: Tin nhắn hiển thị cùng multi-panel
+ - **Sắp xếp**: Thứ tự các panel
+
+:::note[Note]
+Bot không tự sửa multi-panel đã gửi trước đó. Sau khi chỉnh xong, hãy dùng lại [`/ticket multi-panel send`](#ticket-multi-panel-send---gửi-multi-panel) để gửi bản mới.
+:::
 
 <h4>Tham số lệnh (Parameters)</h4>
 
@@ -135,12 +143,12 @@ Lệnh này sẽ gửi multi-panel vào kênh `#support`
 Phần này đi theo thứ tự một ticket thật sự diễn ra: user mở ticket, supporter nhận ticket, đóng ticket, user đánh giá và xem lại transcript. Hầu hết đều là nút bấm ngay trong Discord, không cần gõ lệnh.
 
 ### 1. User mở ticket
-User bấm nút của bảng ticket trong kênh đã gửi bảng. Nếu server dùng multi-panel dạng hộp chọn, user mở hộp **Chọn danh mục ticket** và chọn category mình cần hỗ trợ.
+User bấm nút của panel trong kênh đã gửi panel. Nếu server dùng multi-panel dạng hộp chọn, user mở hộp **Chọn category ticket** và chọn chủ đề mình cần hỗ trợ.
 
- - Nếu bảng ticket có câu hỏi, một form tên **Mở ticket** sẽ hiện ra. Câu trả lời ngắn tối đa 100 ký tự, câu trả lời dài tối đa 512 ký tự, câu hỏi nào được đặt là bắt buộc thì phải điền. Form chỉ chờ trong 5 phút, quá thời gian đó thì bot không tạo ticket và user chỉ cần bấm lại nút.
- - Nếu bảng ticket không có câu hỏi, bot tạo ticket luôn.
+ - Nếu panel có câu hỏi, một form tên **Mở ticket** sẽ hiện ra. Câu trả lời ngắn tối đa 100 ký tự, câu trả lời dài tối đa 512 ký tự, câu hỏi nào được đặt là bắt buộc thì phải điền. Form chỉ chờ trong 5 phút, quá thời gian đó thì bot không tạo ticket và user chỉ cần bấm lại nút.
+ - Nếu panel không có câu hỏi, bot tạo ticket luôn.
 
-Trong lúc tạo, bot trả lời riêng cho user (chỉ user thấy) là `Đang tạo một ticket...`, rồi đổi thành link dẫn thẳng tới ticket vừa tạo. Ticket mới chỉ có user, các role hỗ trợ của bảng và bot nhìn thấy. Bot sẽ gửi vào ticket tin nhắn mở (do bạn chỉnh trong `/ticket panel configuration`), kèm câu trả lời của user ở embed **Thông tin ticket** (câu nào bỏ trống sẽ hiện _Không cung cấp_) và 3 nút:
+Trong lúc tạo, bot trả lời riêng cho user (chỉ user thấy) là `Đang tạo một ticket...`, rồi đổi thành link dẫn thẳng tới ticket vừa tạo. Ticket mới chỉ có user, các role hỗ trợ của panel và bot nhìn thấy. Bot sẽ gửi vào ticket tin nhắn mở (do bạn chỉnh trong `/ticket panel configuration`), kèm câu trả lời của user ở embed **Thông tin ticket** (câu nào bỏ trống sẽ hiện _Không cung cấp_) và 3 nút:
  - Bấm **🙋 Nhận ticket** để supporter nhận ticket
  - Bấm **🔒 Đóng ticket** để đóng ticket ngay
  - Bấm **🔒 Đóng với lí do** để đóng ticket kèm một lí do
@@ -149,31 +157,31 @@ Bot sẽ không mở ticket (và chỉ báo riêng cho user) khi:
  - User thuộc role bị chặn ở **Blacklist** trong `/ticket configuration`
  - User đã đạt số ticket được mở cùng lúc, bot sẽ liệt kê các ticket đang mở của user để họ vào xem lại. Ticket đã đóng không tính vào giới hạn này
  - Bot thiếu quyền để tạo ticket, bot sẽ nói rõ đang thiếu quyền nào
- - Bảng ticket chưa có category để tạo ticket (với bảng dạng kênh), hoặc bảng đã bị xóa sau khi gửi. Trường hợp bảng bị xóa, bot gỡ luôn nút khỏi tin nhắn, bạn cần gửi lại bảng mới
+ - Panel chưa có category để tạo ticket (với panel dạng kênh), hoặc panel đã bị xóa sau khi gửi. Trường hợp panel bị xóa, bot gỡ luôn nút khỏi tin nhắn, bạn cần gửi lại panel mới
 
 :::note[Ticket dạng thread]
-Với bảng ticket dạng thread, ticket là một private thread trong kênh đã gửi bảng, và user được thêm vào thread ngay khi mở. Các supporter được ping trong tin nhắn mở sẽ tự vào thread. Supporter khác vào thread bằng nút **📥 Tham gia ticket** ở kênh thông báo, nếu bảng ticket có đặt kênh thông báo thread: mỗi ticket mới bot sẽ gửi vào đó embed **Ticket mới** kèm nút này. Chỉ admin và user có role hỗ trợ bấm được. Nếu ticket đã có người nhận và cài đặt cho supporter khác xem ticket đang tắt, chỉ admin và người nhận mới vào được.
+Với panel dạng thread, ticket là một private thread trong kênh đã gửi panel, và user được thêm vào thread ngay khi mở. Các supporter được ping trong tin nhắn mở sẽ tự vào thread. Supporter khác vào thread bằng nút **📥 Tham gia ticket** ở kênh thông báo, nếu panel có đặt kênh thông báo thread: mỗi ticket mới bot sẽ gửi vào đó embed **Ticket mới** kèm nút này. Chỉ admin và user có role hỗ trợ bấm được. Nếu ticket đã có người nhận và **Người hỗ trợ khác được phép xem ticket** đang tắt, chỉ admin và người nhận mới vào được.
 
-Ở thread, `@everyone` cần quyền `Send Messages in Threads` ở kênh gửi bảng, nếu không user sẽ không gõ được trong ticket.
+Ở thread, `@everyone` cần quyền `Send Messages in Threads` ở kênh gửi panel, nếu không user sẽ không gõ được trong ticket.
 :::
 
 ### 2. Supporter nhận ticket (claim)
 Supporter bấm **🙋 Nhận ticket** ở tin nhắn mở ticket để cho mọi người biết ai đang xử lí. Chỉ admin (quyền `Administrator`) và user có role hỗ trợ bấm được, người khác bấm sẽ được báo không đủ quyền.
 
- - Nút này chỉ dùng được khi **Cho phép người hỗ trợ nhận ticket** đang bật ở `/ticket configuration` > **Claim**. Khi tắt, nút bị xám.
+ - Nút này chỉ dùng được khi **Cho phép người hỗ trợ nhận ticket** đang bật ở `/ticket configuration` > **Nhận ticket**. Khi tắt, nút bị xám.
  - Mỗi ticket chỉ có một người nhận. Sau khi nhận, nút xám đi và bot trả lời vào tin nhắn mở là `Ticket hiện được claim bởi @supporter`. Người bấm chậm hơn một nhịp sẽ được báo là ticket đã có người nhận.
  - Với ticket dạng thread có kênh thông báo, embed ở kênh thông báo sẽ hiện thêm ô **Claim bởi**.
 
-Sau khi nhận, các supporter khác bị ảnh hưởng theo 2 cài đặt ở **Claim**:
+Sau khi nhận, các supporter khác bị ảnh hưởng theo 2 config ở **Nhận ticket**:
  - **Người hỗ trợ khác được phép xem ticket** tắt: ticket ẩn đi với các role hỗ trợ khác (ở thread là bị đưa ra khỏi thread). Chỉ người nhận, user mở ticket và admin còn thấy.
  - **Người hỗ trợ khác được phép nhắn vào ticket** tắt (nhưng vẫn được xem): các supporter khác chỉ đọc được. Với ticket dạng kênh, bot tắt quyền gửi tin nhắn của role hỗ trợ. Với ticket dạng thread, bot xóa tin nhắn của họ và nhắc là ticket đang được claim, lời nhắc tự mất sau 5 giây. Người nhận, user mở ticket và admin không bị ảnh hưởng.
 
 Nếu bot không đổi được quyền trong kênh, bot sẽ báo là bạn đã nhận ticket nhưng chưa ẩn/chặn được supporter khác, hãy cấp cho bot quyền `Manage Permissions` trong kênh ticket.
 
-Muốn bỏ nhận, dùng [`/ticket unclaim`](#ticket-unclaim---bỏ-nhận-ticket) (không có nút bấm). Admin, user có quyền `Manage Server` và chính người đã nhận đều dùng được. Sau khi bỏ nhận, nút **Nhận ticket** sáng lại (nếu Claim đang bật) để supporter khác nhận.
+Muốn bỏ nhận, dùng [`/ticket unclaim`](#ticket-unclaim---bỏ-nhận-ticket) (không có nút bấm). Admin, user có quyền `Manage Server` và chính người đã nhận đều dùng được. Sau khi bỏ nhận, nút **Nhận ticket** sáng lại (nếu config này đang bật) để supporter khác nhận.
 
 ### 3. Đóng ticket
-Có 3 cách đóng ticket, chỉ admin và user có role hỗ trợ dùng được:
+Admin và user có role hỗ trợ đóng được mọi ticket. Người mở ticket cũng tự đóng được ticket của mình nếu **Người mở được phép đóng** đang bật ở `/ticket configuration` > **Đóng ticket**. Có 3 cách đóng:
  - Bấm **🔒 Đóng ticket** để đóng ngay, không hỏi lí do.
  - Bấm **🔒 Đóng với lí do**, một form tên **Đóng ticket** hiện ra, bạn nhập vào ô **Lý do đóng ticket** (bắt buộc, tối đa 1024 ký tự) rồi gửi form để đóng. Form chỉ chờ trong 5 phút, quá thời gian hoặc bỏ form giữa chừng thì ticket vẫn mở như cũ.
  - Lệnh [`/ticket close`](#ticket-close---đóng-ticket), nhập lí do ngay trong lệnh.
@@ -186,8 +194,23 @@ Khi đóng, bot sẽ lần lượt:
  3. Gửi tin nhắn riêng (DM) cho người mở ticket, xem ở bước tiếp theo.
  4. Nếu server đã đặt kênh transcript, bot gửi vào đó một embed **Ticket đã được đóng** ghi lại ID ticket, người tạo, người đóng, thời gian mở, người nhận, đánh giá và lí do đóng, kèm nút **Xem Transcript**.
 
+#### Tự động đóng ticket
+Bot sẽ tự đóng những ticket bị bỏ quên. Tính năng này mặc định tắt. Để dùng, vào `/ticket configuration` > **Đóng ticket**, bật **Tự động đóng** rồi chọn ít nhất một điều kiện:
+ - **Tự đóng khi người mở rời server**: Bot đóng ticket ngay khi người mở rời server
+ - **Tự đóng khi không ai nhắn**: Bot đóng ticket khi không có tin nhắn mới nào, kể cả của supporter, trong khoảng thời gian bạn đặt
+ - **Tự đóng khi người mở không nhắn**: Bot đóng ticket khi người mở không nhắn gì trong khoảng thời gian bạn đặt, dù supporter vẫn nhắn
+
+Thời gian đặt được từ **1 đến 60 ngày**, ví dụ `3d`, `1d12h`, hoặc số giây (`86400`). Để trống ô thời gian để tắt điều kiện đó. Nếu bạn đặt cả hai điều kiện thời gian, điều kiện nào tới trước thì ticket đóng theo điều kiện đó.
+
+Ticket tự đóng cũng được lưu transcript và gửi DM cho người mở như bình thường, với lí do đóng ghi rõ điều kiện, ví dụ `Người mở ticket đã rời server`.
+
+:::note[Note]
+ - Với ticket đã mở từ trước, thời gian được tính lại từ lúc bạn bật **Tự động đóng** hoặc đổi thời gian, nên ticket cũ không bị đóng hàng loạt.
+ - Nếu bot thiếu quyền để đóng ticket, ticket sẽ vẫn mở. Hãy kiểm tra lại các quyền ở trên.
+:::
+
 ### 4. User đánh giá ticket
-Người mở ticket sẽ nhận được DM từ bot với embed **Ticket đã được đóng** (nội dung giống log ở kênh transcript). Nếu bật **Cho phép đánh giá** ở `/ticket configuration` > **Close**, bên dưới sẽ có 5 nút **⭐ 1** tới **⭐ 5**.
+Người mở ticket sẽ nhận được DM từ bot với embed **Ticket đã được đóng** (nội dung giống log ở kênh transcript). Nếu bật **Cho phép đánh giá** ở `/ticket configuration` > **Đóng ticket**, bên dưới sẽ có 5 nút **⭐ 1** tới **⭐ 5**.
 
 Khi user bấm một nút, bot lưu điểm đánh giá, báo riêng `Đã gửi feedback` kèm lời cảm ơn, và cập nhật điểm vào ô **Đánh giá** của log ở kênh transcript.
 
@@ -212,9 +235,9 @@ Hiện tại ticket đã đóng chưa mở lại được: ticket dạng kênh �
 | Thao tác | Ai làm được |
 |----------|-------------|
 | Mở ticket | Mọi user, trừ role bị Blacklist và user đã đạt số ticket mở cùng lúc |
-| 🙋 Nhận ticket | Admin hoặc user có role hỗ trợ, khi Claim đang bật |
+| 🙋 Nhận ticket | Admin hoặc user có role hỗ trợ, khi **Cho phép người hỗ trợ nhận ticket** đang bật |
 | 📥 Tham gia ticket (thread) | Admin hoặc user có role hỗ trợ |
-| 🔒 Đóng ticket, 🔒 Đóng với lí do, `/ticket close` | Admin hoặc user có role hỗ trợ |
+| 🔒 Đóng ticket, 🔒 Đóng với lí do, `/ticket close` | Admin, user có role hỗ trợ, hoặc người mở ticket khi **Người mở được phép đóng** đang bật |
 | `/ticket unclaim` | Admin, user có quyền `Manage Server` hoặc người đã nhận ticket |
 | ⭐ Đánh giá | Người mở ticket, từ tin nhắn DM của bot |
 | 🎫 Xem Transcript | Người nhận DM hoặc người xem log ở kênh transcript, cooldown 30 giây |
@@ -223,7 +246,7 @@ Hiện tại ticket đã đóng chưa mở lại được: ticket dạng kênh �
 ---
 
 :::note[Note]
-Các lệnh dưới đây dùng trong kênh/thread ticket. Ngoài admin, chỉ đội ngũ hỗ trợ của bảng ticket đó mới dùng được.
+Các lệnh dưới đây dùng trong kênh/thread ticket. Ngoài admin, chỉ đội ngũ hỗ trợ mới dùng được. Riêng `/ticket close`, người mở ticket cũng dùng được nếu server cho phép người mở tự đóng.
 :::
 
 ### `/ticket close` - Đóng ticket
@@ -303,4 +326,4 @@ Lệnh này sẽ đổi tên ticket thành `đã-xử-lí`
 | Số lượng       | Tối đa 50 kênh/category, 500 kênh/server (giới hạn của Discord). Category đầy thì bot sẽ tự tạo category ` - Overflow` | Gần như không giới hạn |
 | Phù hợp        | Server nhỏ - vừa | Server lớn, nhiều ticket |
 
-Bạn có thể đổi thể loại trong `/ticket configuration`.
+Bạn có thể đổi ở mục **Chế độ ticket** trong `/ticket panel configuration`.

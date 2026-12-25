@@ -11,7 +11,7 @@ export const highlights = ['name:', 'message:', 'channel:']
 Các Function & Placeholder dưới đây bộ phận xử lí tin nhắn của toàn bộ hệ thống bot. Gần như tất cả các tính năng có sử dụng phương thức gửi tin nhắn (Donation, Autoresponder, Sticky Message) đều sử dụng bộ phận xử lí tin nhắn này. Các tính năng được tích hợp BucketScript thường sẽ được ghi thêm là **`[BucketScript Compatible]`**/**`[Tích hợp BucketScript]`**.
 
 ## `/send` - Gửi thử BucketScript
-Gửi một tin nhắn BucketScript vào kênh, tiện để thử placeholder và function trước khi dùng trong Autoresponder, Sticky Message, ... Cần quyền `Manage Messages`.
+Gửi một tin nhắn BucketScript vào kênh, tiện để thử placeholder và function trước khi dùng trong Autoresponder, Sticky Message, ... Cần quyền `Manage Server`.
 
 <h4>Tham số lệnh (Parameters)</h4>
 _Không bắt buộc:_
@@ -131,7 +131,7 @@ Ngược lại, các hàm không có dấu `*` là bạn có thể sử dụng h
 |`{ignore_perm:permission}`    | Chặn người gửi có quyền `permission` sử dụng                                                | `permission`: Một quyền thuộc Discord | `{ignore_perm:administrator}`
 |`{cooldown:number}`*         | Thời gian chờ giữa các lần sử dụng BucketScript, đối với 1 người dùng                  | `number`: Số giây, hoặc thời gian dạng ngắn (vd: `1h`) | `{cooldown:2}`<br />`{cooldown:1h}`
 |`{daily_cooldown}`*          | Mỗi người dùng chỉ được dùng 1 lần mỗi ngày. Không dùng chung với `{cooldown}`/`{global_cooldown}` | *Không có tham số* | `{daily_cooldown}`
-|`{global_cooldown:number}`*  | Thời gian chờ giữa các lần sử dụng BucketScript, đối với toàn server            | `number`: Một số nguyên                  | `{global_cooldown:2}`
+|`{global_cooldown:number}`*  | Thời gian chờ giữa các lần sử dụng BucketScript, đối với toàn server            | `number`: Số giây, hoặc thời gian dạng ngắn (vd: `1h`) | `{global_cooldown:2}`<br />`{global_cooldown:1h}`
 |`{ignore_errors}`*             | Ẩn tất cả các lỗi được trả về                                                               | *Không có tham số*                    | `{ignore_errors}`
 |`{error:code: nội dung}`       | Thay câu báo lỗi mặc định của bot bằng nội dung của bạn khi user gặp lỗi `code`. Xem thêm tại [Tùy chỉnh lỗi](#tùy-chỉnh-câu-báo-lỗi) | `code`: Mã lỗi, tên nhóm lỗi hoặc `*`<br />`nội dung`: Một BucketScript, để trống để bot im lặng | `{error:cooldown: Từ từ thôi bạn ơi, thử lại {retry_after} nhé!}`<br />`{error:cooldown_daily:}`
 |`{reply}`*                     | Phản hồi về tin nhắn được trigger                                                           | *Không có tham số*                    | `{reply}` 

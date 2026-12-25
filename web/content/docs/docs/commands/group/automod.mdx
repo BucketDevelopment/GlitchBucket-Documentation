@@ -17,7 +17,7 @@ Các loại trigger hỗ trợ:
 - **Lọc từ khóa**: Chặn từ khóa, regex do bạn cấu hình, kèm allow list
 - **Phát hiện spam**: Dùng cơ chế phát hiện spam của Discord
 - **Lọc từ khóa theo preset**: Dùng preset của Discord (chửi thề, nội dung tình dục, xúc phạm), kèm allow list
-- **Giới hạn Spam Ping**: Giới hạn số lần ping trong mỗi tin nhắn
+- **Giới hạn ping**: Giới hạn số lần ping trong mỗi tin nhắn
 - **Profile của Member**: Lọc từ khóa trong tên, hồ sơ của member
 
 Các action: chặn tin nhắn (kèm cảnh báo tùy chỉnh), timeout, gửi cảnh báo tới 1 kênh, chặn member tương tác.
@@ -39,8 +39,8 @@ Tạo một rule AutoMod mới. Lệnh này không có tham số, bot sẽ gửi
 
 **Tạo thủ công**
  1. Bấm `✍️ Tạo thủ công (không dùng template)`.
- 2. Trong hộp thoại **Tạo rule AutoMod**, nhập `Tên rule` (tối đa 100 ký tự) và chọn một `Loại trigger` (Lọc từ khóa, Phát hiện spam, Lọc từ khóa theo preset, Giới hạn Spam Ping hoặc Profile của Member), rồi gửi.
- 3. Bot tạo rule và mở luôn bảng quản lý của rule đó (xem [`/automod manage`](#automod-manage---quản-lý-rule)). Action mặc định là `Chặn tin nhắn` (với `Profile của Member` là `Chặn member (khóa toàn bộ interactions)`).
+ 2. Trong hộp thoại **Tạo rule AutoMod**, nhập `Tên rule` (tối đa 100 ký tự) và chọn một `Loại trigger` (Lọc từ khóa, Phát hiện spam, Lọc từ khóa theo preset, Giới hạn ping hoặc Profile của Member), rồi gửi.
+ 3. Bot tạo rule và mở luôn bảng quản lý của rule đó (xem [`/automod manage`](#automod-manage---quản-lý-rule)). Action mặc định là `Chặn tin nhắn` (với `Profile của Member` là `Chặn member (khóa toàn bộ tương tác)`).
 
 **Dùng template có sẵn**
  1. Bấm `🧩 Dùng template có sẵn`.
@@ -53,7 +53,7 @@ Tạo một rule AutoMod mới. Lệnh này không có tham số, bot sẽ gửi
 :::caution[Chú ý]
 - Rule vừa tạo **đang tắt**. Bạn cần bấm `Bật Rule` trong bảng quản lý thì rule mới hoạt động.
 - Nếu loại trigger đó đã đủ số rule tối đa, bot sẽ báo đã đạt giới hạn và không tạo thêm. Hãy xóa hoặc tận dụng lại rule cũ.
-- Template `Chặn invite Discord` có action timeout, nên cả bạn và bot đều cần quyền `Moderate Members`. Nếu thiếu, bot sẽ báo thiếu quyền và không tạo rule.
+- Template `Chặn invite Discord` có action timeout, nên cả bạn và bot đều cần quyền `Timeout Members`. Nếu thiếu, bot sẽ báo thiếu quyền và không tạo rule.
 - Nếu bạn thiếu quyền `Manage Server`, nút `Tạo thủ công` sẽ bị khóa và ghi rõ lý do.
 :::
 
@@ -73,29 +73,29 @@ _Bắt buộc:_
 Dưới bảng có một nút và hai menu. Sau mỗi lần bạn lưu một thay đổi, bảng sẽ tự cập nhật theo rule mới. Bảng chỉ dùng được trong 5 phút, hết thời gian bạn hãy gọi lại lệnh.
 
  - `🔁 Bật Rule` / `🔁 Tắt Rule`: Bật hoặc tắt rule. Nút đổi tên và màu theo trạng thái hiện tại.
- - Menu `Thiết lập theo trigger`: các lựa chọn thay đổi theo loại trigger của rule:
+ - Menu `Config theo trigger`: các lựa chọn thay đổi theo loại trigger của rule:
     - **Lọc từ khóa** và **Profile của Member**:
-       - `🔤 Danh sách từ bị lọc`: Mở hộp thoại **Metadata của Trigger** với ô `Từ bị lọc`. Mỗi dòng một từ, hoặc phân tách bằng dấu phẩy (tối đa 1900 ký tự). Với rule `Lọc từ khóa`, ô này bắt buộc phải có ít nhất một từ.
+       - `🔤 Danh sách từ bị lọc`: Mở hộp thoại **Config trigger** với ô `Từ bị lọc`. Mỗi dòng một từ, hoặc phân tách bằng dấu phẩy (tối đa 1900 ký tự). Với rule `Lọc từ khóa`, ô này bắt buộc phải có ít nhất một từ.
        - `🔍 Mẫu Regex`: Tương tự, nhưng ô là `Mẫu Regex`, mỗi dòng một pattern.
        - `✅ Allow List`: Ô `Allow list`, những từ được bỏ qua dù khớp với danh sách lọc.
-    - Để lọc từ khóa theo preset, chọn `🏷️ Preset + Allow List` để mở hộp thoại **Config Trigger Preset**. Chọn một preset (`Từ ngữ thô tục`, `Nội dung tình dục` hoặc `Từ ngữ miệt thị`) và điền `Allow list` nếu cần. Mỗi rule chỉ dùng được một preset.
-    - Để giới hạn spam ping, chọn `💬 Thiết lập spam ping` để mở hộp thoại **Config Spam Đề Cập**. Nhập `Giới hạn ping` là một số từ **2** đến **40** (số ping tối đa trong một tin nhắn), và chọn có `Bật bảo vệ raid ping` hay không. Khi bật, Discord áp dụng cơ chế chống raid ping nghiêm ngặt hơn.
-    - Loại phát hiện spam không cần thiết lập thêm. Nếu bạn chọn mục `Không cần config trigger bổ sung`, bot sẽ báo trigger này không có gì để config.
- - Menu `Thiết lập mặc định của rule`:
-    - `🛡️ Exempt roles/channels`: Mở hộp thoại **Exemption của Rule**. Chọn các `Bỏ qua channel` (tin nhắn trong channel đó bỏ qua rule) và `Bỏ qua role` (member có role đó bỏ qua rule), mỗi loại tối đa 20.
-    - `⚡ Thiết lập action AutoMod`: Mở hộp thoại **Action của Rule** (xem bên dưới).
+    - Để lọc từ khóa theo preset, chọn `🏷️ Preset + Allow List` để mở hộp thoại **Config preset từ khóa**. Chọn một preset (`Từ ngữ thô tục`, `Nội dung tình dục` hoặc `Từ ngữ miệt thị`) và điền `Allow list` nếu cần. Mỗi rule chỉ dùng được một preset.
+    - Để giới hạn spam ping, chọn `💬 Config giới hạn ping` để mở hộp thoại **Config giới hạn ping**. Nhập `Giới hạn ping` là một số từ **2** đến **40** (số ping tối đa trong một tin nhắn), và chọn có `Bật chống raid bằng ping` hay không. Khi bật, Discord áp dụng cơ chế chống raid ping nghiêm ngặt hơn.
+    - Loại phát hiện spam không cần thiết lập thêm. Nếu bạn chọn mục `Không cần config gì thêm`, bot sẽ báo trigger này không có gì để config.
+ - Menu `Config chung của rule`:
+    - `🛡️ Role và kênh được bỏ qua`: Mở hộp thoại **Ngoại lệ của rule**. Chọn các `Kênh được bỏ qua` (tin nhắn trong channel đó bỏ qua rule) và `Role được bỏ qua` (member có role đó bỏ qua rule), mỗi loại tối đa 20.
+    - `⚡ Hành động của rule`: Mở hộp thoại **Hành động của rule** (xem bên dưới).
 
 ### Thiết lập action
-Hộp thoại **Action của Rule** gồm:
- - `Các action của rule`: Tick `Chặn tin nhắn` và/hoặc `Timeout member`. Loại `Phát hiện spam` không có timeout. Nếu bạn không tick gì, bot vẫn giữ lại `Chặn tin nhắn`.
- - `Custom block message`: Nội dung hiện cho member khi tin nhắn bị chặn (tối đa 150 ký tự, có thể để trống).
+Hộp thoại **Hành động của rule** gồm:
+ - `Các hành động của rule`: Tick `Chặn tin nhắn` và/hoặc `Timeout member`. Loại `Phát hiện spam` không có timeout. Nếu bạn không tick gì, bot vẫn giữ lại `Chặn tin nhắn`.
+ - `Lời nhắn khi bị chặn`: Nội dung hiện cho member khi tin nhắn bị chặn (tối đa 150 ký tự, có thể để trống).
  - `Thời lượng timeout`: Ví dụ `30s`, `10m`, `2h`, `7d`. Tối thiểu 30 giây, tối đa 28 ngày. Nếu nhập sai định dạng, bot dùng 60 giây.
  - `Kênh cảnh báo`: Chọn một kênh text để Discord gửi cảnh báo mỗi khi có vi phạm (có thể để trống).
 
-Với rule `Profile của Member`, hộp thoại **Action cho Profile của Member** có `Chặn interactions của member` (tick để khóa toàn bộ interactions của member vi phạm), `Custom block message` (dùng khi bạn không chặn interactions) và `Kênh cảnh báo`.
+Với rule `Profile của Member`, hộp thoại **Hành động với profile của member** có `Chặn member tương tác` (tick để khóa toàn bộ interactions của member vi phạm), `Lời nhắn khi bị chặn` (dùng khi bạn không chặn interactions) và `Kênh cảnh báo`.
 
 :::caution[Chú ý]
-Action `Timeout member` yêu cầu cả bạn và bot đều có quyền `Moderate Members`. Nếu thiếu, bot sẽ báo bên nào còn thiếu quyền, bạn hãy bỏ tick timeout hoặc nhờ Quản trị viên cấp quyền rồi lưu lại.
+Action `Timeout member` yêu cầu cả bạn và bot đều có quyền `Timeout Members`. Nếu thiếu, bot sẽ báo bên nào còn thiếu quyền, bạn hãy bỏ tick timeout hoặc nhờ Quản trị viên cấp quyền rồi lưu lại.
 :::
 
 ---

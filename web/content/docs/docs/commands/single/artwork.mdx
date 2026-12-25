@@ -27,15 +27,15 @@ _Bắt buộc_:
  - `leaderboard`: Chọn hình ảnh hàng đầu của phạm vi ngày cụ thể. Có 3 lựa chọn: `Hàng ngày`, `Hàng tuần` và `Hàng tháng` (hiển thị `Daily`, `Weekly`, `Monthly` nếu Discord của bạn đang để tiếng Anh)
 
 _Không bắt buộc_:
- - `archived`: Có chọn hình ảnh lưu trữ ngẫu nhiên không còn trong bảng xếp hạng hay không, _mặc định: không_
- - `favorited`: Chỉ chọn ảnh ngẫu nhiên trong danh sách ảnh yêu thích của bot (những ảnh đã được đánh dấu yêu thích), _mặc định: không_
+ - `archived`: Lấy cả các ảnh cũ không còn trong bảng xếp hạng, _mặc định: không_
+ - `favorited`: Chỉ lấy các ảnh được bot chọn. Khi bật, bot không xét bảng xếp hạng nên `leaderboard` và `archived` không có tác dụng, _mặc định: không_
 
 ## Ví dụ sử dụng lệnh
 Lệnh sau sẽ tìm ảnh ngẫu nhiên được xếp hạng cao trong ngày
 
 <Code code="/artwork leaderboard:Hàng ngày" title="command" mark={highlights} />
 
-Lệnh sau sẽ chỉ chọn ảnh trong danh sách ảnh yêu thích của bot
+Lệnh sau sẽ chỉ lấy các ảnh được bot chọn
 
 <Code code="/artwork leaderboard:Hàng tuần favorited:True" title="command" mark={highlights} />
 
@@ -53,9 +53,9 @@ Nếu gặp một bức ảnh không phù hợp, bạn có thể bấm nút `⚠
 
  1. Bấm `⚠️ Báo cáo nội dung`. Bot sẽ gửi một tin nhắn riêng cho bạn (chỉ mình bạn thấy) kèm phần lưu ý trước khi báo cáo.
  2. Chọn một lý do trong 4 nút:
-    - `🔞 Nội dung Phản cảm (NSFW) trong kênh thường (SFW)`: Ảnh NSFW xuất hiện ở lệnh SFW. Nút này bị khóa nếu bạn đang ở kênh NSFW
-    - `📝 Nội dung liên quan tới Hướng dẫn Vẽ tranh`: Ảnh là manga hoặc hướng dẫn vẽ (tutorial)
-    - `😭 Nội dung nhìn không hấp dẫn`: Ảnh có chất lượng kém
+    - `🔞 Nội dung NSFW trong kênh thường (SFW)`: Ảnh NSFW xuất hiện ở lệnh SFW. Nút này bị khóa nếu bạn đang ở kênh NSFW
+    - `📝 Hướng dẫn vẽ tranh (Manga/Art tutorial)`: Ảnh là manga hoặc hướng dẫn vẽ (tutorial)
+    - `😭 Hình ảnh chất lượng kém`
     - `🚩 Lí do khác`: Mở một khung nhập, bạn điền lý do (từ 5 đến 200 ký tự, có thể để trống) rồi gửi
  3. Bot xác nhận đã nhận báo cáo. Nút bên dưới ảnh gốc sẽ đổi thành `🪧 Nội dung này đã được báo cáo` (bị khóa), nghĩa là mỗi ảnh chỉ báo cáo được một lần.
 

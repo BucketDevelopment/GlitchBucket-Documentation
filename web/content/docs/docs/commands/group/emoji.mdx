@@ -8,7 +8,7 @@ export const highlights = ['name:', 'image:', 'input:'];
 
 Các lệnh emoji cần quyền `Manage Expressions` (trước đây gọi là `Manage Emojis and Stickers`) cho cả bạn và bot. Tên emoji dài từ 2 đến 32 ký tự, chỉ gồm chữ cái, số và dấu gạch dưới (`_`). Nếu tên bạn nhập có ký tự khác, bot sẽ tự bỏ những ký tự đó đi, và báo tên không hợp lệ nếu không còn đủ ký tự.
 
-Nếu server đã đầy slot emoji (tính riêng emoji tĩnh và emoji động), bot sẽ báo đã đạt số emoji tối đa. Bạn hãy xóa bớt emoji cũ rồi thử lại. Nếu sau 10 giây emoji vẫn chưa tải lên được vì Discord đang giới hạn tốc độ upload của server, bot sẽ báo server đang bị giới hạn, bạn hãy thử lại sau ít phút.
+Nếu server đã đầy slot emoji (tính riêng emoji tĩnh và emoji động), bot sẽ báo đã đạt số emoji tối đa. Bạn hãy xóa bớt emoji cũ rồi thử lại. Nếu sau 10 giây emoji vẫn chưa tải lên được vì Discord đang giới hạn tốc độ upload của server, bot sẽ báo cho bạn biết và vẫn tiếp tục tải. Bạn không cần dùng lại lệnh, bot sẽ thông báo khi emoji được tải lên xong.
 
 ---
 
@@ -54,7 +54,7 @@ Lấy emoji từ emoji custom hoặc từ URL ảnh, thêm vào server của b�
 Khi `input` chứa từ 2 emoji trở lên (ví dụ bạn dán cả một đoạn tin nhắn), bot sẽ hỏi bạn muốn làm gì, chỉ mình bạn thấy:
 
  1. Bot gửi câu hỏi "Bạn có muốn tự động steal tất cả emoji về không?" kèm hai nút:
-    - `Có, steal hết`: Bot lần lượt thêm tất cả emoji vào server (dùng tên gốc, `name` bị bỏ qua). Emoji nào không vừa slot thì bị bỏ qua.
+    - `Có, steal hết`: Bot lần lượt thêm tất cả emoji vào server (dùng tên gốc, `name` bị bỏ qua). Mỗi emoji được báo bằng một tin nhắn riêng trong kênh. Emoji nào không vừa slot thì bị bỏ qua.
     - `Cho tôi lựa từng emoji`: Bot mở một danh sách mỗi trang một emoji (kèm hình xem trước). Ở trang nào bạn muốn lấy, bấm `➕ Thêm Emoji`. Chuyển trang bằng nút bên dưới.
  2. Bạn có 60 giây để bấm. Quá thời gian, câu hỏi sẽ hết hiệu lực và bạn cần dùng lại lệnh.
 
