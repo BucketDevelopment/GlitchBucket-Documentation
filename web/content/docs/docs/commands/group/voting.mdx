@@ -156,7 +156,7 @@ _Không bắt buộc:_
 ---
 
 ## `/voting detail` - Xem chi tiết 1 tin nhắn
-Lệnh này sẽ xem thống kê chi tiết của 1 tin nhắn (ai đã vote, vote nào bị loại). Lệnh cần [vote cho bot](/premium/plans/#bỏ-qua-vote) trên top.gg, cooldown **1 lần mỗi 2 giây**. Cần có phiên vote đang chạy, và bot cần quyền `Manage Messages`, `Read Message History`, `View Channel` và `Add Reactions` ở kênh vote.
+Lệnh này sẽ xem thống kê chi tiết của 1 tin nhắn (ai đã vote, vote nào bị loại). Bấm vào tên một người vote để mở profile Discord của họ. Lệnh cần [vote cho bot](/premium/plans/#bỏ-qua-vote) trên top.gg, cooldown **1 lần mỗi 2 giây**. Cần có phiên vote đang chạy, và bot cần quyền `Manage Messages`, `Read Message History`, `View Channel` và `Add Reactions` ở kênh vote.
 
 <h4>Tham số lệnh (Parameters)</h4>
 _Bắt buộc:_
@@ -165,7 +165,7 @@ _Bắt buộc:_
 _Không bắt buộc:_
 - `hide_invalid`: Ẩn những người vote bị loại, _mặc định: không_
 - `session`: Chọn một phiên hoặc chỉ định ID phiên, _mặc định: phiên hiện tại_
-- `limit`: Số mục mỗi trang (5 - 20), _mặc định: 10_
+- `limit`: Số mục tối đa mỗi cột, mỗi trang có 2 cột (5 - 20), _mặc định: 10_. Bot có thể hiện ít hơn nếu tên người vote quá dài
 
 <h4>Ví dụ sử dụng lệnh</h4>
 <Code code="/voting detail message:12244382398348857345 hide_invalid:True" title="command" mark={highlights} />

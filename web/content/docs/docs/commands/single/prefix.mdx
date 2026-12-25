@@ -1,6 +1,6 @@
 ---
 title: "/prefix"
-description: "Nemuri - Quản lý prefix của server và cách dùng lệnh prefix"
+description: "Nemuri - Quản lý prefix của server, cách dùng và bật/tắt lệnh prefix"
 sidebar:
   label: "/prefix"
   order: 11
@@ -69,3 +69,34 @@ _Không có tham số_
 
 <h4>Ví dụ sử dụng lệnh</h4>
 <Code code="/prefix list" title="command" />
+
+---
+
+## `disable` - Tắt lệnh trong kênh
+Tắt một lệnh trong kênh hiện tại, các kênh khác vẫn dùng lệnh đó bình thường. Lệnh này chỉ có ở dạng prefix và cần quyền `Manage Server`. Khi có người dùng lệnh đã tắt, bot sẽ báo lệnh đã bị tắt trong kênh này.
+
+ - `gdisable avatar` tắt lệnh `avatar`
+ - `gdisable role` tắt lệnh `role` và toàn bộ lệnh con của nó
+ - `gdisable role add` chỉ tắt lệnh con `role add`
+ - `gdisable all` tắt tất cả lệnh trong kênh
+
+Bạn không thể tắt `enable` và `disable`, vì đây là hai lệnh dùng để bật/tắt các lệnh khác.
+
+:::note[Note]
+`disable` chỉ có tác dụng với các lệnh dùng được bằng prefix (gồm cả khi gọi lệnh đó bằng `/`). Với những lệnh chỉ có ở dạng slash như `/giveaway setup`, hãy tắt ở **Server Settings** → **Integrations** → **nemuri**.
+:::
+
+<h4>Ví dụ sử dụng lệnh</h4>
+<Code code="gdisable avatar" title="command" />
+
+---
+
+## `enable` - Bật lại lệnh trong kênh
+Bật lại một lệnh đã tắt bằng `disable` trong kênh hiện tại. Lệnh này chỉ có ở dạng prefix và cần quyền `Manage Server`.
+
+ - `genable avatar` bật lại lệnh `avatar`
+ - `genable role` bật lại lệnh `role` và toàn bộ lệnh con của nó
+ - `genable all` bật lại tất cả lệnh trong kênh
+
+<h4>Ví dụ sử dụng lệnh</h4>
+<Code code="genable avatar" title="command" />

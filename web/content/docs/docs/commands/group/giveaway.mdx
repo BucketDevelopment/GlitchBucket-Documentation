@@ -81,6 +81,9 @@ Trong quá trình thiết kế tin nhắn, bạn có thể sử dụng các plac
 | `{giveaway_entrants}`                                        | Số người đã tham gia giveaway                               | `42`                       |
 | `{giveaway_winners}`<br />`{giveaway_winners_count}`         | Số lượng người chiến thắng được đặt                         | `3`                        |
 | `{giveaway_winners_list}`<br />`{giveaway_winner_list}`      | Danh sách người chiến thắng (chỉ khả dụng sau khi kết thúc) | `<@123>, <@456>, <@789>`   |
+| `{giveaway_requirements}`                                    | Các role yêu cầu để tham gia                                | `@Booster, @VIP`           |
+| `{giveaway_blacklist}`                                       | Các role không được tham gia                                | `@Muted`                   |
+| `{giveaway_bonuses}`                                         | Các role có lượt tham gia bonus, mỗi role một dòng          | `@Booster: +5 lượt tham gia`|
 
 :::note[Lưu ý]
 Các placeholder `{giveaway_winners_list}` và `{giveaway_winner_list}` chỉ khả dụng trong các tin nhắn sau khi giveaway kết thúc (FINISHED, ROLLED, REROLLED). Nếu sử dụng trong tin nhắn **Đang diễn ra**, placeholder sẽ không được thay thế.
@@ -88,9 +91,45 @@ Các placeholder `{giveaway_winners_list}` và `{giveaway_winner_list}` chỉ kh
 Ngoài ra, khi sử dụng Custom Message, một số tùy chọn chỉnh sửa như **Image** và **Color** trong menu setup giveaway sẽ bị chặn, vì bạn đã quản lý chúng thông qua [Embed Builder](/docs/bucketscript/embed/) của Custom Message.
 :::
 
+### Tùy chỉnh danh sách role
+
+Với `{giveaway_requirements}` và `{giveaway_blacklist}`, các role được nối với nhau bằng dấu phẩy. Bạn có thể đổi phần nối này bằng cách thêm nó vào sau dấu `:`
+
+- `{giveaway_requirements: / }` sẽ hiện `@Booster / @VIP`
+- `{giveaway_blacklist:\n}` sẽ hiện mỗi role một dòng (dùng `{newline}` thay cho `\n` cũng được)
+
+Với `{giveaway_bonuses}`, bạn có thể tự viết mẫu cho từng role theo cú pháp `{giveaway_bonuses:mẫu:phần nối}`. Trong mẫu, `[role]` là role và `[entries]` là số lượt bonus của role đó. Bot sẽ lặp lại mẫu cho từng role, nên giveaway có bao nhiêu role bonus cũng được. Phần nối có thể bỏ trống, khi đó mỗi role sẽ nằm trên một dòng.
+
+| Cách viết                                    | Kết quả                                                |
+|----------------------------------------------|--------------------------------------------------------|
+| `{giveaway_bonuses}`                         | `@Booster: +5 lượt tham gia`<br />`@VIP: +3 lượt tham gia` |
+| `{giveaway_bonuses:, }`                      | `@Booster: +5 lượt tham gia, @VIP: +3 lượt tham gia`   |
+| `{giveaway_bonuses:- [role] x[entries]}`     | `- @Booster x5`<br />`- @VIP x3`                       |
+| `{giveaway_bonuses:[role] x[entries]:, }`    | `@Booster x5, @VIP x3`                                 |
+
+Nếu giveaway không có role nào ở mục đó, bot sẽ hiện "Không". `{giveaway_requirements}` chỉ gồm các role, không gồm yêu cầu về thời gian đã ở trong server.
+
+### Kiểu gửi
+
+Với các loại tin nhắn có cả **Tin nhắn** và **Embed**, bạn có thể chọn **Kiểu gửi** để bot gửi cả hai, chỉ gửi embed, hoặc chỉ gửi nội dung. Nếu phần được chọn đang trống thì bot vẫn sẽ gửi phần còn lại.
+
 :::tip[Mẹo]
 Ngoài các placeholder dành riêng cho Giveaway ở trên, bạn cũng có thể sử dụng các [placeholder mặc định của BucketScript](/bucketscript/functions/#placeholder-mặc-định) như `{server_name}`, `{server_icon}`, `{channel_mention}`, v.v. để tùy chỉnh tin nhắn phong phú hơn.
 :::
+
+---
+
+## Xem người tham gia và tỉ lệ thắng
+
+Nhấn nút **Người tham gia** dưới tin nhắn giveaway để xem số người đã tham gia, tỉ lệ thắng của bạn và danh sách người tham gia. Bấm vào tên một người trong danh sách để mở profile Discord của họ. Danh sách này chỉ mình bạn thấy.
+
+Tỉ lệ thắng được tính theo số người đang đủ điều kiện, số người chiến thắng và [lượt tham gia bonus](#cơ-chế-bonus-entrants-multiplier) của bạn. Ví dụ, `8% (1/25 lượt tham gia)` nghĩa là bạn có 1 trên tổng 25 lượt. Tỉ lệ sẽ thay đổi khi có thêm người tham gia, và chỉ là số ước tính khi giveaway có cả bonus lẫn nhiều người chiến thắng.
+
+Bot sẽ không hiện tỉ lệ thắng trong các trường hợp sau:
+- Bạn chưa tham gia giveaway, hoặc không còn đáp ứng yêu cầu
+- Giveaway chưa có đủ người tham gia để chọn người chiến thắng
+- Giveaway đã kết thúc
+- Bot đang tải danh sách member của server, hãy nhấn lại nút sau vài giây
 
 ---
 
