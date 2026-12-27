@@ -86,7 +86,7 @@ Tên trong ngoặc là lệnh gọi ngắn khi dùng dạng prefix.
 _Không bắt buộc:_
  - `image`: Ảnh cần chỉnh
  - `caption`: Chữ cần thêm vào ảnh, tối đa 300 ký tự (chỉ có ở `/caption`). Nếu bỏ trống và bạn đang reply vào một tin nhắn có chữ, bot sẽ lấy chữ của tin nhắn đó làm caption
- - `togif`: Xuất ra dạng GIF, _mặc định: không_
+ - `togif`: Xuất ra dạng GIF, _mặc định: không_. Với `/caption`, tham số này chỉ có ở dạng slash
  - `level`: Mức độ xấu của ảnh (chỉ có ở `/lowquality`), xấu dần theo thứ tự `low`, `normal`, `ultra`, `wtf`, `hi`, _mặc định: normal_
 
 Với `/lowquality`, ảnh cần có ít nhất một cạnh từ **128px** trở lên và tối đa **40 megapixel**. Ảnh có cạnh dài hơn 640px sẽ được bot thu nhỏ lại, nền trong suốt sẽ thành nền trắng.
@@ -94,6 +94,9 @@ Với `/lowquality`, ảnh cần có ít nhất một cạnh từ **128px** tr�
 <h4>Ví dụ sử dụng lệnh</h4>
 Lệnh này sẽ thêm caption vào ảnh bạn gửi kèm
 <Code code="/caption image:<attachment> caption:khi bot lỗi lúc 3h sáng" title="command" mark={highlights} />
+
+Khi dùng dạng prefix, bot sẽ lấy toàn bộ chữ phía sau lệnh làm caption
+<Code code="gcaption khi bot lỗi lúc 3h sáng" title="command" mark={highlights} />
 
 Lệnh này sẽ làm ảnh bạn gửi kèm xấu tới mức `wtf`
 <Code code="/lowquality image:<attachment> level:wtf" title="command" mark={highlights} />
