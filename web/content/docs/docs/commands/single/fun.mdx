@@ -7,7 +7,7 @@ sidebar:
 ---
 
 import { Code } from '@astrojs/starlight/components';
-export const highlights = ['question:', 'choices:', 'user:', 'seed_based:', 'image:', 'caption:', 'togif:'];
+export const highlights = ['question:', 'choices:', 'user:', 'seed_based:', 'image:', 'caption:', 'togif:', 'level:'];
 
 Mấy lệnh cho vui, không có tác dụng gì cả 🤡
 
@@ -69,7 +69,7 @@ Lệnh này sẽ đo chỉ số của `@tudubucket`, lần nào dùng cũng ra c
 ## Chỉnh ảnh
 Gửi kèm ảnh vào `image`, hoặc **reply vào một tin nhắn có ảnh** (ảnh đính kèm hoặc ảnh trong embed) khi dùng dạng prefix, bot sẽ lấy ảnh từ tin nhắn đó. Ảnh tối đa **8 MB**.
 
-Nếu ảnh bạn gửi là ảnh động (GIF), bot sẽ giữ nguyên hiệu ứng động và kết quả cũng là GIF.
+Nếu ảnh bạn gửi là ảnh động (GIF), bot sẽ giữ nguyên hiệu ứng động và kết quả cũng là GIF. Riêng `/lowquality` chỉ lấy khung hình đầu tiên và luôn trả về ảnh tĩnh.
 
 | Lệnh | Chức năng | Tham số |
 |------|-----------|---------|
@@ -77,6 +77,7 @@ Nếu ảnh bạn gửi là ảnh động (GIF), bot sẽ giữ nguyên hiệu �
 | `/speechbubble` (`bubble`) | Thêm speech bubble vào ảnh | `image`, `togif` |
 | `/caption` (`addcaption`) | Thêm caption vào ảnh | `image`, `caption`, `togif` |
 | `/imagetogif` (`img2gif`, `togif`) | Chuyển ảnh sang GIF | `image` |
+| `/lowquality` (`lowq`) | Biến ảnh thành ảnh low quality, vừa mờ vừa vỡ nét | `image`, `level` |
 
 Tên trong ngoặc là lệnh gọi ngắn khi dùng dạng prefix.
 
@@ -86,10 +87,16 @@ _Không bắt buộc:_
  - `image`: Ảnh cần chỉnh
  - `caption`: Chữ cần thêm vào ảnh, tối đa 300 ký tự (chỉ có ở `/caption`). Nếu bỏ trống và bạn đang reply vào một tin nhắn có chữ, bot sẽ lấy chữ của tin nhắn đó làm caption
  - `togif`: Xuất ra dạng GIF, _mặc định: không_
+ - `level`: Mức độ xấu của ảnh (chỉ có ở `/lowquality`), xấu dần theo thứ tự `low`, `normal`, `ultra`, `wtf`, `hi`, _mặc định: normal_
+
+Với `/lowquality`, ảnh cần có ít nhất một cạnh từ **128px** trở lên và tối đa **40 megapixel**. Ảnh có cạnh dài hơn 640px sẽ được bot thu nhỏ lại, nền trong suốt sẽ thành nền trắng.
 
 <h4>Ví dụ sử dụng lệnh</h4>
 Lệnh này sẽ thêm caption vào ảnh bạn gửi kèm
 <Code code="/caption image:<attachment> caption:khi bot lỗi lúc 3h sáng" title="command" mark={highlights} />
+
+Lệnh này sẽ làm ảnh bạn gửi kèm xấu tới mức `wtf`
+<Code code="/lowquality image:<attachment> level:wtf" title="command" mark={highlights} />
 
 ---
 
