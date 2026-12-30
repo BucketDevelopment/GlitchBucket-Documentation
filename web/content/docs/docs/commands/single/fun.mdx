@@ -7,7 +7,7 @@ sidebar:
 ---
 
 import { Code } from '@astrojs/starlight/components';
-export const highlights = ['question:', 'choices:', 'user:', 'seed_based:', 'image:', 'caption:', 'togif:', 'level:'];
+export const highlights = ['question:', 'choices:', 'user:', 'seed_based:', 'image:', 'caption:', 'togif:', 'level:', 'meow:'];
 
 Mấy lệnh cho vui, không có tác dụng gì cả 🤡
 
@@ -100,6 +100,24 @@ Khi dùng dạng prefix, bot sẽ lấy toàn bộ chữ phía sau lệnh làm c
 
 Lệnh này sẽ làm ảnh bạn gửi kèm xấu tới mức `wtf`
 <Code code="/lowquality image:<attachment> level:wtf" title="command" mark={highlights} />
+
+---
+
+## `/sometimes-i-wish-i-was-a-cat` - Ước gì được làm mèo
+Không đi làm, không đi học, chỉ cần... phần còn lại để bạn điền 🐱 Bot sẽ viết chữ của bạn vào ảnh meme, tự xuống dòng và chỉnh cỡ chữ cho vừa. Emoji Discord và emoji server cũng dùng được, emoji động sẽ thành ảnh tĩnh.
+
+Lệnh này cũng dùng được ở dạng prefix, ví dụ `gsometimes-i-wish-i-was-a-cat ngủ cả ngày`. Dạng prefix luôn trả về GIF.
+
+<h4>Tham số lệnh (Parameters)</h4>
+
+_Bắt buộc:_
+ - `meow`: Điều bạn muốn làm khi được làm mèo, tối đa 200 ký tự
+
+_Không bắt buộc:_
+ - `togif`: Xuất ra dạng GIF, _mặc định: có_
+
+<h4>Ví dụ sử dụng lệnh</h4>
+<Code code="/sometimes-i-wish-i-was-a-cat no-work-no-school-just meow:ngủ cả ngày 😴" title="command" mark={highlights} />
 
 ---
 
