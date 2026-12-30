@@ -58,7 +58,7 @@ Xem thông tin của một địa chỉ mạng: địa chỉ IP, hostname, quố
 
 ## `/network check-host`
 
-Kiểm tra xem một server web có đang hoạt động không, từ nhiều khu vực trên thế giới, sử dụng dịch vụ từ check-host.net. Bot hiển thị mã trạng thái HTTP và thời gian phản hồi của từng khu vực, kèm hai nút `📊 Result` (xem kết quả đầy đủ trên check-host.net) và `🔗 Web` (mở địa chỉ vừa kiểm tra). Kết quả được cập nhật trong tối đa 60 giây.
+Kiểm tra xem một server web có đang hoạt động không, từ nhiều khu vực trên thế giới, sử dụng dịch vụ từ check-host.net. Bot hiển thị mã trạng thái HTTP và thời gian phản hồi của từng khu vực, kèm hai nút `📊 Result` (xem kết quả đầy đủ trên check-host.net) và `🔗 Web` (mở địa chỉ vừa kiểm tra). Kết quả được cập nhật trong tối đa 45 giây, khu vực nào chưa phản hồi sẽ hiện `---`.
 
 Cooldown: **2 lần mỗi 10 giây** cho mỗi user trong mỗi server.
 
@@ -100,6 +100,23 @@ Cooldown: **2 lần mỗi 10 giây** cho mỗi user trong mỗi server.
 
 - Ping một tên miền:
   <Code code="/network icmp address:tudubucket.dev" title="command" mark={highlights} />
+
+---
+
+## Tự động đọc link check-host
+
+Khi bạn gửi một link report của check-host.net vào kênh, bot sẽ tự reply tin nhắn đó với kết quả của report, giống như khi dùng `/network check-host` hoặc `/network icmp`. Nếu report chưa kiểm tra xong, bot sẽ cập nhật kết quả dần cho tới khi xong.
+
+#### Ví dụ sử dụng
+
+- Gửi link report vào kênh:
+  <Code code="https://check-host.net/check-report/64a2dc2ek8a7" title="message" />
+
+:::note[Note]
+Bot chỉ đọc report HTTP và ping, và chỉ lấy link đầu tiên trong tin nhắn. Mỗi kênh đọc được tối đa **2 link mỗi 10 giây**.
+:::
+
+Nếu không muốn bot tự đọc link trong một kênh, hãy tắt lệnh `check-host` ở kênh đó bằng `<prefix>disable check-host`. Prefix command `check-host` trong kênh cũng sẽ bị tắt theo.
 
 ---
 
