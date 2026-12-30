@@ -7,7 +7,7 @@ sidebar:
 ---
 
 import { Code } from '@astrojs/starlight/components';
-export const highlights = ['question:', 'choices:', 'user:', 'seed_based:', 'image:', 'caption:', 'togif:', 'level:', 'meow:'];
+export const highlights = ['question:', 'choices:', 'user:', 'seed_based:', 'image:', 'caption:', 'togif:', 'level:', 'meow:', 'blur:', 'compress:'];
 
 Mấy lệnh cho vui, không có tác dụng gì cả 🤡
 
@@ -77,7 +77,7 @@ Nếu ảnh bạn gửi là ảnh động (GIF), bot sẽ giữ nguyên hiệu �
 | `/speechbubble` (`bubble`) | Thêm speech bubble vào ảnh | `image`, `togif` |
 | `/caption` (`addcaption`) | Thêm caption vào ảnh | `image`, `caption`, `togif` |
 | `/imagetogif` (`img2gif`, `togif`) | Chuyển ảnh sang GIF | `image` |
-| `/lowquality` (`lowq`) | Biến ảnh thành ảnh low quality, vừa mờ vừa vỡ nét | `image`, `level` |
+| `/lowquality` (`lowq`) | Biến ảnh thành ảnh low quality, vừa mờ vừa vỡ nét | `image`, `level`, `blur`, `compress` |
 
 Tên trong ngoặc là lệnh gọi ngắn khi dùng dạng prefix.
 
@@ -87,9 +87,11 @@ _Không bắt buộc:_
  - `image`: Ảnh cần chỉnh
  - `caption`: Chữ cần thêm vào ảnh, tối đa 300 ký tự (chỉ có ở `/caption`). Nếu bỏ trống và bạn đang reply vào một tin nhắn có chữ, bot sẽ lấy chữ của tin nhắn đó làm caption
  - `togif`: Xuất ra dạng GIF, _mặc định: không_. Với `/caption`, tham số này chỉ có ở dạng slash
- - `level`: Mức độ xấu của ảnh (chỉ có ở `/lowquality`), xấu dần theo thứ tự `low`, `normal`, `ultra`, `wtf`, `hi`, _mặc định: normal_
+ - `level`: Mức độ xấu của ảnh (chỉ có ở `/lowquality`), xấu dần theo thứ tự `low`, `normal`, `ultra`, `wtf`, `hi`, _mặc định: low_
+ - `blur`: Độ mờ, chọn `0`, `0.5`, `1`, `2` hoặc `3` (chỉ có ở `/lowquality`), `0` là không làm mờ. Bỏ trống thì theo `level`
+ - `compress`: Độ nén vỡ ảnh, chọn `0`, `1`, `2`, `4` hoặc `8` (chỉ có ở `/lowquality`), `0` là không nén. Bỏ trống thì theo `level`
 
-Với `/lowquality`, ảnh cần có ít nhất một cạnh từ **128px** trở lên và tối đa **40 megapixel**. Ảnh có cạnh dài hơn 640px sẽ được bot thu nhỏ lại, nền trong suốt sẽ thành nền trắng.
+Với `/lowquality`, ảnh cần có ít nhất một cạnh từ **128px** trở lên và tối đa **40 megapixel**. Ảnh có cạnh dài hơn 640px sẽ được bot thu nhỏ lại, nền trong suốt sẽ thành nền trắng. Ảnh càng nhỏ thì bot làm mờ càng nhẹ.
 
 <h4>Ví dụ sử dụng lệnh</h4>
 Lệnh này sẽ thêm caption vào ảnh bạn gửi kèm
@@ -106,7 +108,7 @@ Lệnh này sẽ làm ảnh bạn gửi kèm xấu tới mức `wtf`
 ## `/sometimes-i-wish-i-was-a-cat` - Ước gì được làm mèo
 Không đi làm, không đi học, chỉ cần... phần còn lại để bạn điền 🐱 Bot sẽ viết chữ của bạn vào ảnh meme, tự xuống dòng và chỉnh cỡ chữ cho vừa. Emoji Discord và emoji server cũng dùng được, emoji động sẽ thành ảnh tĩnh.
 
-Lệnh này cũng dùng được ở dạng prefix, ví dụ `gsometimes-i-wish-i-was-a-cat ngủ cả ngày`. Dạng prefix luôn trả về GIF.
+Lệnh này cũng dùng được ở dạng prefix, nhưng phải gõ đủ cả câu, ví dụ `gsometimes-i-wish-i-was-a-cat-no-work-no-school-just ngủ cả ngày`. Dạng prefix luôn trả về GIF.
 
 <h4>Tham số lệnh (Parameters)</h4>
 
