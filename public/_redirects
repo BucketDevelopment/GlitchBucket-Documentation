@@ -4,6 +4,13 @@
 /docs/commands/group/purge  /docs/commands/single/purge/  301
 /docs/commands/single/r34/  /docs/commands/single/r18/  301
 /docs/commands/single/r34  /docs/commands/single/r18/  301
+/stats  https://redirect.tudubucket.dev/?url=https://stats.tudubucket.dev/public-dashboards/02c812eb9cc14384afc79f56b2cfba0e?refresh=auto&from=now-24h&to=now&timezone=browser  301
+/user-app  https://discord.com/oauth2/authorize?client_id=1103932552701550622&scope=applications.commands&integration_type=1  307
+/getting-started  /docs/getting-started  307
+/policy  /docs/policy  307
+/commands  /docs/commands  307
+/bucketscript  /docs/bucketscript  307
+/premium/  /premium/  200
 /dashboard/favicon.webp  /dashboard/favicon.webp  200
 /dashboard/version.json  /dashboard/version.json  200
 /dashboard/assets/*  /dashboard/assets/:splat  200
@@ -13,3 +20,10 @@
 /dashboard/*  /dashboard/  200
 /docs /docs/getting-started 301
 /docs/ /docs/getting-started 301
+/stats/*  https://redirect.tudubucket.dev/?url=https://stats.tudubucket.dev/public-dashboards/02c812eb9cc14384afc79f56b2cfba0e?refresh=auto&from=now-24h&to=now&timezone=browser  301
+/user-app/*  https://discord.com/oauth2/authorize?client_id=1103932552701550622&scope=applications.commands&integration_type=1  307
+/getting-started/*  /docs/getting-started/:splat  307
+/policy/*  /docs/policy/:splat  307
+/commands/*  /docs/commands/:splat  307
+/bucketscript/*  /docs/bucketscript/:splat  307
+/premium/*  /docs/premium/:splat  307
